@@ -1,9 +1,18 @@
 # Moe Magic Project Descriptor
 
-## Current project ownership and v2.0.1 boundary
+## Current project ownership — v2.1.0
+
+Project 1 and Build Settings 1 remain unchanged. Windwake Courier keeps the former
+Ultimate Platformer folder, source UUID and historical Scene paths. New Project assigns
+fresh identities to independent writable copies. Windwake slot schema 4 migrates older
+progress without erasing awards. Cinder Relay now persists solo mission progress;
+local rounds never use that slot. Scene 58 and prefab 51 are independent of the project
+wrapper. Authoring grants and custom workspace layouts live outside project data.
+
+## Historical v2.0.1 boundary
 
 Released v2.0.1 retains Project1/Build Settings1. The completed
-v2.0.1 plan (see installed documentation/source reference) preserves these
+v2.0.1 plan preserves these
 wrappers/UUIDs/saves and the three template slots. Local provider configuration is per-user Editor
 state, not project content. Disposable model-authored content may be promoted only through the
 plan's byte-traceable closure, excluding test identities/profiles/saves. New Cinder mission selection
@@ -17,7 +26,7 @@ project-creation/switch operation. The [bounded test-session contract](AGENT_TES
 not an authored project flag or new persistence format. It uses disposable identities and isolated
 in-memory test progress/preferences; normal projects, owner saves and editor layout stay untouched.
 
-The released v2.0 Designer Preview (see installed documentation/source reference)
+The released v2.0 Designer Preview
 inherits the same explicit current-project root and native file
 authorities. Context consent, credentials, conversation state and the disposable GUI test lease
 are not project fields. Preserve current formats/UUIDs and source content; the Designer cannot
@@ -25,17 +34,17 @@ create/switch projects or choose another root by model instruction. New Project 
 
 ## v1.23 released sample admission
 
-The approved plan (see installed documentation/source reference)
+The approved plan
 keeps Project1/Build Settings1 and the existing immutable-root/copy transaction. It fills the
 released distribution9 Cinder slot for a complete third template, preserving source identity and
 creating a fresh writable destination identity. It adds no stdio project creation/switching or
-runtime shared lookup. The final report (see installed documentation/source reference) closes installed
+runtime shared lookup. The final report closes installed
 third-template admission and owner/public acceptance, including required empty category roots.
 
 ## v1.22 released project tooling
 
 Project descriptor1 and Build Settings1 remain unchanged. The
-released plan, §§6–7 (see installed documentation/source reference)
+released plan, §§6–7
 exposes existing Scene/Build Settings document operations and a named optional distribution9
 sample slot. It does not add project creation/switching to stdio, a runtime Shared mount or a
 third template to normal v1.22 publication. The current protocol/generated schema owns the

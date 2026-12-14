@@ -1,9 +1,9 @@
 # Composable action gameplay
 
-The approved v1.24 plan, §§3–4 (see installed documentation/source reference)
-exposes existing Camera Framing Zone authoring and copied framing observations through the public
-adapter. It has an implemented, unreleased foundation checkpoint and changes neither the runtime framing contract below nor
-Lua API28/Scene56/prefab49. The paired physical-constraint descriptor reuses the existing solver.
+For v2.1.0, see [AutoForward and paired views](SCENE_FORMAT.md#version-58--autoforward-and-paired-views)
+and the [two-player setup](user-guide/USER_MANUAL.md#local-split-screen).
+The v1.24 authoring adapter already supports Camera Framing Zones and committed
+framing observations. Its physical-constraint descriptor uses the existing solver.
 
 ## Ranged enemies and accepted-hit feedback (released in v1.22)
 
@@ -138,6 +138,6 @@ new Components. Runtime focus, cooldown, launch, impact and blend state never en
 
 Windows and Web share these services and the existing declared project-content closure. Selected
 media and notices are project-owned copies; Players never mount the shared library. See the
-implementation report (see installed documentation/source reference) for current verification,
-not a claim of independent acceptance. See pre-AI readiness (see installed documentation/source reference) for
+implementation report for current verification,
+not a claim of independent acceptance. See pre-AI readiness for
 composition limits and the deliberately partial descriptor inventory.

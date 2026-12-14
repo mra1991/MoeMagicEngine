@@ -1,5 +1,13 @@
 # Asset library and project provenance
 
+## v2.1.0 sample audio
+
+Windwake Courier's three pursuit loops are original procedural PCM audio,
+not an additional third-party pack. The recipe, fixed seeds, format and output
+fingerprints are identified in `assets/audio/windwake/SOURCE.txt` in the project.
+Other sample content retains its respective attribution and notice requirements.
+The title change does not rename the Quaternius Ultimate Platformer Pack.
+
 ## v2.0.1 Cinder menu music intake
 
 The Shared catalog carries [SpacyLoop by ElectronicFreaker](https://opengameart.org/content/spacyloop)
@@ -70,7 +78,7 @@ The implementation report distinguishes copied/intake evidence from final public
 
 ## v1.15 released intake and image provenance
 
-The approved plan (see installed documentation/source reference) selects
+The approved plan selects
 only used Platformer Cloud_1 and RockPlatform_Tall bundles, the verified Kenney Skyboxes day panorama
 and OwlishMedia Happy Clappy Loop, all CC0. Originals are unchanged. Owner approved the music's fit
 and confirmed native/browser audibility. Reproducible2048x1024 sky/PCM16 music derivatives and exact
@@ -119,8 +127,8 @@ facts and both retained notices into schema-1 project provenance. UltimatePlatfo
 Players retain no shared-root dependency. Catalog/provenance 1 and distribution 6 are unchanged.
 
 The following is the v1.1.0 accepted implementation reference. The completed
-execution plan (see installed documentation/source reference) owns scope; completed
-historical checkpoints are in the implementation report (see installed documentation/source reference).
+execution plan owns scope; completed
+historical checkpoints are in the implementation report.
 
 ## Project-owned source records (schema 1)
 

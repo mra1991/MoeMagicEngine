@@ -1,66 +1,37 @@
 # Moe Magic Engine user documentation
 
-The v2.0.0 release adds [AI Designer Preview](USER_MANUAL.md#ai-designer-preview): optional
-OpenAI inspection/planning, asset intake and selected reviewed Model assignment. Broader editing,
-testing and publishing remain ordinary editor/structured-adapter features, not qualified live AI
-operations. The guide covers user keys, consent, API allowances, review and offline use.
+**v2.1.0 • Windows x64 editor • Windows and Web games**
 
-For the v1.20 development edition, see [Paint a terrain road and review scenery](USER_MANUAL.md#paint-a-terrain-road-and-review-scenery).
-Group placement uses Scene Undo; palette, paint and masks use Terrain Undo. Neither replaces
-an explicit navigation rebake after changing a solid obstruction.
+Start with **New Project...** in the launcher or the File menu. Choose **Basic 3D** for a
+small workspace, or make a writable copy of either game. Give it a new folder outside
+the installation. The editor, games and exports work without an AI service.
 
-The earlier v1.16 release added the curved three-act Boulder Run, PathGuided camera, Rolling Visual,
-captured-route queries and copied authoring inspection. The accepted v1.15 six-act Orchard,
-three Gem goals, sky/music and box/stack/TNT/300-unit Health policy remain unchanged. New procedures describe implemented behavior; historical screenshots
-retain their original attribution. Independent installed E02 and owner acceptance are recorded
-separately in the final test report.
-
-Start here to learn the editor, author a game, and produce a Windows Player or Web game.
-
-This **v2.0.0 edition** includes Basic 3D, Ultimate Platformer and Cinder Relay as the
-three New Project choices. Cinder's Outpost mission has ordered relays, recovery and Results;
-Platformer's compact Home/Level Select/Settings/Guide/Credits menu is unchanged. Optional
-editor-only authoring support lives in the installed `Authoring` directory; normal users continue
-with the graphical workflow. Independent acceptance is recorded separately.
-Pot Pursuit is retired from the product/tutorials; existing user copies remain compatible.
-
-The accepted **v1.12.0 release** adds reusable interaction, prepared swept projectiles and framing-only camera
-zones. The manual explains ordinary Component/Lua composition; the Platformer tutorial describes
-the optional utility-cache detour. Independent installed acceptance and all four owner judgments
-passed; instructions are not a substitute for the separately recorded release evidence.
-
-The v1.11 release adds explicit saved progress, Continue/New Game, separate game identity and
-typed single-base prefab variants. The manual/tutorial explain graphical setup and project-owned
-policy; no compiler/converter is needed for ordinary users. v1.10 pose constraints are accepted.
-v1.11 independent PASS and owner acceptance are recorded in its final test report.
-
-Use **Edit > Preferences > Editor Text Size** (Compact/Comfortable/Large)
-and the **File > Build Game...** target/results panel. **Build Web** produces the previewable
-folder plus an upload-ready itch.io ZIP, with **Preview**, output locations and **Retry ZIP**.
-Start a sample through **New Project > Template > Ultimate Platformer > Create**;
-these are complete independent writable game projects, not merely loose asset packs. The built-in
-Character Controller and named Input Actions support keyboard and standard gamepads. The manual's
-new Web section covers click-to-start audio, local preview, browser limitations and itch.io ZIPs.
-
-| Document | Use it for |
+| Guide | Try this first |
 | --- | --- |
-| [Complete User Manual](USER_MANUAL.md) | The feature reference, editor procedures, scripting guide, and troubleshooting. |
-| [Ultimate Platformer — Complete Game Tutorial](ULTIMATE_PLATFORMER.md) | Build a character-driven platformer with physics, moving platforms, hearts, hazards, sound, and menus. |
-| [Cinder Relay — Outpost Mission](CINDER_RELAY.md) | Play and author the three-section FPS mission, relays, checkpoints, sentries and native menus. |
+| [Complete User Manual](USER_MANUAL.md) | Install, make a project, edit a Scene, learn Lua, then publish a Windows folder or Web ZIP. |
+| [Windwake Courier](ULTIMATE_PLATFORMER.md) | Choose Level Select for ten chapters. Inspect a platforming route, auto-running cave escape or three-kart rally. |
+| [Cinder Relay](CINDER_RELAY.md) | Restore the valley across three missions or play a local two-player match in Concourse. |
 
-The original tutorial reference baseline is **v0.12.3**, repository commit `f6fbca1`, and the sample
-content in that checkout. The games are independent projects and may evolve without an engine
-version change. The manual includes accepted asset/runtime-prefab/interaction/progression,
-path/Camera, vehicle/three-level, skeletal/state/NPC, navigation and physical-mechanism workflows,
-plus v1.10 pose constraints, v1.11 progress/variants and v1.12 action gameplay. Independent Tester and owner
-acceptance are complete. Prior unaffected itch.io/installed evidence carries forward; accepted v1.10
-evidence is in its final report (see installed documentation/source reference). The owner-approved
-[Free Proprietary License](../../LICENSE.txt), not this explanatory guide, governs engine use
-and game/runtime distribution.
+## Your first session
 
-Read the manual's first three chapters, then choose a tutorial. General procedures live in the manual; tutorials supply the game-specific composition, settings, and scripts. The shipped projects are reference solutions, not files to overwrite while learning.
+1. **Choose a view.** Try **Layout > 2 by 3** for side-by-side Scene and Game, or **4 Split**
+   for Perspective, Top, Front and Side. Click a Scene image to work there. Keep a personal
+   arrangement with **Layout > Save Layout As...**. See [Editor layouts](USER_MANUAL.md#editor-layouts).
+2. **Make one change.** Select an object, frame it with F and move it. Try Undo and Redo.
+   To work with [Local Designer](USER_MANUAL.md#local-designer-ollama), open **Window > AI
+   Designer**, check connection and project permissions, and choose an example. **Send**
+   asks for a plan. Choose a step, request one proposal and review its exact changes.
+3. **Play.** Click the Game image to focus it. Stop returns to the edit Scene. Save what
+   you want to keep, then check your startup Scene and destinations in **Window > Build Settings**.
+4. **Publish.** Use **File > Build Game...**. Keep the entire Windows folder together.
+   For Web, choose **Preview**, click **Start Game** in the browser and use the generated
+   itch.io ZIP for upload. See [Build and distribute a game](USER_MANUAL.md#17-build-and-distribute-a-game).
 
-### Starter Asset Library
+Local inference needs a separately installed Ollama service and model. The editor does not
+download them or switch to a paid service if they are missing. [OpenAI Preview](USER_MANUAL.md#ai-designer-preview)
+is an optional, narrower integration using a separately billed API account.
+
+## Starter Asset Library
 
 Open **Asset Browser > Shared Library**, search a name/tag such as Gem, and filter by type/pack.
 Select an entry to inspect support, creator/source/license, dependencies and existing origin copies.
@@ -97,9 +68,9 @@ then copy the WAV and notices into project-owned `assets/audio`. Renaming the ex
 conversion. Existing WAV derivative recipes are documented in the shelf README and adjacent
 `WAV/DERIVATIVES.md` files.
 
-### License and Windows security
+## License and Windows security
 
-Read the [Moe Magic Engine Free Proprietary License](../../LICENSE.txt), also shown by setup.
+Read the Moe Magic Engine Free Proprietary License, also shown by setup.
 There are no engine license fees, royalties or revenue thresholds for the supplied version.
 You own your original game. Free/commercial games may distribute the supplied Player/runtime
 and required dependencies through Build Game; keep required notices and the built-in Moe Magic
@@ -112,31 +83,15 @@ or block it under Smart App Control/enterprise policy. Do not disable security p
 Obtain the installer and checksum from the [official GitHub releases](https://github.com/mra1991/MoeMagicEngine/releases).
 The adjacent SHA-256 checksum detects changed download bytes, not publisher identity or safety.
 A 64-bit Windows computer with an OpenGL 3.3-capable GPU/driver is required; end users do not need
-Visual Studio, source code, Pandoc or Inno Setup. The owner accepted installation and a complete
-standalone sample playthrough. External clean-machine verification is unavailable and deferred
-to real users after publication; it is not claimed as passed.
+Visual Studio, source code, Pandoc or Inno Setup.
 
-## Product status and evidence
+## About these guides
 
-v0.12.7 integrates three genuine v0.12.6 developer-host figures: the setup destination
-page, New Project Template choices, and an installed sample copy with Help visible. These
-unchanged captures are attributed beside the figures; they are not new v0.12.7, clean-host,
-default-destination install, or completed-game evidence. The original captures and their limits
-remain in the v0.12.6 evidence (see installed documentation/source reference).
-The owner reports no clean test machine is available.
+**Help > User Manual** opens the installed offline guide. Installer updates do not replace
+external projects. Create a fresh sample to follow these walkthroughs: the former Ultimate
+Platformer is now **Windwake Courier**, with its original folder name and compatible progress
+keys. Pot Pursuit is no longer a template. Older screenshots are labeled by their original
+edition and illustrate specific controls, not current game content or acceptance testing.
 
-The owner approved the original textual edition for v0.12.5. Its source-checked reference
-content and unavailable hands-on observations remain historical, as recorded in
-[authoring notes](AUTHORING_NOTES.md). The installed product now includes per-user setup,
-Basic 3D, both sample sources, and this offline HTML guide. Markdown remains maintained source;
-PDF production and a new screenshot campaign are not required for this update.
-Independent current-distribution Help/readability and sample-copy verification belongs to Tester.
-
-## Maintaining these guides
-
-- Update the manual when a supported feature or UI term changes; update tutorial settings when their project changes.
-- Check the actual Scene and attached scripts before changing a tutorial. Historical project notes can describe superseded behavior.
-- Keep links relative so the documentation works in a relocated checkout.
-- Store future genuine captures in `images/`, with descriptive names and useful alt text. Do not use mockups as editor evidence.
-- Record the release/content revision and interaction coverage in authoring notes. A screenshot's appearance alone is not proof of a gameplay or build result.
-- Keep production code, authored game content, and personal editor state outside documentation changes.
+Use **Edit > Preferences > Editor Text Size** to choose Compact, Comfortable or Large in
+the editor. The offline guide uses your browser's zoom controls.

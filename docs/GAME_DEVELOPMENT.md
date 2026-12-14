@@ -1,14 +1,30 @@
 # Project-scoped sample-game development
 
-The accepted engine baseline is **v2.0.1 — Local Designer and refreshed games**;
-final acceptance (see installed documentation/source reference) records the installed minimal gate.
-Basic3D, Ultimate Platformer and optional Cinder Relay are the current templates. Pot Pursuit's
+## Workspaces and Campaigns • v2.1.0
+
+This round uses direct project authoring, not autonomous generation by Designer.
+The campaign recipes and their checks live in scripts/windwake
+and scripts/cinder. Make changes in the maintained project data
+or its appropriate recipe, keep stable IDs and linked resources together, and check
+the resulting project through actual Editor/Player loading and Build Game. After changing
+terrain or static navigation obstacles rebake the corresponding surface in the Editor.
+Do not substitute a geometry census for runtime traversal. Independent players and
+automated tests share the same runtime: only disposable sessions accept simulated input.
+See the plan, [Windwake guide](user-guide/ULTIMATE_PLATFORMER.md)
+and [Cinder guide](user-guide/CINDER_RELAY.md). The old sample folder name
+UltimatePlatformer is intentional; display names do not rekey old saves.
+
+## Earlier baseline
+
+The previous stable release was **v2.0.1 — Local Designer and refreshed games**;
+final acceptance records the installed minimal gate.
+Basic3D, Ultimate Platformer and optional Cinder Relay were its templates. Pot Pursuit's
 v1.13 retirement did not remove compatibility, owner projects/saves or historical evidence.
 Unversioned game-development commits remain possible under their explicit owner scope.
 
 ## Completed v2.0.1 Designer-led game work
 
-The execution plan (see installed documentation/source reference) now permits
+The execution plan now permits
 the specific shipped-game improvements, superseding older source-freeze directions for those tasks.
 Carried partial E01 and actual Local model work established Platformer's living menu/compact buttons/
 FaceWest Back and one substantial Orchard, Boulder and Rally section; Cinder's living menu/
@@ -39,39 +55,39 @@ approved2.0.1 plan, not those old restrictions, governs its named current game w
 
 Released v1.15–v1.17 deliver six-act Orchard/three Gems/living menu, curved Boulder Run and the
 seated/pedal-driven solo Rally, with independent/owner/installed/public acceptance. Released
-v1.18 (see installed documentation/source reference) adds a player/two-rival
+v1.18 adds a player/two-rival
 physical race, Boost/Breaker and project-owned ordered progress/results using reusable native
 Route/Driver/Boost. Its intake was limited to Shared Thunder/Star. Application progress migrated
 from schema 2 to 3 without resetting earned flags or UUID.
 
-The approved Cinder Relay roadmap (see installed documentation/source reference) starts a second genre. The
-current Outpost (see installed documentation/source reference) develops the historical rifle drill into a
+The approved Cinder Relay roadmap starts a second genre. The
+current Outpost develops the historical rifle drill into a
 released mission. Released v1.20 dressed the service road, bank and ditch with
-painted terrain, project Rock_2 and the Shared Bush. The implementation report (see installed documentation/source reference)
+painted terrain, project Rock_2 and the Shared Bush. The implementation report
 records the external client's blocked-lane correction and Web traversal before source integration. Keep shipped Platformer
 gameplay intact; use a disposable copy for future Platformer extension exercises. The
-released drill (see installed documentation/source reference) uses the existing
+released drill uses the existing
 lane and outcrops to prove first-person control, cover and recoil. No v1.20.1 Outpost release.
 Released v1.21 implements that short repository-only drill: exposed/cover plates,
 primitive rifle, six-round readout and two approved mechanical cues. Actual native/Chrome
 capture and the external author's obstruction correction/Web publication passed before this
-source integration. The final report (see installed documentation/source reference) records completed
-installed/owner acceptance. The v1.22 plan (see installed documentation/source reference)
+source integration. The final report records completed
+installed/owner acceptance. The v1.22 plan
 shipped one sentry encounter and minimal entry/replay flow, not the complete Outpost.
 Its initial Soldier intake was followed by the explicitly owner-approved blaster/audio correction;
 the optional template fixture was not public admission.
 The actual native/Web selected-rig checkpoint and public correction/prefab/two-Scene publication
-passed before source integration. The v1.22 final report (see installed documentation/source reference)
+passed before source integration. The v1.22 final report
 records completed independent/owner/public acceptance; its frozen handoffs are historical.
 
 ## Released v1.13–v1.15 development boundaries
 
-The released v1.13 plan (see installed documentation/source reference) delivered
+The released v1.13 plan delivered
 bounded external authoring/skill, exact Pot retirement and compact normal menu navigation, with
 accepted E01/E02 and installed-product evidence. Native mechanics remain reusable; Lua/content
 owns game policy. Ordinary authoring uses supported operations instead of C++ or manual Scene JSON.
 
-The owner-approved v1.14 plan (see installed documentation/source reference)
+The owner-approved v1.14 plan
 adds reusable boxes/feedback and typed prefab publication, with a small Orchard
 opening, narrow Shared carrot/Question-box/Bouncer intake and 300-unit Orchard Health. These are
 released changes with independent/owner/installed/public acceptance after early E01/native/browser PASS. The3–5-minute
@@ -81,7 +97,7 @@ UUID, rigs/bake, compact menu and layout. Full Orchard/sky/living-menu redevelop
 shipped in v1.15 below; later courses shipped in v1.16/v1.17. Older preservation/exclusion statements
 describe their release period, not a veto of the newly approved bounded changes.
 
-The released v1.15 plan (see installed documentation/source reference)
+The released v1.15 plan
 delivered deliberate Orchard route/placement/guard-bake redevelopment into six acts, three
 physically claimed Gems and a living menu. It preserves health/input/rig mechanics and save UUID/
 earned progress, migrates only known project schema1→2, and leaves checkpoints session-local.
@@ -92,7 +108,7 @@ Its final report records completed independent/owner/installed/public acceptance
 
 ## Released game-development history
 
-The completed v1.12.0 plan (see installed documentation/source reference) was
+The completed v1.12.0 plan was
 approved 2026-10-25 against released `c71f764`, including only narrow Lever/Door/Cannon copies.
 One optional Sky Orchard utility-cache detour composes interaction, a Kinematic gate, a
 telegraphed projectile cannon, an existing non-objective Heart and framing-only camera zones.
@@ -101,16 +117,16 @@ released with independent PASS and owner acceptance. Keep existing routes/guard/
 other levels/projects/layout unchanged. No fourth level, new permanent reward key or game rewrite.
 The plan owns exact contracts, early Windows/Web projectile proof, budgets and freeze.
 
-The released v1.11.0 plan (see installed documentation/source reference), approved
+The released v1.11.0 plan, approved
 2026-10-25 against released `009ed10`, adds project-owned persistent completion/Gems, Continue and
 confirmed New Game to Ultimate Platformer. All three levels stay directly playable; checkpoints
 stay attempt-local. Two existing objective Gem prefabs share a typed base without new art or
 changed claim/feedback rules. Native storage/resolution is generic; keys, migrations and game flow
 belong to Lua. Both early actual platform checkpoints, independent checks and owner acceptance
-pass; v1.11 is released at `c71f764`. See the final report (see installed documentation/source reference).
+pass; v1.11 is released at `c71f764`. See the final report.
 Protect these accepted mechanics/rigs/other projects and layout. Browser origin/Preview limits remain explicit.
 
-The completed v1.10.0 plan (see installed documentation/source reference) was approved
+The completed v1.10.0 plan was approved
 2026-10-25 and has independent PASS and owner acceptance. It adds only two presentation uses of generic pose
 constraints: friendly Workshop attendant head attention during the existing greeting, and the
 existing sentinel's arm-ready pose with safe terminal handoff. Lua owns when/weight; no native
@@ -121,22 +137,22 @@ the implementation report records the early actual proof and protected-content e
 
 Released v1.0.0/v1.0.1 preserve both games and API-12 project policy, adding readable UI, shared
 Web runtime/export and engine-generated itch ZIPs. Hosted acceptance is recorded in the final
-v1.0.1 report. Released v1.1.0 (see installed documentation/source reference) adds
+v1.0.1 report. Released v1.1.0 adds
 static FBX, provenance and minimal shared-library discovery/intake. Its sample change was three
 Gem and one modular-bridge bundles with provenance, plus narrow separate FBX proof content.
 
-Released v1.2.0 (see installed documentation/source reference) supplies bounded runtime actors and one small Gem dispenser near the
+Released v1.2.0 supplies bounded runtime actors and one small Gem dispenser near the
 Platformer safe opening, using existing assets. The Gem is not a coin objective and adds no score
 or victory condition; existing content is not rearranged. Native spawning owns mechanics, while
 project scripts own timing/contact policy. Pot Pursuit, Basic3D and layout remain unchanged.
-Released v1.3.0 (see installed documentation/source reference)
+Released v1.3.0
 adds reusable Stompable/Contact Damage/Breakable mechanics, a small crate arrangement and converts
 the three existing patrol enemies to physical Kinematic actors. A project-scripted Heart prefab
 demonstrates optional break contents without changing the coin objective. Existing loose/heavy
 physics crates, route, Gem dispenser and unrelated game content are preserved. Checkpoints,
 objectives and expanded levels were outside that release's bounded proof.
 
-The completed v1.4.0 plan (see installed documentation/source reference)
+The completed v1.4.0 plan
 is released after independent PASS and owner acceptance. Four reusable Components supply
 recovery, explicit objective accounting and conditional rewards, with bounded session-only results.
 The introductory course has 42 coins, eight designated breakable boxes, three added compact
@@ -145,7 +161,7 @@ flow. Death preserves the attempt; Restart resets it; collected coins and accept
 not expiry/disappearance. Existing project assets suffice. Scoring, goal membership, reward meaning
 and finish policy remain project Lua/data; Pot Pursuit, Basic3D and approved layout are unchanged.
 
-The completed v1.5.0 plan (see installed documentation/source reference) explicitly
+The completed v1.5.0 plan explicitly
 authorizes a bounded Sky Orchard redesign, not merely another extension. Remove obsolete bridge
 content, repair the final span/arched collision, improve checkpoint landmarks and put unlocked Gems
 on short physical optional routes. Remove sample scoring, the black HUD backing and routine tutorial
@@ -156,7 +172,7 @@ control the pass; older release-time object counts/layout preservation do not ve
 edits. Keep useful blue Gem/Heart examples, character/coin scale, Pot Pursuit, Basic3D and layout.
 Reuse project/shared art with provenance; no new external assets/music or native sample policy.
 
-The completed v1.6.0 plan (see installed documentation/source reference)
+The completed v1.6.0 plan
 adds reusable physical driving, safe recovery and Workshop Rally, with two checkpoints, ordered
 course progress and three-level menu/results/Guide. Independent PASS and owner acceptance are complete. The owner
 approved one narrow Kenney kart/wheel intake with verified license/provenance; reuse existing
@@ -164,7 +180,7 @@ environment/audio first. Current Orchard/Boulder content changes only for necess
 Native mechanics remain generic; Lua/data owns gates, falling, finish and presentation. The first
 three-level milestone does not end game development. The plan owns scope and selected-asset limits.
 
-The completed v1.7.0 plan (see installed documentation/source reference) is released
+The completed v1.7.0 plan is released
 after independent PASS and owner confirmation. One workshop attendant in a safe Sky Orchard area proves supported skeletal FBX,
 authored idle/walk/greeting states and one committed marker effect. Lua owns its proximity/route
 and feedback; it adds no mandatory objective or combat/death policy. Narrow original Worker_Male
@@ -172,7 +188,7 @@ FBX reacquisition plus required dependencies/notices is approved, not a full pac
 Reuse current surroundings/audio and preserve the existing player/enemies and three-level flow.
 Actual native/Web FBX proof precedes the content addition; the plan owns exact limits and freeze.
 
-The completed v1.8.0 plan (see installed documentation/source reference), approved
+The completed v1.8.0 plan, approved
 2026-10-24, is released at `9bd65a8` after independent PASS and corrected-guard owner acceptance.
 It upgrades only Patrol Enemy 2 on Citadel Island into an
 obstacle-aware patrol/pursuit/return guard, using generic Kinematic navigation and perception.
@@ -182,7 +198,7 @@ The engine owns reusable movement/sensing, while Lua/data owns intent and presen
 actual native/browser physical proof precedes substantive encounter edits; exact scope lives in
 the plan, not a new GameDev redesign request.
 
-The completed v1.9.0 plan (see installed documentation/source reference), approved
+The completed v1.9.0 plan, approved
 2026-10-24 and accepted 2026-10-25, adds one optional Sky Orchard physical-mechanism section with
 a permanent bypass, one swinging and one breakaway assembly, and one hostile sentinel whose
 terminal ragdoll proves the shared runtime. The narrow approved shared-library Zombie_Male copy
@@ -191,9 +207,9 @@ Windows/Web checkpoints precede substantial sample edits. Preserve the friendly 
 corrected Citadel guard/bake, existing objectives, other levels/projects and layout. No full-course
 redesign or new completion rule. Exact component, asset, validation and freeze boundaries live in
 the plan. Both early proofs, independent checks and owner acceptance pass. See the implementation
-report and final test report (see installed documentation/source reference) for exact attributed evidence.
+report and final test report for exact attributed evidence.
 
-The extended capability roadmap (see installed documentation/source reference) uses Ultimate Platformer as the proving game
+The extended capability roadmap uses Ultimate Platformer as the proving game
 through approximately v1.12.x. v1.5 adds chase paths/cameras and v1.6 adds arcade vehicles: the first
 three-level milestone, not a finished/frozen sample. Later recommended releases add animated
 characters, navigating enemies, physical mechanisms, IK, persistent progression/prefab variants
@@ -203,7 +219,7 @@ an arbitrary level count. Implementation beyond the approved v1.12 plan needs in
 mechanics remain appropriate; scoring, goal membership, victory, healing amounts and unlock policy
 stay in project Lua/data. This direction does not authorize content reconstruction or edits now.
 
-The owner has approved v0.12.2 (see installed documentation/source reference)
+The owner has approved v0.12.2
 to remove native collection/HUD policy from both samples and expose the demonstrated missing
 user-side controls. The owner-approved release now supplies these controls; see
 [SCRIPTING_API.md](SCRIPTING_API.md). The migration preserves current owner layout/content;
@@ -211,17 +227,17 @@ it is not a new level-design pass. Ordinary rule changes belong in project scrip
 authored properties, not legacy collection C++. Project notes distinguish current policy from
 historical pre-API-12 capability gaps and unperformed physical listening/playtest checks.
 
-The completed v0.12.3 stabilization plan (see installed documentation/source reference) scoped
+The completed v0.12.3 stabilization plan scoped
 bounded real-use checks and corrections, not a new game-design pass. Preserve current owner Scene,
 collider and Material improvements; release-time snapshots never override them. The plan owns the
 version-specific evidence budget and handoff, while ordinary game development continues here.
 The v0.12.3 implementation changes no game content or gameplay behavior. Its
-final report (see installed documentation/source reference) records carried evidence and explicit current
+final report records carried evidence and explicit current
 owner waivers for tooling-limited checks, not an automatic reuse of prior release waivers.
 
 | Project | Current work | Local design / playtest notes |
 | --- | --- | --- |
-| Ultimate Platformer (see installed documentation/source reference) | Sky Orchard: expanded platforming course, coins, healing hearts/heart HUD, moving platforms and animated hazards | GAMEPLAY_NOTES.md (see installed documentation/source reference) |
+| Ultimate Platformer | Sky Orchard: expanded platforming course, coins, healing hearts/heart HUD, moving platforms and animated hazards | GAMEPLAY_NOTES.md |
 
 Both are ordinary independent projects with their own Main Menu, gameplay Scene, Build Settings,
 input, scripts, Materials, and asset/license closure. Open one through the launcher or explicit
@@ -230,7 +246,7 @@ or approval-time hashes. There is no engine-wide canonical game or synchronizati
 
 ## Work boundary
 
-Released v0.12.6 (see installed documentation/source reference) bundles
+Released v0.12.6 bundles
 both current samples as immutable installed sources and creates writable copies through New Project.
 It preserves their current authored content, not a new level-design pass. Their usable approved
 assets/notices form this milestone's initial starter collection; no implicit shared asset mount.
@@ -243,7 +259,7 @@ owner/Architect for proportionate engine work, not hidden inside an unrelated co
 
 Owner-authorized content and maintenance commits may land on main without an engine version/tag.
 Preserve current owner edits and exclude personal editor state unless specifically authorized.
-Validation follows the actual change and the shared testing policy (see installed documentation/source reference);
+Validation follows the actual change and the shared testing policy;
 documentation/provenance maintenance alone does not require an engine release gate.
 
 The September 10 camera-relative Character Motor and healing-pickup changes are part of the later
@@ -259,7 +275,7 @@ source: **reuse project assets → search shared library → Add to Project → 
 external content**. The installed library is read-only source storage. Copies carry dependencies
 and provenance, remain editable and build without the library. Neither Player gains a mount.
 Do not delete assets just because they are currently unreferenced. See the
-audio inventory (see installed documentation/source reference) and model policy (see installed documentation/source reference).
+audio inventory and model policy.
 Build Game uses the selected project's saved declaration and current dependency closure, not
 historical sample file totals or all root-library content.
 
@@ -268,12 +284,12 @@ introductory, chase and kart levels are the first milestone; continue naturally 
 through the extended 1.x capability releases. This document alone does not authorize implementation
 or require unrelated Pot Pursuit expansion. The owner approved
 retiring the root technical showcases and chair in
-v0.12.7 (see installed documentation/source reference). This supersedes the
+v0.12.7. This supersedes the
 earlier retention direction. Root retirement is implemented; useful tests use test-owned
 fixtures. Neither game must gain new content to authorize this retirement, and both current
 projects, Basic3D and downloaded libraries remain protected.
 
-This is practical groundwork for v2 AI-assisted development (see installed documentation/source reference):
+This is practical groundwork for v2 AI-assisted development:
 an LLM should increasingly use explicit project context and ordinary authoring/command/query
 capabilities, rather than editing engine internals for routine game tasks. It does not authorize
 an LLM integration, new API surface, or a new engine milestone.

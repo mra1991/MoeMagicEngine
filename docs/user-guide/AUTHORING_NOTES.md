@@ -2,12 +2,30 @@
 
 These are maintenance/handoff notes, not user instructions or a release-gate report.
 
-v1.13 product amendment: the current guide publishes the Manual and Ultimate Platformer only.
-Pot Pursuit's historical tutorial/source observations below remain attributed to their original
-baseline; the tutorial is no longer a shipped page or New Project choice. The old chooser figure
-is explicitly labeled historical. Current support and acceptance are recorded in the v1.13 report.
+## v2.1.0 guide scope
 
-## Baseline
+The maintained offline pages are the index, Manual, Windwake Courier (stable file name
+`ULTIMATE_PLATFORMER.md`) and, when included, Cinder Relay. The package also ships
+`GETTING_STARTED.md` separately. Keep sample filenames and source identities distinct from
+display titles. Do not change the project or user save identity to update the chooser name.
+
+- Cross-check Layout and Designer actions against the editor, especially **Send** versus
+  **Execute one proposal**, the exact approval boundary, and optional remembered Local access.
+- Read each sample's Build Settings, Input Actions, save policy and menu/Results scripts.
+  Windwake stores chapter completions, awards and best places; Cinder stores confirmed solo
+  goals separately from transient Concourse rounds. Check an actual Scene for reference wiring.
+- Keep Markdown links local between published pages. The Pandoc filter rewrites these links,
+  handles a distribution without Cinder and turns private project links into local-copy
+  guidance. Keep the declared figures in `publication/` and their historical attributions.
+- Source inspection documents behavior; it is not proof of installed acceptance, physical
+  controllers, heard audio, model quality or browser permissions. This editorial pass adds
+  no screenshots or new qualification claims. Use the matching release record for those.
+
+## Historical notes — original v0.12.3 tutorial baseline
+
+Everything below records the original writing pass, not present-day configuration, test
+coverage, package contents or instructions to repeat that work. The former Pot Pursuit
+tutorial is retired; the v0.12.6 chooser figure is explicitly historical.
 
 - Engine tag and HEAD: **v0.12.3**, `f6fbca1` (`chore(release): establish v0.12.3 real-game stabilization baseline`).
 - Authored content: the actual current `Projects/UltimatePlatformer` and `Projects/PotPursuit` files in that checkout, including newer owner-authored course/collider/Material changes carried into the tag.

@@ -5,6 +5,12 @@ Moe Magic Engine uses one strict project input asset at
 may select another contained asset with `--input-actions`. The editor panel changes only the fixed
 project-default document through complete validated value requests.
 
+**Local play in v2.1.0** reuses format 3. Define an action once. Use `P1:Move` or
+`P2:Move` in Lua to read a slot; don't put those prefixes in the input asset.
+With both first-person views active, the first mapped pad goes to P2 on the right.
+P1 uses keyboard/mouse or the next pad. See [Local split-screen](user-guide/USER_MANUAL.md#local-split-screen)
+for the rig setup and capture rules.
+
 The v1.21 first-person rig uses format 3 unchanged. Bind its named **Look** action as Axis2D
 with a RightStick binding and dead zone. Stick input is a turn rate in degrees/second.
 Mouse look is displacement from a host-owned relative cursor, not another Axis2D binding:

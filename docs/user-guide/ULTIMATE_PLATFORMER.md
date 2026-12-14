@@ -1,98 +1,181 @@
-# Ultimate Platformer — Complete Game Tutorial
+# Windwake Courier — Campaign and game tutorial
 
-## v2.0.1 changes
+A storm has broken the mechanisms that protect the sky islands. As the courier, carry
+Mira's wind vane to the workshop, follow the Ironjaw crew into the quarry and help Ivo
+and Nia restore the weather engine. This sample is by Mohammadreza Abolhassani / Moe Magic Games.
 
-The living menu has compact, consistent buttons and an in-game Guide. Level Select still opens
-all three courses. The changes focus on one section per course: the Ruined Ridge approach and
-optional raised cache in Sky Orchard, the staggered crate route and refuge in Curved Ravine, and
-the ramp, Boost and Breaker shortcut at Workshop Rally's Service Yard. Existing progression and
-save identities are unchanged. These are bounded section improvements, not redesigned courses.
+Choose **New Project > Windwake Courier** and make a writable copy outside the installation.
+Open `assets/scenes/main_menu.json`, press **Play** and click **Game**. Use **Level Select**
+to try any chapter without resetting progress. **New Game** asks to erase saved progress
+before starting Sky Orchard. Prefer **Continue** for a saved run.
 
-## Curved Boulder Run (v1.16 candidate)
+The former **Ultimate Platformer** template retains its `UltimatePlatformer` directory
+and existing game identity in the source project. Older personal projects are not replaced
+by an editor upgrade. Use the current template to follow this tutorial.
 
-Select Boulder Run for Opening Quarry, Curved Ravine and Covered Canyon. Two green-flag refuges
-divide the retry cost; the final flag leads to Results through the existing completion/progress
-flow. The design target is roughly 5–8 minutes excluding retries, not measured acceptance.
-The front-facing route-guided camera uses conventional controls: **S/down-stick escapes toward
-the camera, W/up moves away, A/D steer screen-left/right, Space/Face South jumps**.
-The three-heart/six-unit Health policy remains distinct from Orchard's 300 units.
+## Ten chapters
 
-The 2.5 m sphere uses a 1K ambientCG Rock030 colour map, CC0, on a UVSphere; native Rolling Visual
-follows achieved travel, not absolute distance after teleport. Shared Library Rock_2 is copied
-with its Quaternius notice into the project. The reusable `boulder-rock-support.prefab.json`
-preserves grounded Model/collider bounds; keep its dependencies when reusing it.
-Refuge/arm/stop/reset markers are project data. Reset acknowledgement and actual recovered pose
-precede the two-second departure grace. Empty hearts suspend the chase; blocked recovery offers
-Restart/Main Menu rather than an automatic retry. Finish still grants no new Coin/Gem objective.
-Early native/browser proof passed before course expansion; final pacing/gamepad judgments remain
-separate owner acceptance. Orchard, Rally, living menu and earned progress are unchanged.
+The table follows **Next** on Results. Each file is under `assets/scenes/`. The four
+climbs each offer three optional Gems. The other chapters have their own goals.
 
-## Six-act Sky Orchard (released v1.15)
+| Chapter | Route and objective | Scene |
+| --- | --- | --- |
+| 1. Sky Orchard | Cross the terraces and ferries, pass the machinery and climb to the wind vane. | `gameplay.json` |
+| 2. Workshop Rally | Deliver the vane via Orchard Road, Service Yard and Ridge Return. | `workshop_rally.json` |
+| 3. Quarry Escape | Carry the core out of the mine. Follow the cave lamps, dodge the boulder and jump the cut spans. | `boulder_run.json` |
+| 4. Lantern Marsh | Take Ivo's ferry and the canal shuttle through the stilt village to the lock house. | `lantern_marsh.json` |
+| 5. Reedwater Rally | Carry the glass valves from Quayside over the Canal Bridges to High Lock. | `reedwater_rally.json` |
+| 6. Floodgate Escape | Outrun the advancing flood and jump the sluice cuts with the turbine plans. | `floodgate_escape.json` |
+| 7. Clockwork Foundry | Time the freight conveyors and forge lift to recover the regulator. | `clockwork_foundry.json` |
+| 8. Ashrail Rally | Race from Railhead through Transfer Yard to Smelter Row with the regulator. | `ashrail_rally.json` |
+| 9. Ironjaw Pursuit | Escape the runaway drill on the service rails. Watch for loose ore and broken spans. | `ironjaw_pursuit.json` |
+| 10. Stormspire | Ride the sails, stomp the Ironjaw Foreman and enter the weather engine. | `stormspire.json` |
 
-Travel through safe Arrival, Terraced Gardens, Machinery, Ruined Ridge, Cloud Crossing and Citadel
-Ascent. Three small checkpoint flags reduce the cost of failure; recovery preserves collected
-Coins/broken boxes in this attempt. Restart resets the attempt. Continue restores a saved level
-destination, not your mid-level world/checkpoint. First-time exploratory pacing is an owner-tested
-target, not a measured time guarantee.
+## Default controls
 
-Explore west of Gardens for Blue. All fixed Coins open Green's optional route; all designated
-boxes open Pink's different route. Unlocking does not award a Gem: physically reach and collect it.
-The ordinary summit finish never requires a Gem. Counter-Gem icons are dim while locked, soft
-when available and bright when claimed. Hidden Blue starts available. Finish saves committed
-earned Gems; known older progress retains completion/Green/Pink and adds unearned Blue.
+| Where | Keyboard | Standard gamepad |
+| --- | --- | --- |
+| Navigate / confirm / Back | Arrows / Enter / Escape | D-pad / Face South / Face West |
+| Climb: move / turn camera | W A S D / left and right arrows | Left stick / right stick X |
+| Climb: interact | E | Face West |
+| Pursuit: steer | A / D | Left stick X |
+| Climb or pursuit: jump | Space | Face South |
+| Rally: accelerate / brake into reverse | W / S | Right / left trigger |
+| Rally: steer / service brake | A and D / Space | Left stick X / Face South |
+| Rally: recover | R | Face North |
 
-The living menu has two decorative animated walkers, the same daytime sky and quiet Happy Clappy
-music (OwlishMedia, CC0). Sky Orchard plays the same clip more quietly; browser audio needs a user
-gesture. Credits and bundled notices identify the selected Kenney/Quaternius/OwlishMedia assets.
-The in-game Guide has six pages. All three courses remain directly accessible from Level Select.
+Use **Settings > Controls** to inspect or rebind gameplay actions; the Guide and on-screen
+hints show defaults. Closing Controls or Graphics returns to Settings first. **Guide** has
+six pages. **Quit** stops preview in the editor or closes the standalone Windows Player.
+In Web, reload the page to play again after Quit.
 
-![Actual v1.15 native candidate Arrival with three-Gem HUD and daytime sky](publication/orchard-arrival-v1150.png)
+## Climbing and Gems
 
-Developer-host Debug Player capture,1536x864,2026-11-04. This is actual final authored content,
-not an installed-product, controller-feel or full-playthrough acceptance claim.
+Sky Orchard takes you through Arrival, Terraced Gardens, Machinery, Ruined Ridge, Cloud Crossing
+and Citadel Ascent. Use the checkpoint flags. Side paths lead back to the main route. For
+Blue, try the western loop above the gardens. Keep climbing past the old Finish Garden to
+the vane tower. In Stormspire the Foreman must be gone before the final exit can activate.
+
+| Climb | Counted Coins | Designated boxes | Checkpoints |
+| --- | ---: | ---: | ---: |
+| Sky Orchard | 60 | 16 | 3 |
+| Lantern Marsh | 15 | 7 | 3 |
+| Clockwork Foundry | 16 | 7 | 3 |
+| Stormspire | 16 | 6 | 3 |
+
+Collect the counted Coins for **Green** and break the designated boxes for **Pink**.
+Complete the counter, then reach and collect the Gem. Unlocking it is not a claim.
+**Blue** is hidden and available from the start. Icons are dim while locked, brighter
+when available and fully lit when claimed. Finishing a climb does not require Gems.
+
+Three graphical hearts represent 300 Health. A partial heart uses the half icon; the
+number gives the exact amount. A common hazard costs 50. In Orchard, a carrot restores
+3 and a Heart restores 100, up to the cap. A pickup stays available at full Health.
+Falling below the course is lethal. Recovery keeps the current attempt's collected
+items, broken boxes and claims; Restart or Replay builds the world anew.
+
+![Historical Orchard Arrival with three-Gem HUD and daytime sky](publication/orchard-arrival-v1150.png)
+
+*Historical v1.15 Debug Player capture, 1536×864. It illustrates the Orchard HUD and
+daytime sky before the current campaign, not the current course or an installed test.*
+
+## Pursuits
+
+Choose **Level Select > 03 Quarry Escape**. Release W/S: the courier runs automatically.
+The camera looks back, so A and D always mean **screen-left** and **screen-right**.
+Watch for **Move LEFT**, **Move RIGHT**, **GAP AHEAD** and **JUMP NOW**. Jump off the
+last solid surface. Forward demand cannot carry you across a pit or through a crate.
+The pursuer closes while you are blocked.
+
+All three pursuits have two checkpoint refuges and **three hearts**. A normal hazard
+costs one heart and gives brief flashing protection. A shelter Heart restores one,
+up to three. A pit or the physical pursuer can defeat you even with hearts left.
+Recovery restores all three, resets the threat behind the refuge and gives you a
+short head start. If a reset is blocked, use Restart or Main Menu.
+
+| Scene | Runner / threat speed (m/s) | What to inspect |
+| --- | ---: | --- |
+| Quarry Escape | 7.30 / 7.54 | The cave boulder is 10 m across, twice its earlier diameter. Collision and Rolling Visual both use a 5 m radius. |
+| Floodgate Escape | 7.60 / 7.84 | A moving flood front follows the spillway. Time the jumps over the lock cuts. |
+| Ironjaw Pursuit | 8.00 / 8.24 | The moving drill follows a different rail route with more frequent lateral warnings. |
+
+In Edit, inspect **Character Motor Behaviour > Movement Basis > AutoForward** and
+the linked **PathGuided** camera at 180°. The motor steers using the camera's heading;
+collision and gravity determine actual progress. See [Auto-forward movement](USER_MANUAL.md#auto-forward-movement).
+
+All three use `boulder_run_controller.lua`. The `boulder` reference means the current
+physical threat, even in the other two chapters. The script projects the courier onto
+the route, uses the achieved position to select warnings and waits for an acknowledged
+reset after recovery. Keep each section's reset, refuge, arm and stop markers in order.
+Test both normal recovery and a fallback to the start. For the boulder, keep its
+centered child model, physical radius and roll radius in agreement.
+
+## Rallies
+
+Race Cobalt and Lime through **six ordered gates and the finish**. Wait for all three
+drivers to sit and the three-second countdown to finish. Watch the HUD for place,
+remaining distance, bends and missed gates. A missed gate requires turning back or
+using Recover. You can finish in any place to advance the story.
+
+- The left stick steers; its vertical axis is not an accelerator. S / left trigger
+  first brakes, then reverses. Space / Face South is a brake, not a jump.
+- **Thunder** boosts forward travel. **Star** removes the shortcut barrier for everyone.
+  A rival can claim either first. Watch for the service cut after gate 2 in Workshop
+  and Reedwater, or gate 4 in Ashrail. Rejoin the marked road and keep the gate order.
+- **Recover** returns to a safe checkpoint or start position. Gate credit remains, but
+  lost distance can cost a place. Restart or Replay starts a new race.
+
+Open the Rally Kart in Edit. A Dynamic body and Box drive the chassis; four direct-child
+pivots carry the wheels. Each driver plays SitDown and holds the pose with two hand
+constraints. The human kart uses **Vehicle Input** in Pedals mode. The other karts use
+**Vehicle Route Driver**. Each car owns its gate counter and recovery bindings.
+`rally_race.lua` caps measured route progress at the next legal gate, then compares
+finish frames. Joint first still earns a win. The score encodes place: 3, 2, 1 mean
+first, second, third. See [vehicle authoring](USER_MANUAL.md#authoring-an-arcade-vehicle-introduced-in-v16).
+
+## Saved progress and compatibility
+
+Wait for **Progress saved** on Results before closing the game. **Replay** starts
+the same chapter, **Next** follows the table and **Main Menu** returns home. Finishing
+Stormspire shows the ending, not an automatic loop. Continue then selects the first
+unfinished chapter if any; after a full run it revisits Stormspire. Directly opening
+Results without a matching run does not award a completion.
+
+- **Level Select** always offers ten chapters. It shows completion or best rally place,
+  plus totals out of 10 chapters, 12 Gems and 3 wins. A later replay with fewer awards
+  or a worse place does not erase your best result.
+- **Continue** becomes available with meaningful saved progress. It starts a chapter
+  from its entrance, not at a checkpoint. In-chapter positions and pickups are not
+  snapshots on disk. Finish to bank awards. **New Game** resets slot 1 only after
+  confirmation and a successful reset; **Cancel** preserves it.
+- The game reads known project schemas **1–3** into memory and writes **schema 4** on
+  recognized completion. Neither opening a save nor renaming the template rewrites it.
+  Existing Sky Orchard, Workshop Rally and Boulder Run keys, earned Gems and Rally Win
+  are retained. An old Workshop win also counts as best place 1. Quarry Escape still
+  uses the `boulder_run` key. Unrecognized versions and fields are not silently reset.
+- On a storage error use **Retry** / **Retry Progress**, or **Play Without Saving** /
+  **Session Only** to proceed without relying on a save. Editor Play and standalone
+  Player use separate saves. Browser saves are origin-specific; a new Preview port,
+  private session or cleared site data may leave a save unavailable. New Project creates
+  a fresh game identity. Manually copying the folder preserves its existing identity.
 
 ## Retained reusable Garden mechanics
 
-Sky Orchard now starts with a small sequence of carrot trail, ordinary/three-hit/Question
-crates, a two-root physical stack beside the low step, a blue repeatable Bouncer and two red TNT
-crates. TNT is now in Cloud Crossing with a safe bypass. Touching or bouncing on red TNT starts its warning;
-move away before the three-second fuse. The neighbour uses its own shorter chain delay.
-These mechanics do not change the three courses' menu access or saved Gem keys.
+The Orchard opening has a carrot trail, one-hit and three-hit crates, a Question crate
+and a repeatable blue bounce pad. Try the stack near the Workshop. In Cloud Crossing,
+the red crates warn when touched or bounced on. Move clear before the three-second
+fuse; the neighboring crate can follow on a shorter delay.
 
-Orchard has300 Health across three hearts. A carrot heals3 (1%); a Heart heals100. The numeric
-readout makes small heals visible; a partly filled100-unit heart uses the half icon. Full Health
-leaves pickups available. Ordinary enemy/contact/cannon damage is50; falling remains lethal.
-Boulder Run and Workshop Rally still use six Health with the same three-heart HUD.
-
-Question crates spawn three independent carrots. Their container expires at30s; collecting one
-does not retire its siblings. The optional icon travels from the pickup's world location to the
-HUD; credit happens immediately, not on arrival. The current composition has60 fixed Coin members and16 Break box
-members. A blue nonbreaking pad earns no box credit. Recovery retains this attempt's collected/
-broken state; Restart rebuilds it. Orchard placements retain v1.15's redevelopment. Boulder uses
-the v1.16 curved-chase recipe above; Rally's course, control, vehicle and recovery policy remain.
+Question crates release three independent carrots. Collecting one does not remove its
+siblings. The container expires after 30 seconds. Credit happens before the optional
+pickup icon flies to the HUD. The blue bounce pad never grants box credit.
 
 To reuse the recipes, instantiate the named `orchard_*.prefab.json` assets in a writable copy.
 Keep the required unique collector name Character, configure an optional Canvas emitter by name,
 and retain the dependency/provenance files when copying assets. Carrot is Kenney CC0; Question
 Cube/Bouncer are Quaternius CC0. Shared Library tags describe art, not automatic game mechanics.
-This guide describes the candidate; independent installed and owner feel/fairness checks remain
-separate from the recorded early native/browser/agent proof.
 
-## Compact menu (v1.13 release)
-
-Home offers **Continue**, **New Game**, **Level Select**, **Guide**, **Settings**, **Credits**
-and **Quit**. Continue is unavailable until a completed level or earned Gem establishes meaningful
-saved progress; a destination field alone is not progress. Level Select shows all three courses
-and the completion/Gem/Rally Win summary. Settings contains Controls and Graphics. Back/Escape returns
-to Home; closing a generated Controls/Graphics overlay returns to Settings first.
-
-The owning Canvas uses `main_menu.lua`, keeping menu navigation and storage policy in the project.
-Unknown/newer or unavailable saves show contextual Retry / Play Without Saving choices. Session-only
-play never claims to reset saved progress. New Game confirmation waits for the matching durable
-Reset receipt, then clears transient results and transitions on a later frame. Cancel changes no save.
-Existing Results policy, game identity and gameplay Scenes remain unchanged.
-
-## Optional utility cache (v1.12)
+## Optional utility cache
 
 On the east side of Ruined Ridge, approach **Utility lever**. The prompt shows
 the default **E / gamepad West** action; use Controls to rebind Interact. Press once to animate
@@ -108,34 +191,19 @@ Inspect the Character's Interactor, lever/cache Interactable, cannon Prefab Spaw
 `utility_projectile.prefab.json`, and Utility framing zone. The separate Utility Canvas owns the
 prompt and `utility_cache.lua`; `utility_cannon.lua` owns firing cadence/area rules. Engine
 Components own selection, physics, damage and camera pose. No C++ edits are needed to compose
-these mechanics. Existing progress, routes and the friendly Workshop attendant are unchanged.
+these mechanics.
 
-## Saved progress and shared Gems (v1.11)
-
-The Main Menu's Level Select shows durable completion and Green/Pink Gem awards. **Continue** uses
-the saved destination when meaningful progress exists; all three levels remain available through
-Level Select. Results waits for progress loading/saving
-before Replay/Next/Menu. Previously earned Gems are retained even if a later run earns fewer.
-Death and ordinary Restart only affect the current attempt.
-
-**New Game** asks for confirmation, resets saved progress, waits for success, and then starts Sky
-Orchard with empty transient results. **Cancel** leaves progress untouched. On error, **Retry
-Progress** reloads before reconciling; **Session Only** explicitly continues without promising
-saved progress or a successful reset. Unknown newer saves are not silently overwritten.
-
-Use a fresh writable sample from New Project for learning. Its save identity is separate from
-other newly created copies. Editor Play saves are separate from standalone Player saves. Browser
-saves are origin-scoped; private/Guest mode and new local Preview ports may not retain them.
+## Shared Gem variants
 
 The existing green/pink objective prefabs now share `objective_gem_base.prefab.json`. Their paths,
 claim policy, visual reference, collider, rotation, sound and expiry are preserved. The pink variant
 overrides only its root name, model and particle colors. Inspect/edit through Asset Browser; if you
 edit the base, explicitly preview and accept Refresh Base before saving affected variants.
 
-## Citadel guard (v1.8)
+## Citadel guard
 
-Sky Orchard's **Citadel guard (green)** (formerly Patrol Enemy 2) patrols around the rock on Citadel Island. Enter its sight to
-draw it toward you; move behind **Citadel cover rock**, at `(15,3.6,-63.5)` between the patrol
+Sky Orchard's **Citadel guard (green)** patrols around the rock on Citadel Island. Enter its sight to
+draw it toward you; move behind **Citadel cover rock**, at `(15.5,3.6,-63.5)` between the patrol
 points, until it physically blocks the guard's line of sight. There is no hiding/crouching button.
 Stay on the opposite side or leave its leash and watch it return
 home. It cannot see through solid cover or track an unseen live position. Side contact still hurts;
@@ -155,9 +223,9 @@ stale: Stop, **Bake Navigation**, Save, then Play or Build. Failed/cancelled bak
 file. Undo restores a reference change, not previous external bake bytes. No compiler is required
 for normal users. See [navigation authoring](USER_MANUAL.md#navigation-guards-v18).
 
-## Workshop attendant (v1.7)
+## Workshop attendant
 
-Sky Orchard now has one friendly, nonblocking attendant on the workshop island. It alternates
+Sky Orchard has a friendly, nonblocking attendant on the workshop island. It alternates
 Idle/Walk along a short safe route and greets a nearby player once, rearming after the player
 leaves. The nonlooping greeting's `hello` marker plays a quiet existing chime. It has no collision,
 health, objectives, rewards or effect on level completion. Existing player animation remains glTF.
@@ -174,68 +242,23 @@ Do not use it as a runtime-spawnable actor. See [controller authoring](USER_MANU
 The source pack's original FBX exceeds four influences on 92 vertices and is not the supported
 sample model. The distinctly named derivative has reproducible strongest-four conversion and
 preserved CC0/source notices. Add to Project carries those records; do not replace it with the
-over-limit original or discard the provenance to make a build pass. This addition leaves the
-three-level flow, 42 Coins, eight boxes, checkpoints and optional rewards unchanged.
+over-limit original or discard the provenance to make a build pass.
 
-## Three selectable levels (accepted v1.6 baseline)
+## Build a smaller Orchard
 
-Create a writable Ultimate Platformer copy from **New Project**, open its Main Menu and press Play.
-Choose **Sky Orchard**, **Boulder Run** or **Rally**. Guide's fourth page explains the
-kart separately from Character jumping. Results Replay uses the actual last completed level;
-Next goes Orchard → Boulder → Rally. Rally has no further Next destination. Optional Green/Pink
-Gem results remain exclusive to Orchard; Rally records a placing rather than a race time. v1.11 adds the
-bounded durable progress described above.
-
-Rally is a three-kart point-to-point race with three sections: Workshop departure, Service-yard
-crossing and Ridge return. Broad bends, grounded slalom crates, a modest ramp, two checkpoint
-pads and visible fence boundaries lead to the large finish flag. Wait for all three Workers to sit
-and the three-second countdown to finish.
-Pass the six cyan route gates in order. Re-entering a gate does not add progress; reaching the
-finish early does not win. Recovery retains accepted progress; Restart clears the attempt.
-
-Default kart controls are **W / RT** to drive, **A/D / left-stick X** to steer, **S / LT** to brake
-into reverse, **Space / South** for service brake, and **R / North** to recover. Simultaneous
-forward and reverse pedal demands brake; left-stick Y does not drive this Pedals-mode kart.
-These are named Input Actions and can be rebound in Controls. Space/south still means Jump in the
-two Character levels. Slow before corners; Recover returns to the latest safe checkpoint (or the
-initial yard). A blocked reset is reported with Restart/Main Menu options rather than teleporting
-into an obstacle. The HUD shows place, gates and recovery. Any live racer can claim Thunder for a
-short forward boost, or Star to clear a service-yard crate for everyone. Neither is required.
-Crossing the finish after all six gates records your placing; first and joint first earn Rally Win.
-Replay starts a fresh race. An earned win and earlier completions/Gems survive a later loss.
-
-To study the composition, select the Rally Kart: one physical Box/Dynamic body owns driving;
-four direct-child pivots receive suspension/steering/spin, with shared static wheel art below them.
-The unchanged Worker plays SitDown once, holds its seated pose and uses two hand IK constraints.
-Countdown starts on actual animation completion, not an elapsed-time guess. Recovery retains
-the pose; Restart replays entry. Follow Camera uses YawOnly to keep
-the horizon stable. Each car owns a separate gate counter. The project coordinator compares actual
-route distance, capped at the next legal gate, and never moves a rival by teleportation. Native
-systems own motion, contacts and Health. See the manual's vehicle
-authoring section to reuse this setup. Windows/Web Build Game includes only declared project
-dependencies and required notices through the existing workflow; no external tooling is needed.
-
-The remainder teaches the preserved Orchard construction; Boulder/Orchard scene layouts and
-mechanics are not rebuilt by the Rally addition. Course feel, pacing and physical gamepad acceptance
-remain explicit owner judgments, not inferred from these instructions.
-
-Build **The Sky Orchard**, a third-person collection platformer: cross floating islands, ride reversing ferries, push a climbing crate, avoid animated hazards, collect 42 Coins, break eight designated boxes, use two checkpoints, and manage three graphical hearts. Reach the exit to finish; Green Coin/Pink Box Gems are optional mastery rewards.
-
-This tutorial follows the actual `Projects/UltimatePlatformer` content at the documentation baseline, not an earlier five-coin demo. It teaches a construction sequence rather than asking you to paste the finished Scene JSON. Rounded numbers are practical authoring values; the supplied project remains the exact reference solution. See the [edition and verification status](README.md).
-
-You need an authorized current Moe Magic editor and the supplied project assets/scripts. General editor operations are explained once in the [User Manual](USER_MANUAL.md). Keep the reference project intact and build in a separate project.
+The rest of this tutorial takes apart **Sky Orchard** one system at a time. Keep a
+reference project and a second writable learning copy. Start by reproducing one
+crossing, a pickup and a checkpoint. Keep the sample's saved declarations for full
+campaign tests. The example positions below are local to identity groups and rounded;
+use the actual project for complete dependencies, later stages and exact transforms.
+See the [User Manual](USER_MANUAL.md) for general editor operations.
 
 ![An independently created Ultimate Platformer copy displayed in the editor](publication/installed-sample-help-v0126.png)
 
-*Genuine v0.12.6 developer-host capture, reused unchanged for orientation. The Help menu is
-open over the stopped Game view; this is not new gameplay or clean-host evidence.*
+*Historical v0.12.6 developer-host capture of the old template. It shows Help over
+a stopped Game view, not the current course.*
 
 ## Table of contents
-
-The project also includes an optional [runtime Gem dispenser](#optional-runtime-gem-dispenser)
-near the starting area. It is separate from the 42-coin objective.
-The base construction below places 27 Coins; the progression section adds the remaining 15.
-Released v1.3.0 added [stompable crates, physical patrol enemies and Heart contents](#stompable-crates-enemies-and-heart-contents).
 
 1. [Prepare the project and assets](#1-prepare-the-project-and-assets)
 2. [Organize the gameplay Scene](#2-organize-the-gameplay-scene)
@@ -252,107 +275,35 @@ Released v1.3.0 added [stompable crates, physical patrol enemies and Heart conte
 13. [Build and play the complete game](#13-build-and-play-the-complete-game)
 14. [What to reuse in your next game](#14-what-to-reuse-in-your-next-game)
 
-## Current two-level flow, checkpoints and optional rewards
-
-The supplied v1.5.0 project has **Sky Orchard** and **Boulder Run**, plus Main Menu, Guide and
-Results. Build Settings declares those five Scenes; both levels are selectable immediately.
-Sky Orchard has 42 counted Coins and eight designated breakable boxes. Loose pushables and enemies
-are not Box objectives. Coins do not expire, and collecting everything is not required to finish.
-
-Extend the base islands with Sky Steps, High Orchard and Finish Garden, using the current sample
-as the placement reference. The obsolete starting ramp is removed. One Bridge_Small span at
-(15,5.6,-98), yaw 90, scale (1,0.5,1.2) replaces the repeated final arches. Fit each arched deck with
-five separate Static box segments on an unscaled grouping root; never use one oversized hidden box.
-Use the collider overlay to compare entry, crest, seams and exit against the art, then walk them.
-
-Attach Respawnable to the Character: delay 0.7, restored Health 6. The two checkpoint triggers
-are at (0,0.5,-34) and (15,5.6,-87), with Box size (2,3,2), center (0,1,0), offset (0,1.1,0).
-Each has a small Goal_Flag child, base and modest Point light. Bind
-`checkpoint_presentation.lua` to player/flag/base/light. Native Checkpoint owns chime/burst;
-the script observes committed selection and dims the previous marker.
-
-Select all counted Coins in a Script Objective Counter and the eight designated boxes in a Break
-counter. The independent Conditional Rewards use the existing Green/Pink prefabs and
-`objective_gem.lua`. Green sits on the western precision-jump spur; Pink on the eastern
-crate/shelf spur. Both return to High Orchard before the distinct finish. All counted prerequisites
-are before these branches; nothing is locked behind its own reward. Only physical collection claims
-an award. Death keeps collected/broken objects and claims; unclaimed live Gems remain collectible.
-
-The finish trigger at (15,6.6,-109) completes Sky Orchard without either Gem. Results shows the
-level name and earned icons, not score/best. Replay resolves the last result's actual Scene;
-Next Level advances from Sky Orchard to Boulder Run, then Workshop Rally. Direct-entry Results
-shows no fabricated completion. Detailed attempt results remain session-only; v1.11 also saves
-accepted level completion and the two earned Gems as described above.
-
-### Historical v1.5 Boulder Run recipe (superseded by the v1.16 section above)
-
-Create `boulder_run.json` as a separate three-section course. Reuse the Character/animation/hearts,
-but choose World movement basis at yaw 0 and a FixedHeading Follow Camera at heading 180,
-distance 10, height 4.8. W/forward advances negative Z although the Camera faces the player.
-The route includes lateral crate choices and two short jump gaps, safe refuges at Z -110/-230,
-and a final retaining barrier with side passages to the finish.
-
-The pursuer is a solid Kinematic sphere of radius 1.5 at (0,1.55,12), with Contact Damage 100 and
-Once PathFollower points (0,0,0) → (0,0,-359.5), speed 3.8, Play On Start off.
-Use the retained Cannonball on a child; `boulder_visual.lua` rotates only that child from
-path distance/radius. `boulder_run_controller.lua` owns phase/finish policy and references the
-pursuer, two checkpoints, fall trigger and finish. It starts only after leaving a refuge plus grace.
-On pending recovery it requests a paused safe reset behind the current checkpoint, waits for the
-reset revision and living player, then rearms after leaving safety. Blocked means Restart/Menu,
-never a lethal automatic retry. The boulder stops before the final barrier, outside the finish.
-
-The chase intentionally has no forced duplicate Coin/Box challenges. Its HUD hides unassigned
-optional counter/Gem bindings and retains hearts/failure feedback. Tune the 2–4-minute target in
-normal play; it is a pacing target, not a measured completion guarantee.
-
 ## 1. Prepare the project and assets
+
+Use **New Project > Windwake Courier** twice. In your reference copy, open
+`assets/scenes/gameplay.json`. In your learning copy, create a New Scene and Save As
+`assets/scenes/orchard_practice.json`. Keep the startup and campaign Scenes intact.
+Use the same project-relative model, image, Material, audio, prefab and Lua paths.
+This way the lesson starts with working assets, notices and Input Actions.
 
 ### Stompable crates, enemies and Heart contents
 
-Use a writable sample copy. Near the opening, the three new crates are at (-6, 0.5, 6),
-(-3, 0.5, 6) and (-6, 0.5, 3.5): one-hit, three-hit, and one-hit with Heart contents respectively.
-They are separate from the original loose/heavy pushable crates. Compose them using the
-[manual's Component steps](USER_MANUAL.md#reusable-platformer-interactions), then jump down
-onto a top. Observe the bounce, final break feedback and the contents crate's Heart.
+Inspect the one-hit, multi-hit and carrot reward crates near the Orchard opening.
+Use **Asset Browser** to instantiate `orchard_ordinary`, `orchard_multi` and
+`orchard_reward`. Follow [the Component steps](USER_MANUAL.md#reusable-platformer-interactions)
+to compare top contact, bounce, final break and optional contents. Test the carrot
+bundle only after creating the uniquely named, recovery-capable `Character`.
 
-The project-owned `reward_heart.prefab.json` uses existing Heart art, particle settings and chime.
-Its `spawned_heart.lua` amount property is 2: it heals only the authored collector name, never
-consumes at full/depleted Health, retries on trigger Stay if damage later makes room, and keeps
-its feedback owner for one second after collection. An uncollected Heart expires after 20 seconds.
-It never enters the coin registry or changes completion. A full-health test therefore deliberately
-leaves this reward visible; this is not a broken pickup.
-
-Patrol enemies 79–81 are now root solid Kinematic actors with Health 1, Stompable, Contact Damage
-and Breakable. `stomp_enemy_patrol.lua` preserves the previous triangle-wave travel/period/facing
-through native Kinematic targets. Their world poses, scale and Walk animation are preserved.
-The player controller observes native `contact_damage` for existing feedback without applying a
-second hit. Ordinary spikes, saws, ferries and the blue Gem remain; the progression section above
-supersedes the earlier HUD/terminal policy.
-Later tutorial sections record the original construction sequence; use these converted enemy
-Components/script for the current sample instead of the former enemy trigger-damage wiring.
+For an alternative reward, `reward_heart.prefab.json` uses `spawned_heart.lua` with
+`amount = 100`. Trigger Stay permits collection after later damage. It does not revive
+a depleted character or consume the Heart at full Health. The uncollected Heart
+expires after 20 seconds. On collection the visual retires first; feedback lasts another
+second. It is not a Coin, a counted box or a Gem.
 
 ### Optional runtime Gem dispenser
 
-In the supplied v1.2.0 project, walk onto the small blue pad near the start. One blue Gem appears
-just ahead, spins and disappears on pickup with a short pling/burst, or expires after ten seconds.
-Leave and re-enter after it disappears to repeat. It adds no score, healing or objective; existing
-victory, hazards, camera and controls remain unchanged.
-
-Inspect **Optional Gem Dispenser**: its Prefab Spawner references
-`assets/prefabs/reward_gem.prefab.json` with a live limit of one. The Script's `player` property is
-the authored Character reference. `gem_dispenser.lua` requests the actor on trigger entry and polls
-its ticket; `spawned_gem.lua` owns pickup policy and remaps its internal visual child. The actor's
-native Destroy After Time provides uncollected expiry. The root remains briefly after collection
-so its existing sound/particles can finish. See the manual's runtime-prefab section for authoring.
-When recreating this optional example, copy its prefab too; leave all coin/heart/hazard groups alone.
-
-1. Create a **Basic 3D** project named, for example, `Sky Orchard Workshop` using [New Project](USER_MANUAL.md#1-install-launch-and-choose-a-project).
-2. Use **New Project > Template: Ultimate Platformer** to create a writable reference copy, such as `Sky Orchard Reference`, in a separate user folder. Keep this copy as your reference; do not open/edit the installation's `Samples` originals.
-3. Copy the reference project's `assets/models`, `assets/materials`, `assets/images`, `assets/audio`, and `assets/scripts` into your learning project, preserving their relative structure and notices. These are supplied teaching inputs, not an instruction to download new packages.
-4. Keep or copy the supplied `assets/input/input_actions.json`; the required action names are Move, Turn, and Jump.
-5. Refresh the Asset Browser. Save your starter as `assets/scenes/gameplay.json`.
-
-Do not copy the reference gameplay Scene as the construction step. Compare it when you need a precise model path or final arrangement. Keep full supporting asset packages where practical; Build Game later selects the referenced dependency closure.
+For a separate exercise, create a trigger pad with **Prefab Spawner** referencing
+`assets/prefabs/reward_gem.prefab.json` and a live limit of one. Bind the `player`
+reference on `gem_dispenser.lua` to your Character. `spawned_gem.lua` handles
+collection; the native Destroy After Time supplies expiry. This older example
+remains as project assets, not a current Orchard objective or the Hidden Blue Gem.
 
 ### Asset map
 
@@ -374,7 +325,7 @@ All model paths below begin with `assets/models/Ultimate Platformer Pack - Dec 2
 This player uses the supported glTF variant; do not migrate its animation setup for the NPC example.
 Other FBX files must independently meet the bounded importer contract; GLB remains unsupported.
 Preserve the Quaternius CC0 notice. Audio provenance and selected WAVs are documented in the
-project's sound palette (see installed documentation/source reference).
+project's sound palette.
 
 ## 2. Organize the gameplay Scene
 
@@ -401,12 +352,18 @@ Moving Platforms - workshop ferry root: Kinematic
 Physics props                     individual Dynamic roots, not one parent group
 Audio
 Project Gameplay HUD              Canvas
-Project Result Canvas             Canvas
+Blocked Recovery Canvas           Canvas
 ```
 
-**Engine requirement:** Character, Dynamic, and Kinematic owners remain roots. **Sample choice:** Coins/Hearts/Hazards/Enemies are groups because the controller registers their direct children. Do not place an extra grouping object inside one of those groups without updating the controller's traversal.
+**Engine requirement:** Character, Dynamic and Kinematic owners remain roots. **Sample
+choice:** Coins, Hearts, Hazards and any trigger-only enemies are groups because the
+project registers direct children. Keep solid patrolling actors as independent roots.
+Do not add intermediate groups under the registered ones without adapting the script.
 
-Remove or repurpose the Basic 3D Camera/Light/Ground/Cube in your learning Scene. Keep only one primary Camera. Delay enabling the full `game_controller.lua` until all of its required references exist; incomplete reference setup will correctly reject Play.
+Use **Layout > 4 Split** for alignment and **2 by 3** to compare Scene and Game. Keep one
+primary Camera. Leave `game_controller.lua` disabled in the practice Scene until all
+required references exist. For the later campaign wiring exercises, work with the
+complete sample Scene in the learning copy.
 
 ## 3. Build the islands and route
 
@@ -445,7 +402,8 @@ Create `Character` at `(0,1,6)`, rotation zero, scale one. Add Components in dep
 | Collider | Capsule, radius 0.5, total height 2, center zero, nontrigger, layer 0, mask 65535. |
 | Character Controller | Mass 70; Maximum Push Strength 500; Gravity Factor 1; Maximum Slope Angle 50°; Maximum Step Height 0.4; Floor Stick Distance 0.5. |
 | Character Motor Behaviour | Move Speed 4; Turn Speed 120°/s; Jump Speed 5.5; Movement Basis FollowCamera; Movement Camera = Character Follow Camera. |
-| Health | Maximum 6; Starting 6. |
+| Health | Maximum 300; Starting 300. |
+| Respawnable | Automatic on depletion; delay 0.7 seconds; restored Health 300. |
 
 This is a native capsule character, not a Dynamic rigid body. Its push strength lets the climbing crate move deliberately. Test basic support and movement before adding hazards.
 
@@ -469,9 +427,9 @@ The root owns movement; the child owns rendered animation. That split lets the c
 
 ### Follow Camera
 
-Create a root with Primary Camera (FOV 62, near 0.1, far 180), Audio Listener and native
-**Follow Camera**. Target Character, choose Orbit, Heading 0, Distance 8, Height 3.4,
-Look At Height 1, Turn Speed 120 and Position Half-Life 0.08. Do not attach `orbit_camera.lua`
+Create a root with Primary Camera (FOV 66, near 0.1, far 180), Audio Listener and native
+**Follow Camera**. Target Character, choose Orbit, Heading 0, Distance 7.55, Height 4.38,
+Look At Height 0.71, Turn Speed 120 and Position Half-Life 0.08. Do not attach `orbit_camera.lua`
 to this Camera. The Character Motor selects **FollowCamera** basis and this Camera.
 One native fixed heading consumes Turn; post-LateUpdate damping affects only presentation.
 
@@ -482,7 +440,10 @@ movement in the new heading, jump and checkpoint recovery snap. Stop reveals the
 
 Create `Course Light` under Lighting, rotation `(-52,-32,0)`: Directional, color approximately `(1,0.96,0.88)`, intensity 1.5, ambient 0.12, Lighting Enabled and Cast Shadows on.
 
-Add `Course Sky Environment`: zenith `(0.10,0.24,0.55)`, horizon `(0.64,0.76,0.92)`, ground `(0.08,0.10,0.14)`, background intensity 1, PBR lighting 0.35. The reference also uses a Point accent around `(15,7,-40)` and a downward Spot around `(15,10,-63)`; add these after the sun/sky composition is readable.
+Add `Course Sky Environment`: zenith `(0.10,0.24,0.55)`, horizon `(0.64,0.76,0.92)`,
+ground `(0.08,0.10,0.14)`, background intensity 1 and PBR lighting 0.35. Assign
+`assets/images/kenney-skyboxes-day/skybox-day-2048.png` as the equirectangular
+background with yaw 20°. Start with the sun and sky before adding local accents.
 
 Use the supplied reusable Materials through [Materials](USER_MANUAL.md#7-materials-and-textures):
 
@@ -499,9 +460,9 @@ Do not turn every imported model into the same override Material: empty Material
 
 ### Build one Coin, then duplicate it
 
-Create `Coin Center` directly under Gameplay/Coins at `(0,1,-5.5)` with uniform scale 0.6. Add Coin.gltf, the coin Material, and tint approximately `(1,0.851,0.2)`.
+Create `Route Coin 01` directly under Gameplay/Coins at `(0,1,-13)` with uniform scale 0.6. Add Coin.gltf, the coin Material, and tint approximately `(1,0.851,0.2)`.
 
-Add a trigger Box Collider, center zero, size `(1.4,1.4,0.5)`, layer 0/mask 65535. Attach coin_spin.lua (see installed documentation/source reference) with Number properties:
+Add a trigger Box Collider, center zero, size `(1.4,1.4,0.5)`, layer 0/mask 65535. Attach coin_spin.lua with Number properties:
 
 - `degrees_per_second = 45`
 
@@ -509,21 +470,15 @@ The spinner reads rotation speed. The controller resolves explicit Objective Cou
 
 Add Particle Burst: count 8, lifetime 0.7, speed 2.4, spread 80°, gravity 3.5, sizes 0.16→0.02, start RGBA `(1,0.55,0.08,1)`, end `(1,0.15,0.02,0)`, emission 3, seed 9099.
 
-Duplicate the Coin recipe within the **Coins** group. The base route has seven initial-area Coins plus twenty route Coins; add the 15 progression Coins for the current total of 42. A close route uses these twenty positions in sequence:
-
-```text
-(0,1,-13)       (0,1,-15)       (0.95,1.5,-33.95) (0,1.5,-36)
-(-3,1.5,-38)    (-4,1.5,-40)    (3,1.5,-38)       (5,1.5,-37)
-(8,1.5,-37)     (11,1.5,-37)    (15,4.1,-40)      (15,4.1,-42)
-(15,4.6,-57.5)  (13,4.6,-60)    (16,4.6,-61)      (12,4.6,-63)
-(18,4.6,-65)    (15,4.6,-67)    (20,4.6,-59)      (25.5,4.6,-62)
-```
-
-The other six after Coin Center are near `(0,1.35,3)`, `(5.54,2.1,3)`, `(0,1.5,-32.24)`, `(5.5,0.7,-10)`, `(0,1,-9.24)`, and `(6.69,0.7,-5.86)`. The historically named `Coin Moving Platform` is currently a child of Coins, not a ferry attachment. Names are not behavior.
+Duplicate the Coin under **Coins**. For a ferry approach, use `(0,1,-13)`, `(0,1,-15)`
+and `(0.95,1.5,-33.95)` for the first three route markers. Add counted Coins to
+the Script Objective Counter explicitly. Duplicating an object does not decide whether
+it belongs to an objective. Test the last pickup and compare the HUD total before and
+after a checkpoint recovery.
 
 ### Healing hearts
 
-Create two direct children of Hearts at `(4,1.4,-34)` and `(18,4.6,-58)`. Use Heart.gltf, scale 0.8, white tint and the heart glow Material. Add a trigger Sphere radius 0.8, center zero. Attach coin_spin.lua with `degrees_per_second = 55` and `amount = 2` (Number).
+Create two direct children of Hearts at `(4,1.4,-34)` and `(18,4.6,-58)`. Use Heart.gltf, scale 0.8, white tint and the heart glow Material. Add a trigger Sphere radius 0.8, center zero. Attach coin_spin.lua with `degrees_per_second = 55` and `amount = 100` (Number).
 
 Their Particle Burst uses count 12, lifetime 0.65, speed 1.8, spread 80°, gravity 3.5, sizes 0.13→0.025, start `(1,0.08,0.19,1)`, end `(1,0.28,0.12,0)`, emission 2.
 
@@ -531,32 +486,38 @@ Hearts do not award Coin score or reduce the Coin objective. The controller cons
 
 ## 7. Add hazards and patrol enemies
 
-Hazard objects go directly under Hazards; patrol enemies directly under Enemies. Each carries Number property `amount = 1` in its attached script. These are trigger-only objects, not Dynamic/Kinematic bodies. The player controller applies the consequence.
+Place trigger hazards directly under Hazards. Each stores Number `amount = 50`.
+The player controller applies one consequence on entry. Solid patrol actors instead
+use physical contact and native damage, not this trigger recipe.
 
-For a stationary hazard, attach item_data.lua (see installed documentation/source reference) solely to store `amount`. For moving hazards use hazard_patrol.lua (see installed documentation/source reference), which computes a bounded out-and-back triangle wave.
+For a stationary hazard, attach item_data.lua solely to store `amount`. For moving hazards use hazard_patrol.lua, which computes a bounded out-and-back triangle wave.
 
 | Object | Start position | `travel` Vector3 | `period` | `spin_speed` | `face_path` |
 | --- | --- | --- | --- | --- | --- |
-| Orchard sweeping saw | `(-3,1.2,-36)` | `(6,0,0)` | 8 | 0 | false |
-| Workshop gate saw | `(11,4,-41.7)` | `(8,0,0)` | 10 | 0 | false |
+| Orchard sweeping saw | `(-3.7,1.24,-38.4)` | `(4.6,0,0)` | 8 | 0 | false |
+| Workshop gate saw | `(17.55,3.92,-41.54)` | `(2.7,0,0)` | 10 | 0 | false |
 | Citadel rolling danger | `(11,4.2,-64)` | `(8,0,0)` | 6 | 90 | false |
-| Patrol Crab 1 | `(-3,0.5,-39)` | `(6,0,0)` | 8 | 0 | true |
-| Patrol Enemy 2 | `(12,3.6,-61)` | `(6,0,0)` | 7 | 0 | true |
-| Patrol Crab 3 | `(16,3.6,-66)` | `(0,0,5)` | 6 | 0 | true |
 
-`period` is a full out-and-back cycle, not one-way travel time. Enemies use scale 0.8, a trigger Box centered around `(0,0.7,0)` with size `(1.5,1.5,1.2)`, and their available `Walk` animation. Crab 1's Animator speed is 0.85. These enemies patrol; they do not navigate using pathfinding or pursue the player.
+`period` is a full out-and-back cycle. For **Patrol Crab 1**, create a separate
+Kinematic root with a solid Collider, Health 1, Stompable, Contact Damage 50 and
+Breakable. Use `stomp_enemy_patrol.lua` with travel `(2.45,0,0)`, period 8,
+`face_path = true`, `spin_speed = 0` and `hop_height = 0.38`. Compare the same
+script on Patrol Crab 3 with zero hop. The green Citadel guard uses a Navigation
+Surface instead. Avoid a second damage script on any of these actors.
 
 ### Spike beds
 
-The six named beds include four animated Hazard_SpikeTrap models and two static spike variants. The animated beds are at approximately `(-4,0.5,-34)`, `(1.52,0.5,-39.94)`, `(13,3.6,-66)`, and `(18,3.6,-68)`. Add Animator, choose `SpikeTrap_Activate`, Play On Start and Loop, with alternating 0.65/0.85 speeds as in the reference.
+Of the six named beds, 1, 2, 5 and 6 use the animated spike trap. Start with beds 1
+and 2 near `(-5.42,0.5,-36.2)` and `(0.35,0.5,-41.2)`. Add Animator, choose
+`SpikeTrap_Activate`, Play On Start and Loop, with playback speeds 0.65 and 0.85.
 
 Use a trigger Box centered `(0,0.4,0)` and size `(1.8,0.8,1.8)`. **The entire bed remains dangerous even when spikes retract.** The animation is visual; no animation event disables its collider. Explain that rule to players through placement/readability rather than claiming timed safe intervals.
 
 ### Saw visuals and fall boundary
 
-The saw root carries a trigger Box centered `(0,0.4,0)`, size `(2,1.5,0.4)`, plus patrol logic. Add a child `Spinning blade visual` with Hazard_Saw and spin_visual.lua (see installed documentation/source reference); use speeds 240 and -210 for the two blades. Root travel and local blade spin remain independent.
+The saw root carries a trigger Box centered `(0,0.4,0)`, size `(2,1.5,0.4)`, plus patrol logic. Add a child `Spinning blade visual` with Hazard_Saw and spin_visual.lua; use speeds 240 and -210 for the two blades. Root travel and local blade spin remain independent.
 
-Create a nonrendered `Fall boundary - recover below course` at `(5,-12,-53)`, trigger Box `(100,4,150)`, with item_data.lua `amount = 100`. Keep it directly in Hazards and later bind its explicit reference on the controller. It depletes Health to request recovery without a repeated ordinary hurt cue.
+Create a nonrendered `Fall boundary - checkpoint recovery` at `(4,-10,-76)`, trigger Box `(144,6,213)`, with item_data.lua `amount = 5000`. Keep it directly in Hazards and later bind its explicit reference on the controller. It depletes Health to request recovery without a repeated ordinary hurt cue.
 
 Do not add native Damage On Trigger/Collectible writers on top of this controller-based setup. The supplied game uses one policy owner.
 
@@ -581,27 +542,32 @@ The optional eastern carousel retains its separate native Kinematic Motion recip
 
 ### Heavy-crate climb
 
-Create a Dynamic root at approximately `(17.699,1.2,-32.464)` with Cube_Bricks, scale 0.7, Box `(2,2,2)`, Mass 45, Friction 0.65, Restitution 0.1, Gravity Factor 1. The resulting crate is 1.4 units high.
+Create a Dynamic root at approximately `(17.65,1.2,-37.83)` with Cube_Bricks, scale 0.7, Box `(2,2,2)`, Mass 45, Friction 0.65, Restitution 0.1, Gravity Factor 1. The resulting crate is 1.4 units high.
 
 The high Workshop exit is about 2.6 units above the floor. With jump speed 5.5 under ordinary gravity, the crate provides an intermediate height instead of making the ledge a direct jump. Maximum Push Strength 500 allows deliberate pushing; test the actual collision/ledge arrangement rather than relying only on this height estimate.
 
-Keep the useful light wooden crate at `(12.253,0.95,-31.411)`: scale 0.45, Box `(2,2,2)`, mass 1.2, friction 0.2, restitution 0.1. The redundant second crate, loose Cannonball and pipe bumper are removed from this crossing; their project assets remain available.
+Compare the light wooden crate at `(13.5,0.95,-31.68)`: scale 0.45, Box `(2,2,2)`,
+mass 1.2, friction 0.2, restitution 0.1. Neither loose prop is a counted breakable.
 
 ## 9. Author the HUD and result screen
 
-Follow [Canvas layout](USER_MANUAL.md#13-canvas-menus-and-huds). Create separate root Canvases `Project Gameplay HUD` and `Project Result Canvas`, each using 1280×720 reference resolution. Keep GameObjects active; the controller changes UI visibility, not object activity.
+For the rest of the tutorial, open `gameplay.json` in the learning copy. Inspect the
+[Canvas layout](USER_MANUAL.md#13-canvas-menus-and-huds) on `Project Gameplay HUD` and
+`Blocked Recovery Canvas`, each at 1280×720 reference resolution. Keep their GameObjects
+active. UI visibility is separate from object activity.
 
 ### Compact objectives and graphical hearts
 
 Do not add a broad HUD backing panel or tutorial paragraph. Add coin/box Images from
-`assets/images/hud`, adjacent compact `0 of 0` Text and Green/Pink images. Bind these plus
+`assets/images/hud`, adjacent compact `0 of 0` Text and Green/Pink/Blue images. Bind these plus
 the player/counters/rewards to `hud_presentation.lua` on the Canvas. Use 46–52px icons and
 24px counters near the bottom-left; reference positions are in the supplied Scene.
 
 Create whole/half/empty groups, each with three direct Image children using the existing heart
 PNGs. Bottom-right anchors (1,0), Y 45, X -180/-125/-70, size 48 give three overlapping choices
-per slot. The HUD shows two Health points per whole heart, one per half. It reads projected Health
-and committed counters/claims, never computes collection policy.
+per slot. The HUD divides maximum Health by three: 100 points per whole heart on a
+climb, one per pursuit heart. Any positive partial fill uses the half image. The script
+reads projected Health and committed counters/claims; it never awards objectives.
 
 Bind `warning_text`, `result_canvas`, `result_text` and optional `pursuer` too. All required
 property names are present in the supplied Canvas; optional counter/reward/path references use
@@ -609,11 +575,11 @@ None rather than omitted properties. Gem opacity is 0.20 locked/requested, 0.65 
 claimed. Failed/lost stays dim with an exceptional warning; ordinary play shows no raw state line.
 The offline icon source notes explain CC0 mesh provenance; players need no Python.
 
-### Results
+### Blocked recovery versus Results
 
-Under Result Canvas add a centered backing Panel sized 800×360, color approximately `(0.025,0.04,0.065,0.96)`, order 0. Place `Project result` Text at `(0,-82)`, size 760×110, Font Size 20, order 1. Add Text-based Buttons `Restart` at `(0,30)` and `Main Menu` at `(0,110)`, each 310×58, Font Size 28, order 2. Use center anchors/pivot, appropriate hover/focus tints, and unique actions `Restart` and `MainMenu`. Set Result Canvas order 20 and initially disable its **Canvas Component**, not its GameObject; the HUD presenter reveals it only when recovery is blocked. Successful completion uses the separate Results Scene described above.
+Under Blocked Recovery Canvas add a centered backing Panel sized 800×360, color approximately `(0.025,0.04,0.065,0.96)`, order 0. Place `Project result` Text at `(0,-82)`, size 760×110, Font Size 20, order 1. Add Text-based Buttons `Restart` at `(0,30)` and `Main Menu` at `(0,110)`, each 310×58, Font Size 28, order 2. Use center anchors/pivot, appropriate hover/focus tints, and unique actions `Restart` and `MainMenu`. Set Blocked Recovery Canvas order 20 and initially disable its **Canvas Component**, not its GameObject; the HUD presenter reveals it only when recovery is blocked. Successful completion uses the separate Results Scene described above.
 
-Attach result_action.lua (see installed documentation/source reference) to each Button:
+Attach result_action.lua to each Button:
 
 | Button | String `target_scene` | GameObject `feedback_sound` |
 | --- | --- | --- |
@@ -624,18 +590,24 @@ It requests a declared transition on valid release activation, including while s
 
 ## 10. Wire the project gameplay controller
 
-Attach API-16 `game_controller.lua` to Character. Bind coin/heart/hazard/enemy groups,
-coin/heart/damage sounds, fall_hazard, coin_counter, box_counter, green_reward, pink_reward and
-finish_trigger. HUD/image/heart bindings belong to the separate Canvas script, not this controller.
-Heart/trigger Hazard children require the authored integer `amount`. Counted Coins need no score
-property; retained old score metadata is unused.
+Inspect the API 24 `game_controller.lua` on Character in Sky Orchard.
 
-1. Start registers the explicit child groups.
-2. Trigger Enter/Stay rejects depleted/recovering Characters, completes a Coin member before
-   feedback/destruction, heals only on accepted healing and damages hazards on Enter.
-3. Native break/reward/recovery owners publish their committed state.
-4. LateUpdate accepts finish only while alive, records claimed awards with generic score zero,
-   and requests Results. Projected lethal damage wins a same-frame exit.
+1. **Membership.** Set `coin_group`, `heart_group`, `hazard_group`, `enemy_group` and
+   `fall_hazard`. The first four register direct children at Start. Hearts and trigger
+   hazards need a positive integer `amount`. Assign `coin_sound`, `heart_sound` and
+   `damage_sound` to the corresponding Audio Source objects.
+2. **Objectives.** Bind `coin_counter` and `box_counter` to the Script and Break counters.
+   Bind `green_reward` and `pink_reward` to their Conditional Rewards. Keep the unique
+   names `Hidden Blue Objective` and `Hidden Blue Gem` for the third claim.
+3. **Recovery.** Check each Checkpoint trigger and the safe offset for its Character.
+   `checkpoint_presentation.lua` observes the selected flag, base and light. The native
+   Checkpoint owns the activation; the presenter does not replace it. A fall should restore
+   300 Health without rebuilding previously collected Coins or broken boxes.
+4. **Finish.** Assign `finish_trigger`, `relay_signal`, `relay_lights`, `repair_time`
+   and `gatekeeper`. Leave the gatekeeper None except where required by the finale.
+   The relay signal carries audio, particles and light. A valid arrival lights the repair
+   before completion. Pending defeat cancels the finish; the script waits for committed
+   Gem claims before requesting the Results Scene.
 
 Collect a Coin, recover and verify it remains collected. Check full/depleted Heart rejection.
 Finish with or without optional Gems; Replay starts a fresh world. Stop preserves Edit.
@@ -656,80 +628,80 @@ Create an `Audio` group with surviving central Audio Source objects. Unless note
 
 The controller owns pickup/hurt playback. Add the player's same red Particle Burst recipe so accepted nonfall damage can emit it. Do not reattach the obsolete contact_audio adapter as another policy/feedback writer.
 
-Attach player_audio.lua (see installed documentation/source reference) on companion `Player audio`. Bind GameObject properties `character`, `visual`, `jump_sound`, `landing_sound`, and `footstep_1` through `footstep_4`. Set Number `ground_distance = 1.18`, `stride_distance = 1.45`, Boolean `trace = false`.
+Attach player_audio.lua on companion `Player audio`. Bind GameObject properties `character`, `visual`, `jump_sound`, `landing_sound`, and `footstep_1` through `footstep_4`. Set Number `ground_distance = 1.18`, `stride_distance = 1.45`, Boolean `trace = false`.
 
-It follows committed `Jump`/`Jump_Land` animation transitions rather than every Space press. Footsteps require Move intent, meaningful actual movement, Run, and a ground ray hit, cycling samples with a 0.24-second minimum gap. That avoids ordinary footsteps from passive ferry rides.
+Jump and landing sounds follow accepted animation transitions, not every Space press.
+Footsteps require real displacement, Run and a ground ray hit, with a 0.24-second
+minimum gap. Ordinary climbs also require Move intent, so a passive ferry ride stays
+quiet. The pursuit version recognizes automatic running from `Pursuit warnings`.
 
 ### Saws and spikes
 
 Both saw roots use Spatial3D `BMacZero/mechanical1.wav`, Play On Start and Loop, volume 0.45, minimum/maximum distance 8/30; pitches are 0.92 and 1.06. The Camera's Audio Listener supplies their moving reference.
 
-Animated spike beds use spike_trap_audio.lua (see installed documentation/source reference), `playback_speed` matched to Animator, `trace = false`, and the already-required `amount = 1`. Bind `extension_sound` to the bed's mechanical2 source (volume 0.3, pitch 1.15) and `retraction_sound` to a child lightclunk2 source (0.6, 0.95). Both are Spatial3D, min/max 4/17. The script approximates the retained clip cycle; Lua does not expose a playhead or animation-event markers.
+Animated spike beds use spike_trap_audio.lua, `playback_speed` matched to Animator, `trace = false`, and the already-required `amount = 50`. Bind `extension_sound` to the bed's mechanical2 source (volume 0.3, pitch 1.15) and `retraction_sound` to a child lightclunk2 source (0.6, 0.95). Both are Spatial3D, min/max 4/17. The script approximates the retained clip cycle; it does not read a raw clip playhead.
 
-Under each saw, create `Saw authored sparks` with Particle Burst: count 6, lifetime 0.35, speed 2, spread 80°, gravity 3.5, sizes 0.13→0.025, warm orange fade, emission 2. Attach repeated_sparks.lua (see installed documentation/source reference), Number `period = 0.3`, `count = 6`. This is repeated finite bursts, not a new continuous emitter.
+Under each saw, create `Saw authored sparks` with Particle Burst: count 6, lifetime 0.35, speed 2, spread 80°, gravity 3.5, sizes 0.13→0.025, warm orange fade, emission 2. Attach repeated_sparks.lua, Number `period = 0.3`, `count = 6`. This is repeated finite bursts, not a new continuous emitter.
 
-Listen at near/far distances and while boarding ferries. Volume values are the supplied mix, not a guarantee of perceived loudness on every device. The documentation pass did not perform a physical listening or complete course playthrough.
+Listen at near and far distances and while boarding ferries. Check music and effects
+again after the Web start gesture. Authored volume is not a perceived-loudness guarantee.
 
 ## 12. Create the Main Menu
 
-Save gameplay, create a new Scene, and save `assets/scenes/main_menu.json`. Build a separate Primary Camera at `(0,0,8)`, rotation zero, FOV 55, near 0.1, far 100, with Audio Listener. Add a warm Directional `Orchard Sun`, Sky using the course palette, a grass island preview at `(-5,-3,-7)` scale `(3,1.2,3)`, a fruit tree at `(-5,-1.8,-7)` scale 1.1, and a spinning preview Coin at `(5,0,-2)`. The Coin uses ambient_motion.lua with Number properties `radius=0`, `degrees_per_second=0`, and `spin_speed=32`.
+Open `assets/scenes/main_menu.json` in your learning copy. Follow the **Main Menu Canvas**
+and its `main_menu.lua` script. The Home, Level Select, Settings, Credits, confirmation and
+error states share this Canvas. Keep a button's label and backing aligned with its hit
+area. Check that hidden pages cannot intercept input. Choose **Gamepad Back > Face West**.
 
-Create `Main Menu Canvas` at 1280×720 with the retained background/logo and
-`ULTIMATE PLATFORMER` title, no long subtitle. Use six 360×62 Buttons in two columns:
+### Keep chapter data consistent
 
-| Button | Center-relative position | Action |
-| --- | --- | --- |
-| Sky Orchard | (-205,25) | Scene Transition → gameplay; initially focused |
-| Boulder Run | (205,25) | Scene Transition → boulder_run |
-| Guide | (-205,-55) | Scene Transition → guide |
-| Controls | (205,-55) | Input Preferences Launcher |
-| Graphics | (-205,-135) | Graphics Preferences Launcher |
-| Exit | (205,-135) | Quit Game |
+Both Main Menu and Results contain a **Courier campaign** group. Each child supplies one
+chapter through Script Behaviour properties. The child order defines the story sequence.
+The files listed in Build Settings authorize the transitions but do not order the story.
 
-Guide is a separate saved Scene with three pages, four short explanations per page and
-Previous/Next/Main Menu Buttons. Its Canvas uses `guide_page.lua` with page_1/page_2/page_3,
-page_label and feedback_sound references. The normal UI controller still owns navigation.
-Default WASD/LeftStick, Space/FaceSouth and Arrow/RightX labels explicitly point to Controls
-for actual rebinding. Page two explains stomp/Health/checkpoints; page three objectives/Gems/refuges.
+1. Compare the same chapter in both Scenes. Keep `key`, `path`, `kind`, `title`, `heading`,
+   `story` and `reply` consistent. Preserve the original keys and first three chapter positions
+   for older saves. In Main Menu also verify the button, caption, label and action.
+2. In `guide.json`, inspect `guide_page.lua` with `page_1` through `page_6`, `page_label`
+   and `feedback_sound`. Check Previous, Next and Main Menu. The Guide uses its own Scene.
+3. In `results.json`, `level_results.lua` displays the matching run, place or earned icons
+   and the story exchange. `persistent_progress.lua` on Run Results Canvas reconciles slot 1
+   and handles Next, Replay and Main Menu after storage settles. For edits, follow these
+   attached scripts rather than an older similarly named file in the assets directory.
 
 ### Menu feedback without duplicate click sounds
 
-On each Button add an Audio Source and item_data.lua GameObject property `feedback_sound` pointing to that Button itself. The supplied audio uses switch1 for Play, click1 for Controls, rollover1 for Graphics, and lower-pitched switch1 for Quit.
-
-Attach ui_feedback.lua (see installed documentation/source reference) to **Main Menu Canvas**. Bind `selection_sound` to Controls, `activation_sound` to Play, `cancel_sound` to Graphics, `confirmation_sound` to Play, `error_sound` to Quit. The values are GameObject references to those Audio Sources, not WAV paths.
-
-Attach the same Canvas feedback script to Result Canvas, binding its five sound properties to Coin - pling as the current game does. It reads each activated Button's `feedback_sound` property. Do not add a second Audio Button that plays the same activation cue unless that duplication is intentional.
-
-Test mouse hover/activation, keyboard and gamepad focus, Controls rebind/cancel, and Graphics Apply/Close. The script deliberately avoids announcing Apply/Rebind success until the semantic outcome is confirmed.
+Inspect the Canvas references for selection, activation, cancellation, confirmation and error.
+Use the linked Audio Source GameObjects rather than paths. On Results the activated Button's
+`feedback_sound` is an object reference. The blocked-recovery Canvas uses `ui_feedback.lua`.
+Do not add a second Audio Button to play the same event. Test keyboard, mouse and gamepad
+focus, Controls rebind/cancel and Graphics Apply/Close. Closing either overlay should leave
+the underlying page usable.
 
 ## 13. Build and play the complete game
 
-In [Build Settings](USER_MANUAL.md#17-build-and-distribute-a-game), include these saved Scenes in order:
+In [Build Settings](USER_MANUAL.md#17-build-and-distribute-a-game), keep **13 Scenes**:
+`main_menu.json` as startup, all ten [chapter Scenes](#ten-chapters) in the table, then
+`guide.json` and `results.json`. Do not add the practice Scene to the campaign by accident.
+Save every included Scene, Input Actions, Build Settings, Save Settings and edited resources.
 
-1. `assets/scenes/main_menu.json` — startup.
-2. `assets/scenes/gameplay.json`.
-3. `assets/scenes/boulder_run.json`.
-4. `assets/scenes/guide.json`.
-5. `assets/scenes/results.json`.
+Start Play from Main Menu. Check the three types of movement, chapter transitions, recovery,
+the active objective, Results and Continue after reopening. Try a replay with a lower placing
+and verify the best place still appears in Level Select. Use a separate project identity
+for reset testing. Stop before publishing.
 
-Save Input Actions, all five Scenes, Build Settings, and any Material drafts. Play the menu, enter gameplay, reach the result, and use both Restart and Main Menu. Then Stop and use **File > Build Game...** with an outside-project output parent and a new final folder.
+Use **File > Build Game...** and an outside-project output parent. **Build Windows**
+produces a portable folder. Move the entire folder and try the Player again. **Build Web**
+produces a browser folder and a sibling itch.io ZIP. Use **Preview** and click **Start Game**
+to enable browser audio and input; do not open the files through `file://`. Upload the
+generated ZIP unchanged. Keep the included notices and preserve asset provenance.
 
-Run the packaged executable and check:
+These are checks to perform on your own game and target devices, not a claim of hardware,
+listening or full-playthrough acceptance.
 
-- embedded branding → Main Menu → gameplay;
-- camera-relative movement, accepted jump/landing animation, and usable input after UI closes;
-- 42 Coins and eight Box objectives, three full hearts, one-shot pickups and healing;
-- both checkpoints, lethal recovery retaining progress, optional Green/Pink Gems, exit/Results and Replay;
-- both ferry directions, the crate climb, and the optional carousel;
-- saw sweep/spin/sparks, continuously dangerous spike beds, and enemy patrols;
-- HUD/results, Restart, Main Menu, Controls/Graphics, and sound at sensible levels;
-- clean exit and whole-folder relocation.
+## Optional Workshop physical loop
 
-These are your completion checks, not claims that this documentation pass executed them. If a route is difficult, separate level-design tuning from a broken controller or missing collider. Keep an unchanged reference project available for comparison.
-
-## Optional Workshop physical loop (introduced in v1.9)
-
-Sky Orchard now has a short optional loop beside the Workshop, away from the Citadel guard.
+Sky Orchard has a short optional loop beside the Workshop, away from the Citadel guard.
 Select **Workshop hinge** in the Hierarchy to inspect the World-connected hinge, its +/-12-degree
 limits and the selected Scene overlay. The blue deck swings; the adjacent orange deck arms a
 2.5-second break delay when the Character enters. The permanent green **Workshop mechanism bypass**
@@ -741,7 +713,7 @@ break; Components/Jolt own all physical motion. Body A/B frames are authored obj
 Body B None means a fixed World anchor. Deleting a referenced Body B disables the connection,
 so review the Inspector before explicitly choosing World. Undo restores the original binding.
 
-**Workshop sentinel - hostile** is the new orange-tinted Zombie on the landing, not the friendly
+**Workshop sentinel - hostile** is the orange-tinted Zombie on the landing, not the friendly
 arm-raising attendant or existing green Citadel guard. Stomp it to deplete Health and trigger
 Breakable's **Ragdoll** terminal action. The original glTF remains unchanged in its project-owned
 bundle. Its 12-part map is bound to exact bone paths/signature; the physics pose lasts six seconds,
@@ -751,10 +723,9 @@ resume animation. The corpse contacts static ground only and is not a gameplay o
 To reuse this setup, make an ordinary prefab with its actor, visual and helper references; assign
 your own valid rig and bind the signature explicitly. Ragdolls and constraints are not runtime
 spawnable actor Components. See the manual's physical-mechanism section for dependencies and
-limits. The existing early Windows/Web proof is implementation evidence, not a claim that you or
-Tester has accepted the final sample's timing, appearance or playability.
+limits.
 
-## Workshop head attention and arm posing (v1.10)
+## Workshop head attention and arm posing
 
 Approach the friendly **Workshop attendant** during its greeting. Its Head follows your upper
 body gently, then blends back to the original animation as the greeting ends or you leave. The
@@ -779,4 +750,7 @@ stretched limbs, gameplay collider motion or a recoverable active ragdoll.
 
 The useful pattern is **native mechanics plus project-authored policy**. A stable capsule root and animated child work for many character games. A root Camera avoids accidental double rotation. A bounded Kinematic route produces real carrying surfaces. Group-based typed configuration makes pickup/hazard rules editable without C++.
 
-The controller is intentionally specific: direct-child groups, six health points represented by three two-point heart slots, explicit objectives, optional awards and death-before-exit priority. Reuse the techniques, not the assumption that every game must have those rules. Use [the manual's scripting chapter](USER_MANUAL.md#15-lua-scripting) when adapting supported calls, and keep new rules in your own project sources.
+Separate attempt state from saved achievements. Reuse a camera-relative runner, a three-kart
+course or a pickup counter without coupling it to this story or its Health units. Keep your
+own campaign's progression and result rules in your project. See the [manual's scripting
+chapter](USER_MANUAL.md#15-lua-scripting) when adapting these calls.

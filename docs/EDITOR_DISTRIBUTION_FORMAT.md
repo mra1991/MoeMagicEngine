@@ -1,24 +1,25 @@
 # Editor distribution format and layout
 
-Released v1.24.0 retains **format 9**, with the explicit Cinder slot populated and three template
-choices. v1.22 introduced the slot but left it empty in its public installer. Use the current manifest and exact
+v2.1.0 retains **format 9** with Basic 3D, Windwake Courier (the UltimatePlatformer inventory)
+and Cinder Relay. Personal [workspaces](WORKSPACE_LAYOUTS.md) are not payload files.
+v1.22 introduced the Cinder slot but left it empty in its public installer. Use the current manifest and exact
 maintained inventories for file counts/hashes. Earlier numbered sections describe historical
 increments, not the current product version.
 
-The released v1.24 contract (see installed documentation/source reference)
+The released v1.24 contract
 preserves all three source templates and the EmptyRootsFix directory recipe. Its
 [input/step/capture contract](AGENT_TEST_SESSION.md) supplies installed client/skill/schema support,
 matching native/Web adapters and explicitly granted local Preview bootstrap. Test grants,
 transcripts and screenshots are never package content. Ordinary user/itch games cannot enable the
 test route without an explicit test-host grant. Its final report records completed publication.
 
-The v2.0 Designer Preview candidate (see installed documentation/source reference)
+The v2.0 Designer Preview candidate
 does not bump distribution9. Only Editor provider/panel inputs and relevant installed
 skill/manual guidance change. Any new required support reference joins the exact existing inventory.
 No credential, conversation, disposable project or provider-only dependency is a game-content input.
 Keep three templates/default layout/empty roots, compatible Windows/Web templates and offline use.
 
-**Released v1.22:** the plan, §7 (see installed documentation/source reference)
+**Released v1.22:** the plan, §7
 implements format9 and one explicit optional Cinder sample slot. `optionalSamples: []` retains
 exactly Basic 3D and Ultimate Platformer. The only nonempty form is the closed CinderRelay record
 with the fixed project root and tutorial identities specified by the plan. Its exact
@@ -35,12 +36,12 @@ v1.22 public installer omitted the switch, Cinder files and tutorial. Copying an
 uses the ordinary confined New Project transaction and a fresh save identity; installation
 sources stay immutable. No directory discovery or runtime Shared fallback.
 
-**v1.23 released recipe:** the plan, §6 (see installed documentation/source reference)
+**v1.23 released recipe:** the plan, §6
 populates this same format9 slot for the accepted public mission. The existing installer wrapper's
 `-IncludeCinderRelay` selection carries the exact reviewed project/tutorial inventory and yields
 three choices after validation. This approval supersedes the former fixture-only product boundary,
 not its historical evidence or confinement rules. No format10, new launcher discovery or changed
-New Project transaction. The final report (see installed documentation/source reference) records completed
+New Project transaction. The final report records completed
 installed/owner/public acceptance; old optional fixtures are not this public release.
 V1230-T1 preserves the slot's intentionally empty image/texture category roots through explicit,
 selection-guarded Inno `[Dirs]` records. The manifest remains an exact file inventory; installed
@@ -60,12 +61,12 @@ unknown future formats reject. See [Asset Library and Provenance](ASSET_LIBRARY_
 
 The following sections retain the historical format increments.
 
-Released v0.12.8 (see installed documentation/source reference) specifies format 4 with
+Released v0.12.8 specifies format 4 with
 bounded starter-library/product-license roles and exact legacy readers. Format 4 is that historical
 baseline; released v1.0.0 uses format 5. SourceAudio is explicitly non-runtime
 content, not a project fallback. The selected shelf contains 1,062 entries / 155,071,525 bytes before its README.
 
-The completed v1.0.0 milestone (see installed documentation/source reference) implements format 5.
+The completed v1.0.0 milestone implements format 5.
 It retains formats 1–4 at their exact historical read boundaries, including v0.12.8 format 4.
 `web-preview` admits exactly `MoeMagicWebPreview.exe`. `web-template` admits exactly
 `WebTemplate/{index.html,moe-player.js,moe-player.wasm,web-template.json}` and the seven declared
@@ -75,7 +76,7 @@ All twelve additions are required and hash/size/path verified. Project/native ga
 the existing 2,048-entry/4 GiB distribution bounds remain unchanged. Older formats reject these
 roles. [WEB_BUILD_FORMAT](WEB_BUILD_FORMAT.md) owns the inner template/package contracts.
 
-The v1.0.1 release (see installed documentation/source reference) retained format 5 and its
+The v1.0.1 release retained format 5 and its
 payload roles. Archive generation is compiled editor functionality, not a new shipped helper or
 SDK. That release published matching 1.0.1 templates and installer through the existing receipt
 path; archive outcome/retry does not change the Web manifest or distribution schema.
@@ -90,7 +91,7 @@ is further limited by the reviewed five-model/nine-audio-pack source inventory. 
 reject these new roles. Format 3 retains exact version 0.12.6/0.12.7 reads alongside current reads.
 Sizes/hashes/casing/containment/reparse checks and atomic publication remain in force.
 
-The approved v0.12.6 plan (see installed documentation/source reference)
+The approved v0.12.6 plan
 implements format 3 for verified named sample inventories and retains format-1/2 readers. The
 released implementation adds `sample-project` exclusively beneath `Samples/UltimatePlatformer/` and
 `Samples/PotPursuit/`. Both require project/build/input descriptors. Reviewed sources are listed
@@ -104,7 +105,7 @@ New Project revalidates sample sources around copying, retains existing owned-st
 rules, changes only descriptor name through its codec and validates staged documents/dependencies
 before publication. Legacy/source builds without declared sources give actionable feedback.
 Format 2 retains released 0.12.5 reading; format 1 retains 0.12.1. Inno adds uninstall bookkeeping
-outside the manifest. See INSTALLER (see installed documentation/source reference).
+outside the manifest. See INSTALLER.
 
 v0.12.5 emits `MoeMagicEditorDistribution.json` **format 2**. This is integrity inventory, not
 a signature or public license. The strict ordered root fields remain `format`, `engineVersion`,

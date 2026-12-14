@@ -1,18 +1,31 @@
 # Bounded agent gameplay test sessions
 
+**v2.1.0 • protocol 1, capability revision 15.** The same seven commands now support
+bounded pacing and explicit receipt retirement. There are still 61 descriptors and 80
+Editor commands. New saves use Scene 58, prefab 51; scripts may opt into API 29. The
+version statements immediately below describe the original v1.24.0 introduction.
+
+The campaign clients demonstrate committed input,
+observations, captures, Next/Replay and receipt retirement over public transports.
+Windows Player on a fixed drive verifies the package directory identity and watches
+the whole subtree on every step. A change notification triggers a full exact check;
+the secondary metadata scan is distributed over 250 ms. Unsupported notification
+paths use per-step metadata scans. Every lease starts with a full exact check.
+These are test-session checks and do not change how ordinary players load games.
+
 **Released v1.24.0 contract, 2026-11-08.** The
-final report (see installed documentation/source reference) records independent acceptance and publication.
+final report records independent acceptance and publication.
 This document specifies the input/step/capture addition to the existing
-v1.24 plan (see installed documentation/source reference).
+v1.24 plan.
 It does not replace descriptor work or itself grant AI authority. Protocol1 capability revision13
 exposes61 complete descriptors and80 commands in the Editor: the existing73 plus the seven
 `test.*` commands below. Scene56/prefab49/API28/distribution9 and saved project formats stay unchanged.
 The implemented revision12/61/73 checkpoint remains valid historical evidence, not the new target.
 Focused native/browser evidence and its simulation/host limitations are recorded in the
-implementation report (see installed documentation/source reference) and final test report.
+implementation report and final test report.
 
 **Approved v2.0.1 use, not implemented:** the
-Local Designer plan (see installed documentation/source reference) reuses this
+Local Designer plan reuses this
 unchanged bounded testing authority for real-model E01, game tasks and independent installed E02.
 Local inference is not a deterministic fixture and grants no extra runtime setter or source-root
 admission. Disposable identity/storage, actual captures, release cleanup and host/physical evidence
@@ -20,7 +33,7 @@ distinctions stay authoritative. Planned Scene/prefab/descriptor extensions are 
 unchanged seven test commands. No paid request or owner key-holding is required.
 
 **Released v2.0 addition:** the
-Designer plan, §6 (see installed documentation/source reference)
+Designer plan, §6
 adds explicit in-editor disposable GUI admission to the same driver. It must establish ephemeral
 storage before owned Play and preserve ordinary profile/layout/input behavior. It is not a new
 wire command, automatic grant or change to Player/Web admission. The full local deterministic
@@ -132,7 +145,12 @@ Numeric bounds: viewport320–1280 by180–720 pixels, at most921600 pixels; def
 job,128 ordered input events,32 observation boundaries and4 capture boundaries. dt is the existing
 fixed quantum (currently1/60s), not a client-controlled float. `wallTimeoutMs` defaults10000, range
 100–30000; no unbounded run/until condition. Requests retain262144-byte/depth16 and responses1MiB
-limits. One host pump advances at most one controlled frame; process cancel/transport health first.
+limits. Process cancel/transport health first. Default `pacing:"host"` advances at most one
+frame per pump. `"realTime"` also waits until each frame's 60 Hz deadline (a slow host may
+still run behind). `"accelerated"` runs up to 16 separate steps, yielding after 16 ms or a
+pending capture. It does not change dt or skip gameplay. Windows can skip intermediate
+presentation; explicit captures still render the requested committed frame. In a linked
+two-view game the simulated standard pad plays P2, keyboard/mouse P1; this is not device proof.
 No tight600-step loop starving the editor/browser. Check deadline before each step; a currently
 executing native frame is not preemptible, and a slow return records overrun rather than false
 hard-real-time compliance.
@@ -142,6 +160,9 @@ one viewport-sized readback/encoding scratch set. Retained non-image samples/rec
 per-job and16MiB aggregate ceiling. Reject new evidence reservations at capacity, never evict a referenced
 artifact during encoding/read or silently downscale. Artifacts/receipts remain readable after
 test.end until session close/new test/explicit documented expiry; no files are written by capture.
+For a longer route, copy the oldest terminal receipt before supplying its ticket as
+`releaseTicket` on the next `test.run`. Only an accepted continuation retires it. This does
+not release its images or extend the 512-job lease budget. No ticket is retired implicitly.
 The installed client may save fetched PNG/JSON bytes only to its explicitly authorized evidence
 directory, with non-overwriting names. This is output collection, not a generic engine writer.
 

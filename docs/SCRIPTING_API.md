@@ -1,5 +1,19 @@
 # Scripting API — runtime control
 
+## API 29 — local first-person rounds (v2.1.0)
+
+Declare `api_version = 29` to call `context:set_local_controls_enabled(boolean)`
+in Start or Update. This gates both local first-person control slots together (for
+example while showing a countdown or score). It returns false without a linked second
+view. It does not grant mouse capture, reconnect a controller, stop simulation or
+suppress UI actions. Disabling controls drains mouse deltas so resuming does not spin
+the camera. Keep timing, round score, results and objective logic in the project.
+
+Paired scenes route unprefixed and `P1:` actions to keyboard/mouse or the additional
+pad, and `P2:` to the first pad. `P2:Connected` reports that pad; `P1:Ready` is the
+pair's input gate. Use the actual Cinder Relay Versus Scene as a configuration example.
+Existing APIs 1–28 retain their method sets; versions must be exact integers.
+
 ## API28 — copied combat status (v1.22 implementation)
 
 Exact APIs1–27 remain supported. `get_ranged_combat_status(actor)` and
@@ -16,13 +30,13 @@ fire/reload APIs reject a natively claimed weapon, including calls from older AP
 Project presentation may map movement/shot revisions to ordinary animation parameters, but the
 HitReaction Trigger stays reserved for native accepted hits. Check cached actor handles with
 `is_valid()` before older ordinary queries after terminal retirement; corpse lifetime is not
-continuing gameplay eligibility. See the maintained recipe (see installed documentation/source reference).
+continuing gameplay eligibility. See the maintained recipe.
 
 API27 adds `request_fire(weapon, {x,y,z})`, `request_reload(weapon)` and
 `get_firearm_status(weapon)`; API1–26 keep their contracts. The mutating methods accept
 only a live Scripted firearm in an eligible simulation callback and return a boolean plus
 reason. A queued request does not imply a shot or damage. Status returns a copied table
-or nil; see the authoring recipe (see installed documentation/source reference).
+or nil; see the authoring recipe.
 
 v1.15 reuses API24 unchanged. Platformer Lua composes optional Kinematic route gates from committed
 ObjectiveCounter state; Green/Pink still require accepted ConditionalReward claims. Hidden Blue
@@ -183,7 +197,7 @@ random-port Preview server may change origin. Private mode, quota, denial, evict
 site data may prevent/remove saves. No cloud sync, cross-origin sharing or memory-only Saved claim.
 
 The accepted v1.10.0 release supports **Lua API 21** under the
-approved plan (see installed documentation/source reference).
+approved plan.
 Exact `api_version = 21` inherits APIs 1–20. Older versions retain their released surfaces
 and do not acquire the new methods. Preceding v1.9.0 is the API-20 release baseline.
 
@@ -609,5 +623,5 @@ show authored route/effect changes without C++. `ui_feedback.lua` chooses projec
 The deprecated collection Components/System and native AudioButton/KinematicMotion remain for old
 content. They are not current sample policy owners. Inspector **Planar Motor** retains the serialized
 `PotPlayerBehaviour` token and mechanics. Removing this compatibility needs a separately approved
-migration. See the implementation report (see installed documentation/source reference) for
-evidence and the testing policy (see installed documentation/source reference) for role ownership.
+migration. See the implementation report for
+evidence and the testing policy for role ownership.

@@ -1,15 +1,24 @@
 # Bounded editor authoring protocol 1
 
+**v2.1.0:** Protocol 1, descriptor schema 1, revision 15. There are 61 descriptors,
+80 Editor commands and ten Player commands. Revision 14 added Canvas Back and ordered
+Perception sample positions; revision 15 adds AutoForward and bounded
+[test pacing and ticket release](AGENT_TEST_SESSION.md). Use live capabilities and the
+current schema export with this build. Scene 58, prefab 51 and Lua API 29 are separate
+version boundaries.
+
+## Historical v1.24.0 baseline
+
 Status: **RELEASED through v1.24.0**, with independent/installed/public acceptance complete.
-The v1.13.0 plan (see installed documentation/source reference)
-records introduction; the v1.24 final report (see installed documentation/source reference) owns current
+The v1.13.0 plan
+records introduction; the v1.24 final report owns current
 release evidence. v1.12 did not expose it.
 This document owns the released wire/descriptor contract: revision13,61 complete descriptors/
 80 Editor commands, including mechanism/framing and bounded testing; Players expose only ten.
 Live descriptors and generated exports describe the running binary, not future approved coverage.
 
 **Released v1.24 extension:** the
-execution plan, §§3–4 (see installed documentation/source reference)
+execution plan, §§3–4
 specifies complete PhysicsConstraintComponent and CameraFramingZoneComponent descriptors, plus
 nullable committed `constraint`/`framing` groups in existing `play.motion.inspect`. Implemented
 revision12 has61 complete descriptors/73 commands, retaining protocol/schema1, native history,
@@ -26,7 +35,7 @@ production revision13 definitions. Earlier revision12 receipts retain their orig
 The contract distinguishes virtual input from OS/browser permissions, physical pads and audio.
 
 **v2.0.1 revision 14, in development:** the
-Local Designer plan (see installed documentation/source reference) targets
+Local Designer plan targets
 capability revision14 with initially61 descriptors/80 commands, extending Canvas Back/Perception
 fields and copied observations. The Canvas extension adds `backGamepadButton` to the existing
 descriptor and `component.patch`/inspection; its closed values are `FaceEast` (legacy default) and
@@ -37,7 +46,7 @@ Provider schema/guidance adaptations are frontend projections, not extra public 
 Use the running binary's revision; earlier receipts retain their attribution.
 
 **Released v2.0 Designer Preview:** the
-AI Designer plan (see installed documentation/source reference) reuses this native
+AI Designer plan reuses this native
 authority through a bounded local channel. Provider-neutral consent/review/budgets wrap existing
 commands, not a new wire protocol or permission bypass. Keep revision13/61/80 and stdio semantics;
 GUI detach must not inherit external session-close's Editor exit. Model/provider tools and their
@@ -47,7 +56,7 @@ assignment. The full native adapter retains all80 commands/61 descriptors. Previ
 provider qualification separately; Transform/component editing, script writes, Play/testing and
 publishing remain external/offline-only. See [Designer scope/privacy](AI_DESIGNER.md).
 
-**Released revision11:** the v1.23 plan, §3 (see installed documentation/source reference)
+**Released revision11:** the v1.23 plan, §3
 defines revision11 with59 complete descriptors/73 commands. Only existing UI Panel, Controls
 launcher, Graphics launcher and Quit Game become writable through existing typed operations.
 Protocol/schema1 stays unchanged; generated exports and the maintained menu recipe are refreshed.
@@ -82,11 +91,11 @@ Released revision 8 retains protocol/schema 1 and 50 complete descriptors. Its r
 exports 67 commands. `terrain.preview` includes palette edits, weighted paint disks/corridor
 stamps, named corridor/exclusion upserts and removal. The new read-only `placement.inspect`
 and guarded `placement.preview` / `placement.commit` use the same typed operation as the Terrain
-panel. See the installed client recipe (see installed documentation/source reference)
+panel. See the installed client recipe
 for saved-terrain requirements, operand units, preview limits and the repair sequence. The
-generated wire schema (see installed documentation/source reference) is the field authority.
+generated wire schema is the field authority.
 
-The released v1.14 plan (see installed documentation/source reference)
+The released v1.14 plan
 adds `prefab.capture`, PrefabSource/FlightImage resource slots and24 complete records below.
 That release used capabilityRevision2 and40 commands; v1.15 supersedes those counts below.
 Early external/native/browser and independent installed E02/owner/public acceptance are complete.
@@ -96,26 +105,26 @@ The v1.15 release has38 complete descriptors,46 commands and capabilityRevision3
 Material publication and existing navigation-bake exposure without changing Protocol1. Registry-derived
 exports are authoritative for exact fields/defaults; the following additions supersede old counts.
 
-The released v1.16 plan (see installed documentation/source reference) implements revision4:
+The released v1.16 plan implements revision4:
 43 complete descriptors,47 commands and copied bounds/motion inspection. The final report above
 records completed acceptance. These counts supersede the historical v1.15 counts above.
-The v1.17 release (see installed documentation/source reference) implements revision5
+The v1.17 release implements revision5
 with46 complete descriptors/53 commands, typed input and copied rig/pose/vehicle inspection.
 Those accepted exports are extended by the v1.18 release below.
 
-The released v1.18 plan (see installed documentation/source reference) specifies
+The released v1.18 plan specifies
 revision6 with49 complete descriptors/54 commands: Route/VehicleRouteDriver/VehicleBoost and copied
 `play.progress.inspect`, plus additive motion status.
 Protocol/schema1 and launch/security bounds remain unchanged; generated exports come from the registry.
 
 **Released in v1.19.0:** capability revision 7 exports 50 complete descriptors and
 64 commands. Discover the deployed revision before using `TerrainComponent` or the ten
-`terrain.*` commands. The terrain recipe (see installed documentation/source reference)
+`terrain.*` commands. The terrain recipe
 shows the typed operation, revision, expected digest and short-lived preview token. No row arrays,
 filesystem helper, Lua API, preview body or new transport are exposed. Publication of a terrain
 file, the Scene reference and the navigation bake are separate operations with separate receipts.
 
-**Released in v1.21.0:** the v1.21 execution plan, §6 (see installed documentation/source reference)
+**Released in v1.21.0:** the v1.21 execution plan, §6
 adds two complete component descriptors and read-only `play.combat.inspect` at capability
 revision 9 (52 complete descriptors, 68 commands). v1.21 clients discover revision 9;
 older clients retain their deployed revision. No wire-protocol or editor-only authority change.

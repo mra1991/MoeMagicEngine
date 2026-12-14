@@ -1,7 +1,7 @@
-# Current user references — v2.0.1
+# Current user references — v2.1.0
 
 These references describe the released engine. The installer includes the illustrated User Manual,
-Ultimate Platformer guide under **Help → User Manual**. Start with
+Windwake Courier and Cinder Relay guides under **Help → User Manual**. Start with
 [Getting Started](../GETTING_STARTED.md) for installation, upgrades and writable sample projects.
 
 - **Authoring/data:** [Scenes and Components](SCENE_FORMAT.md), [walkable terrain](TERRAIN_FORMAT.md), [prefabs and variants](PREFAB_FORMAT.md),
@@ -14,7 +14,7 @@ Ultimate Platformer guide under **Help → User Manual**. Start with
 - **Publishing:** [Build Settings](BUILD_SETTINGS_FORMAT.md), [Windows Player package](PLAYER_BUILD_FORMAT.md),
   [Web package](WEB_BUILD_FORMAT.md), [editor distribution](EDITOR_DISTRIBUTION_FORMAT.md).
 
-Current formats are Scene 56, ordinary prefab 49, prefab variant 1 and Lua API 28. Other format
+Current formats are Scene 58, ordinary prefab 51, prefab variant 1 and Lua API 29. Other format
 versions are identified in their own references. Older-version migration descriptions remain
 historical compatibility information, not the current format default.
 
@@ -23,3 +23,5 @@ engine source and internal historical reports are rendered as text; no source ch
 to use the installed engine. This repository does not distribute proprietary engine source.
 
 - **Structured authoring:** [Protocol1](AUTHORING_PROTOCOL_V1.md); maintained skill ships in the installed Authoring directory.
+- **Workspace and tools:** [Layouts](WORKSPACE_LAYOUTS.md), [AI Designer](AI_DESIGNER.md), [test sessions](AGENT_TEST_SESSION.md).
+- **Game guides:** [Windwake Courier](user-guide/ULTIMATE_PLATFORMER.md), [Cinder Relay](user-guide/CINDER_RELAY.md), [game development](GAME_DEVELOPMENT.md).

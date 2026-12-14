@@ -1,121 +1,17 @@
 # Moe Magic Engine — Complete User Manual
 
-**v2.0.1 edition; original tutorial reference content: v0.12.3.** For Windows game developers using Moe Magic for the first time. Historical screenshot/reference attributions remain explicit; the release report records installed acceptance. Local Designer and both refreshed sample games are included; no additional live OpenAI qualification is claimed.
+**v2.1.0** • This manual covers creating projects in the Windows editor, assembling Scenes
+with GameObjects and Components, adding project-local Lua, previewing changes, and publishing
+Windows and Web games. Editing and publishing do not require an AI service.
 
-## Local Designer (Ollama)
+New here? Read chapters 1–3. Then try [Windwake Courier](ULTIMATE_PLATFORMER.md) for ten
+chapters of platforming, rallies and chases, or [Cinder Relay](CINDER_RELAY.md) for three
+solo missions and local two-player play. See the [guide index](README.md) for licensing
+and the Starter Asset Library.
 
-Open **Window → AI Designer** and select **Local — Ollama**. Run Ollama separately with
-cloud features disabled (`OLLAMA_NO_CLOUD=1`) and a local model already installed. Use a numeric
-IPv4 loopback endpoint, normally `http://127.0.0.1:11434`. The demonstrated combination is
-Ollama 0.40.18 and Qwen3.5 4B Q4_K_M. The engine does not include the service or model weights,
-install them for you, or fall back to OpenAI. This mode needs no key or paid allowance.
-
-1. Click **Connect / Refresh** to check the installed model without inference.
-2. Review the exact project, grants, and any build-output parent. **Grant and attach** does not
-   start model work. The default is to ask each session. An explicit remembered Local grant can
-   restore the same project/model scope, but never automatically starts inference; revoke it to
-   change the scope.
-3. Give the model a small task. Start one scoped proposal and review the exact native operands,
-   or explicitly start a bounded Local task with only the required tool keys. Check native
-   receipts before relying on an edit. Use a disposable copy for bounded Play tests.
-4. Use **Stop** to cancel pending work and release owned test input. Already committed edits are
-   still in native history. The Editor, offline Play, and Windows/Web publishing do not require AI.
-
-## AI Designer Preview
-
-For **OpenAI Preview**, the optional paid integration supports project/Scene/object
-inspection, capability discovery, Project and Shared asset search/provenance, reviewed Add to
-Project, consented script reading, planning and reviewed imported-Model assignment. Further editing
-operations will be expanded in later updates. Full live multi-step authoring is not qualified.
-
-1. Enter your API key in the masked field and click **Use session key**. Until then the entry is
-   marked pending. Optionally **Remember in Windows vault** for this Windows user; recall is hidden
-   and does not send a request. **Remove remembered key** deletes that one credential. Never paste
-   a key into a task, project, report or chat. The vault does not protect against other programs
-   running as the same Windows user.
-2. Review the project/model and context categories. Script source and selected rendered images need
-   separate consent. Choose the allowed output parent and **Grant and attach**; this is local, not
-   a network request. Non-secret choices persist, but normal startup does not restore active consent.
-3. Authorize a finite API allowance. API billing is separate from ChatGPT subscription billing;
-   any eligible API credits are managed on your API account. Exact input-token counting (including
-   tools) precedes reservation with a safety margin and the requested maximum output. Exposure is
-   conservative, not confirmed money spent. Interrupted unknown usage is retained, not refunded.
-4. Enter a small task and choose **Plan only**. Read the plan, then explicitly start one supported
-   proposal. Use **Operation availability** to distinguish live Preview from the broader adapter.
-   A read returns a native receipt; a change waits for exact review. Approve once or Deny. Manual
-   changes can make a review stale. Nothing is executed merely because a plan or response says so.
-5. **Stop** cancels pending work without discarding committed edits. **Revoke context / detach**
-   closes only the Designer session. **Close allowance / expire unused authorization** permanently
-   expires the unused balance, retaining receipts; it cannot renew or transfer that authorization.
-
-Transform/property patches (including single-property patches), component edits, creation/removal,
-non-Model resource assignments/clears, script writes, history/save, automated Play/capture and
-publication are **not available through live OpenAI Preview in v2.0.0**. Unsupported selection is
-rejected locally before provider dispatch. Use ordinary editor controls or the maintained structured
-authoring adapter for those operations. The adapter exposes 61 complete descriptors/80 typed Editor
-commands and native history, script/resource documents, bounded disposable input/step/capture and
-Windows/Web builds. It is for agents/tools using the installed skill, not arbitrary Scene JSON,
-shell commands or unrestricted filesystem editing. Designer and external stdio are exclusive owners.
-
-Ordinary editing, Play and **Build Game** remain offline and independent of AI. No credential,
-conversation or provider-only files enter a game package. OpenAI requests use `store=false`, which
-is not a zero-retention guarantee; review the
-[API data policy](https://developers.openai.com/api/docs/guides/your-data) and
-[API credit guidance](https://developers.openai.com/api/docs/guides/chatgpt-api-credits).
-There is no automatic retry, model fallback or spending refill. No new model qualification is
-implied by selecting an advanced model. Simulation does not establish real browser permission,
-physical controller or audible playback acceptance.
-
-### Terrain: make a walkable pass
-
-Open the Terrain tool from Assets. Create a 65×65 draft at one-metre spacing, name it under
-`assets/terrain/` with the suffix `.terrain.json`, and save. Add Terrain to a single root
-object, assign the file (and optionally an opaque Material), then enable the Component.
-Translate the owner to place its first corner. Its rotation and scale must stay at identity;
-do not add another Collider to supply ground.
-
-In Scene view enable **Scene brush**. Set a radius and signed height delta; drag on the
-surface and release to commit one stroke. Escape cancels. Use a straight ramp stamp for a
-pass, or sample local XZ to see the actual triangular slope. Panel fields use centimetres;
-agent operations use metres. **Undo terrain** restores this resource, not the Scene selection
-or object history. Save the terrain and its Scene assignment, bake navigation, then save the
-changed Scene reference. **Inspect navigation freshness** explains a stale or absent bake.
-Terrain is static during Play. Windows and experimental Web export the saved resource, not
-viewport previews. The v1.23 candidate offers Basic 3D, Ultimate Platformer and Cinder Relay.
-
-### Paint a terrain road and review scenery
-
-Open the Terrain panel and select the terrain resource. Add a road color after the base
-palette slot. Create a named corridor with local XZ points and a half-width; preview and apply
-a corridor paint stamp. A mask defines clearance but does not paint by itself. Sample both
-banks, then **Save terrain**. Terrain Undo changes the draft, not your Scene or baked path.
-
-Choose **Placement (Scene Undo)**, set a group key and bounds, and add project models or
-scenery prefabs. Models are decoration. To place collision, choose a prefab with an explicit
-Static body and solid collider and enable its solid option. Choose the masks, seed and target.
-**Preview placements** lists additions, retirements, footprints and preserved member names
-and reasons. Apply only after reviewing them. If a guide cannot pass, inspect the obstacles,
-widen the clearance corridor, save the terrain, and preview **Replace**. An edited prop
-should appear under preserved. Apply, use Scene Undo/Redo if needed, save the Scene, then
-explicitly rebake and save the new navigation reference. Moving paint alone needs no rebake.
-
-### Textured skies and section authoring (v1.15)
-
-In Sky Environment, keep Gradient for the original background or assign a project PNG/JPEG below
-`assets/images/` and select Equirectangular. Use a2:1 panorama up to4096x2048 (the sample uses2048x1024).
-Yaw rotates the backdrop; background intensity controls its brightness. Lighting still comes from
-the analytic gradient, so a photograph does not automatically relight objects. Return to Gradient
-before clearing a required enabled image. Save/reopen and Build Game retain the image and declared notices.
-
-Compose a section with existing Checkpoints, paths and optional objective routes. Keep a single
-Navigation Surface and rebake after changing cover. For agent authoring, the installed skill now
-exposes complete section descriptors, typed Material create/patch and request/inspect/cancel bake
-commands. A stale Material digest rejects instead of overwriting edits. Do not edit Scene JSON.
-See the Platformer companion for three-Gem states, attempt recovery versus durable saves and quiet music.
-
-Moe Magic is a proprietary 3D game engine and editor. You assemble Scenes from GameObjects and Components, import supported assets, add project-local Lua logic, preview your game, and publish a standalone Windows Player. This manual explains that workflow without requiring knowledge of the engine's implementation history.
-
-Use [Ultimate Platformer](ULTIMATE_PLATFORMER.md) as a practical companion. The [documentation index](README.md) states this edition's verification status.
+Quick links: [Editor layouts](#editor-layouts), [Local Designer](#local-designer-ollama),
+[OpenAI Preview](#ai-designer-preview), [Auto-forward movement](#auto-forward-movement)
+and [Local split-screen](#local-split-screen).
 
 ## Table of contents
 
@@ -142,124 +38,58 @@ Use [Ultimate Platformer](ULTIMATE_PLATFORMER.md) as a practical companion. The 
 
 ## 1. Install, launch, and choose a project
 
-### Compose reusable boxes and collectible feedback (v1.14)
-
-In a writable Ultimate Platformer copy, instantiate `orchard_ordinary`, `orchard_multi`,
-`orchard_reward`, `orchard_bounce` or `orchard_tnt` from Assets/Prefabs. These are ordinary
-GameObjects, not hard-coded game modes. Stack two independent roots with Dynamic Rigid Bodies;
-do not parent a Dynamic crate beneath the supporting crate. The reward recipe references
-`orchard_carrot_bundle`: three independent pickups under one30-second expiry container.
-
-For a custom pad, add solid Collider + Rigid Body, then Bounce Surface; configure speed/top angle
-and enable it. Remove/disable Stompable first: the same object cannot be both. For a timed box,
-add Health + Destroy Breakable + solid Collider/Rigid Body and Timed Explosive. It starts Idle;
-an API24 script explicitly arms it. Fuse/radius/masks and receiving chain delay are Inspector
-settings. Do not use DestroyAfterTime to substitute for an explosion. Query remaining time for
-warnings; native physics/Health own the blast and one terminal break.
-
-For pickup feedback, add a UI Flight Emitter beneath the HUD Canvas, choose a resolved image,
-and set Target to a visible Rect Transform under that same Canvas. Configure32px/0.55s/64px arc
-as a starting point, then enable. The pickup queues Health/objective credit first and calls
-`emit_ui_flight` with its current world point; unavailable presentation never prevents collection.
-Keep optional emitter lookup separate from the required, uniquely named Character collector.
-Save/reopen and Play; use Stop before editing. Existing Undo applies to document edits, not
-external prefab-file publication. [The Platformer tutorial](ULTIMATE_PLATFORMER.md#retained-reusable-garden-mechanics)
-describes the actual sample and its preserved health/progression rules.
-
-### Compose interactions, projectiles and framing
-
-In your own writable project, add **Interactor** to the player or another positive-uniform root.
-Add a named Button action in Input Actions (for example Interact, E / gamepad Face West), and set
-the Component's Action Name to match. Start with Range 2.5 and Origin Offset (0,1,0). New action
-Components start disabled; configure their dependencies before enabling them.
-
-Add **Interactable** to a lever, cache or other target. Set a short supported prompt, whether it
-needs clear line of sight, a cooldown, and optional One Shot. It does not need its own Collider.
-Native interaction selects the nearest eligible point and records activation; your Lua script
-decides what that activation does. In API23, poll `get_interactable_status(target).activation_revision`
-to open a gate or request a reward once. A Canvas-owned script can show
-`get_interactor_status(player).prompt` while a target is focused. Do not hardcode a keyboard glyph
-as if it were the current remapped binding. Holding the Button is not repeated activation.
-
-For a shot, create an ordinary prefab with a unit-scale root and **Projectile**, plus an optional
-scaled visual child. Do not add a Collider/Rigid Body/Character or another root motion controller.
-Set full Box dimensions, Speed, Lifetime, Damage and masks. Give the firing object a **Prefab
-Spawner** referencing that prefab. An API23 FixedUpdate/Update/LateUpdate script calls
-`fire_projectile(spawner, instigator, {x,y,z}, {dx,dy,dz})`, then polls the existing spawn ticket.
-Use nil for no instigator; a supplied instigator needs an enabled root Collider and is ignored by
-its own shot. The direction is normalized, with local -Z forward. Ordinary Spawn Prefab is not a
-projectile launch. A hit damages eligible Health once and retires the actor; expiry simply retires.
-Keep authored source limits small. There is a shared maximum of 32 live/reserved projectiles.
-
-For a wider side-area view, add **Camera Framing Zone** to a stationary root with an enabled Box
-trigger and no Rigid Body. Assign the player's enabled Follow Camera. Adjust Distance, Height,
-Look At Height and Blend Seconds; the selected Collider overlay shows the volume. The target point
-selects the highest-priority overlapping zone, with a small Exit Margin to avoid border flicker.
-Leaving restores the camera's authored framing. Heading, Orbit controls, movement basis and FOV
-do not change. Use Play/Stop to compare; runtime blends never overwrite your authored values.
-
-All four Components support ordinary Inspector/history/prefab workflows. Safe scalar/vector
-prefab properties can be overridden by a single-base variant, but Camera references cannot.
-Interactor, Interactable and framing zones are not runtime-spawnable actor types. Save your
-project before building Windows or Web; referenced project assets and required notices travel
-through the normal Build Game workflow. No compiler or external preview server is needed.
-
 ### Supported setup
 
 The current editor and Player target **Windows x64** and **OpenGL 3.3 Core**. Use Windows 10/11 with a working graphics driver. Startup validates actual graphics capabilities, including required HDR/multisample support; an advertised OpenGL version alone is not a guarantee that a machine meets every requirement.
 
-Obtain **MoeMagicEngine-1.13.0-Setup.exe** and its matching checksum from the owner-provided candidate,
-or the [official releases](https://github.com/mra1991/MoeMagicEngine/releases) after acceptance,
-read the wizard's [Free Proprietary License](../../LICENSE.txt), choose the application location
-and optional Desktop shortcut, and finish installation. The default is your Local App Data Programs
-folder; setup is per-user without administrator access. Launch **Moe Magic Engine** from its Start
-Menu entry or optional shortcut. This release is unsigned. External clean-machine
-verification remains owner-deferred to real users, not claimed as passed. See the guide index for
-[Shared Library, licensing and Windows security](README.md#starter-asset-library).
+Get the installer and matching SHA-256 from the
+[official releases](https://github.com/mra1991/MoeMagicEngine/releases). Check the downloaded
+bytes, read the wizard's Free Proprietary License, choose the location
+and optional Desktop shortcut, and finish installation. The default is your Local App Data
+Programs folder; setup is per-user. Launch **Moe Magic Engine** from its Start Menu entry
+or optional shortcut. The installer is unsigned; the checksum does not identify the publisher.
+See [License and Windows security](README.md#license-and-windows-security).
 
-The installation includes the editor, Player template, offline guide, Basic 3D and both sample sources. Keep game projects **outside** the installation. Use **Help > User Manual** for this offline guide. Ordinary authoring needs no Visual Studio, PowerShell or C++ build; contributors use the separate developer reference (see installed documentation/source reference). The complete portable payload retains the same project ownership rules.
+The installation includes the editor, Player template, offline guide, Basic 3D and both sample sources. Keep game projects **outside** the installation. Use **Help > User Manual** for this offline guide. Ordinary authoring needs no Visual Studio, PowerShell or C++ build; contributors use the separate developer reference. The complete portable payload retains the same project ownership rules.
 
 ![Setup destination page showing the per-user Programs location](publication/setup-destination-v0126.png)
 
-*Genuine v0.12.6 developer-host capture. The wizard displayed the default destination;
-the recorded smoke actually installed to a temporary directory. This is not clean-host
-or default-destination installation evidence.*
+*Historical v0.12.6 developer-host capture. The wizard shows the default destination;
+the installation in this session used a temporary directory.*
 
 ### Launch behavior
 
 Double-click `MoeMagicEngine.exe` to reopen the exact valid most-recent project. If that entry is unavailable, or history is empty/unusable, the Project Launcher appears. It does not silently choose another recent project or treat the current directory as a game.
 
-Use the launcher's **New Project...** or **Open Project...**, or the same actions in the editor's **File** menu. Optional command-line selection belongs to the developer launch reference (see installed documentation/source reference); it is not required for the graphical workflow.
+Use the launcher's **New Project...** or **Open Project...**, or the same actions in the editor's **File** menu. Optional command-line selection belongs to the developer launch reference; it is not required for the graphical workflow.
 
 ### Create a project
 
 1. In the launcher, select **New Project...**. In an existing editor, use **File > New Project...**.
-2. Choose **Basic 3D** or **Ultimate Platformer** in **Template**, then enter **Project name**. It also becomes the folder name, so use a valid Windows directory name.
+2. Choose **Basic 3D**, **Windwake Courier** or **Cinder Relay** in **Template**, then enter **Project name**. It also becomes the folder name, so use a valid Windows directory name.
 3. Check the suggested Documents **Parent folder**, or choose another existing folder with **Browse...**. Redirected Documents locations are supported.
 4. Check the displayed **Project path**, then click **Create**. The final folder must not already exist.
-5. Your independent writable project opens in a new editor process. A sample retains its Scenes, assets, input and Build Settings; only the descriptor's display name changes.
+5. Your independent writable project opens in a new editor process. A sample retains its Scenes, assets, input and Build Settings, with your new project name and a fresh save identity.
 
 Installed `Samples` folders are source templates, not workspaces. Create your own copy through New Project, then edit/open that copy. Another copy or reinstall never overwrites an existing game. Source-built and older portable editors without declared sample inventories show sample choices unavailable; source developers can Open the repository's ordinary Projects instead.
 
-![Historical v0.12.6 New Project dialog; v1.13 removes the third, Pot Pursuit choice](publication/template-chooser-v0126.png)
+![Historical New Project dialog showing the name and parent folder fields](publication/template-chooser-v0126.png)
 
-Pot Pursuit is retired from new installations and tutorials. Existing user projects still open;
-upgrade cleanup preserves modified/unknown files and all external projects. The optional installed
-`Authoring` skill/schema directory is for agent-host integration, not a required tool for this guide.
+*Historical v0.12.6 developer-host capture. The name field is still empty. The choices shown
+here predate Windwake Courier and Cinder Relay; Pot Pursuit is no longer a new template.*
 
-*Genuine v0.12.6 developer-host capture of the three Template choices. The empty-name
-diagnostic shown is expected before entering a project name. Current content may differ.*
+Existing user projects remain separate. The optional installed `Authoring` directory
+contains integration guidance and schemas for agent hosts, not a required editor tool.
 
 ### Upgrade, reinstall and uninstall
 
 Install a newer version into the existing application folder. The stable installer identity
 normally remembers that folder and replaces the application, rather than creating versioned
 side-by-side installs. Keep the same destination; do not redirect a normal upgrade to a temporary
-test directory. Verify **Help > About** and Windows **Installed apps** report 1.13.0 and that your
-Start Menu/Desktop shortcut launches that copy. If an old test install redirected registration,
-select the original application folder explicitly during setup and recreate the Desktop shortcut.
-Independent projects are not overwritten or automatically replaced with newer samples: use
-**New Project > Ultimate Platformer** for a fresh current reference copy.
+test directory. Verify **Help > About Moe Magic Engine** and Windows **Installed apps** show
+the installer version. If a shortcut opens an old copy, select the original application folder
+explicitly during setup and recreate the shortcut. New samples do not overwrite existing
+projects. Choose **New Project > Windwake Courier** or **Cinder Relay** for a fresh copy.
 
 Close editor and Player windows first. Setup asks you to close hosts rather than force-terminating unsaved work. Reinstall replaces application inputs, not game copies or preferences. Windows' installed-apps list or Start Menu **Uninstall Moe Magic Engine** removes the application and shortcuts while preserving separately stored projects, layout and recent history. Keep backups; manually deleting a game folder is a separate action.
 
@@ -279,7 +109,8 @@ Within a chosen project, startup tries its first valid Recent Scene, then its sa
 My Game/
 ├── ProjectSettings/
 │   ├── project.json          Project identity/display name
-│   └── build_settings.json   Included Scenes and startup Scene
+│   ├── build_settings.json   Included Scenes and startup Scene
+│   └── save_settings.json    Save identity and progress setting
 ├── assets/
 │   ├── scenes/               Saved .json Scenes
 │   ├── prefabs/              .prefab.json subtree templates
@@ -289,6 +120,8 @@ My Game/
 │   ├── images/               Canvas images, logos, HUD artwork
 │   ├── audio/                Supported WAV clips and provenance
 │   ├── scripts/              UTF-8 .lua sources
+│   ├── terrain/              Editable terrain resources
+│   ├── navigation/           Saved navigation bakes
 │   └── input/input_actions.json
 └── Library/                  Generated local editor/recovery state
 ```
@@ -310,15 +143,14 @@ and **Large (18)** logical pixels. The launcher offers the same preference. A se
 the next frame, without restart or Scene edits. Compact retains the old smaller size.
 
 This is separate from layout: `%LOCALAPPDATA%/MoeMagicEngine/Editor/preferences.json` stores the
-closed text-size choice, while `imgui.ini` stores docking. Reset Layout does not reset text size.
+text-size choice, while `imgui.ini` stores docking. Reset Layout does not reset text size.
 Malformed, unwritable or externally changed preferences retain their bytes; a warning identifies
 session-only choices. This setting does not resize authored Canvas text or Player UI.
 
-![Ultimate Platformer sample copy in stopped Game view with the Help menu open](publication/installed-sample-help-v0126.png)
+![Earlier Platformer sample in stopped Game view with Help open](publication/installed-sample-help-v0126.png)
 
-*Genuine v0.12.6 developer-host capture of an independently created installed sample copy,
-with Help > User Manual visible. It records rendered content and menu context, not a
-v0.12.7 interaction test or a completed game. See the [guide evidence](README.md).*
+*Historical v0.12.6 developer-host capture. It shows how to find Help > User Manual,
+not the current sample menu or default workspace.*
 
 ### Workspace
 
@@ -335,16 +167,53 @@ v0.12.7 interaction test or a completed game. See the [guide evidence](README.md
 | Build Settings | Declare saved Scenes to include and choose startup. |
 | Renderer Diagnostics | Inspect rendering status and select graphics quality. |
 | Scene Controls | Scene operations and preview controls. |
+| Game | A separate view of the authored game while the Viewport stays available for Scene work. |
+| Orthographic views | Align shared objects in Top, Front and Side projections. |
+| AI Designer | Optional model connection, prompt, proposals, review and operation results. |
 
-Panels dock and resize. Reopen a closed panel through **Window**. First run and **Window > Reset Layout** use the shipped approved layout; customization saves separately in Windows Local App Data and survives updates. A damaged preference file is preserved until you explicitly reset. Layout never changes your Scene or the shipped seed. The editor launches as a maximized normal desktop window, not exclusive fullscreen. **Help > About Moe Magic Engine** shows the current version and developer identity.
+### Editor layouts
+
+Open **Layout** on the menu bar. A check mark identifies the selected layout. Reopen a
+panel through **Window**, including **Game**, **AI Designer** and the orthographic views.
+
+| Layout | Use it for |
+| --- | --- |
+| Default | A central Scene/Game Viewport between Hierarchy/Materials and Inspector, with Asset Browser and Console below. |
+| 2 by 3 | Scene, Game and Inspector above Hierarchy, Asset Browser and Console. Edit while watching the game camera. |
+| 4 Split | Perspective and Top above Front and Side, with supporting tools at the right. Align one selection from four angles. |
+| Tall | A full-height Viewport between vertical tool stacks. |
+| Wide | A full-width Viewport with compact tools below. |
+
+Drag tabs to dock panels and dividers to adjust the split. Choose **Layout > Save Layout As...**,
+enter a name and **Save**. Keep up to 16 custom layouts. Use 1–40 English letters, digits,
+dashes, underscores and internal spaces. Names are unique regardless of case; preset names
+are reserved. Personal snapshots such as Moe are not bundled presets.
+
+The last working arrangement and panel visibility return on launch. Choosing a named custom
+layout recalls its saved snapshot. To preserve a new arrangement, save it under another name.
+**Rename Layout** changes the name only. **Delete Layout** requests confirmation; deleting
+the active snapshot returns to Default. **Restore Built-in Layout** reapplies the selected
+preset, or Default for a custom selection. **Window > Reset Layout** always returns to
+Default. Neither reset removes valid custom snapshots.
+
+Layouts live in the user's `%LOCALAPPDATA%\MoeMagicEngine\Editor\imgui.ini`, outside
+Scenes, projects and exports. The shipped seed is read-only. Malformed or unreadable data
+is preserved on fallback; back it up before explicitly resetting to authorize replacement.
+Finish an active Inspector or gizmo edit before switching. A switch preserves unsaved edits,
+selection, Undo and attached Designer work. Explicitly closing Designer still detaches.
 
 ### Scene view versus Game view
 
-The **Scene** and **Game** buttons are in the Viewport. Scene view uses a free editor Camera and displays editing aids. Game view uses the Scene's authored primary Camera and shows Canvas presentation. Switching to Game view is not the same as starting simulation; a stopped Game view can show the authored composition without running gameplay.
+Use **Scene** and **Game** in the Viewport, or open the separate Game panel. Scene images
+use editor cameras and editing aids. Game displays the authored camera and Canvas. A stopped
+preview can show composition without running gameplay. During Play, paired first-person
+cameras can produce [two player views](#local-split-screen); extra editor images never start
+another simulation, player or audio mix.
 
-Scene navigation acts on the **displayed image**, not every pixel in the editor. Click/focus that area before using keys. Text fields, dialogs, gizmos, and other controls can take input ownership.
+Click a Scene image to work in it. Views share objects and selection. Only the active
+Scene image gets the gizmo; dialogs and active text fields keep input priority.
 
-| Scene-view control | Action |
+| Perspective Scene control | Action |
 | --- | --- |
 | W / S | Move editor Camera forward / backward. |
 | A / D | Move left / right. |
@@ -357,11 +226,121 @@ Scene navigation acts on the **displayed image**, not every pixel in the editor.
 | F | Frame the selected object's visible hierarchy from Scene view, Hierarchy, or a non-editing Inspector; text fields and modal controls keep their input. |
 | Left click | Select the nearest active rendered triangle; empty space clears selection. |
 
-Successful Play hands focus to the Viewport once: fresh gameplay input needs no image click. During Play, WASD is reserved for gameplay, not free-Camera translation. Game view does not accept editor Camera navigation. Scene view retains mouse navigation for inspection. Release keys/buttons after changing focus before acquiring input again.
+Top, Front and Side look along −Y, −Z and −X. Middle-drag to pan, use the wheel to zoom,
+or pan with W/A/S/D in Edit. **Reset View** recenters that view near the perspective
+camera's target. Each view keeps its own pan and zoom for the session. **F** frames
+selection in the active Scene view. Extra Scene views use Performance without directional
+shadow maps or bloom; check final lighting in Game.
+
+Play requests focus once. Click a running Game image to ensure input reaches it; a first-person
+game also needs capture. During Play, W/A/S/D no longer translates the editor camera. Choose
+Scene in the main Viewport to inspect runtime objects read-only with mouse navigation.
+Release keys/buttons or center sticks after changing focus.
 
 Selecting a nested object reveals its ancestor path in Hierarchy once; later manual scrolling/collapse is respected. The passive XYZ widget in the Scene image's top-right follows Camera orientation (red X, green Y, blue Z). End-on `+` points toward you and `-` away. It does not appear in Game or Player and is not clickable.
 
 **Grid** and **Colliders** are editor aids. The selected collider is shown even when the all-colliders toggle is off. These overlays do not appear in the final Player.
+
+## Local Designer (Ollama)
+
+Open **Window > AI Designer**. Look for **What would you like to build or change?**
+Check the provider, model, project and read/change access above the prompt. The editor
+can check a configured Local service's metadata on first opening. That check does not
+send a prompt or authorize changes.
+
+### Connect and attach
+
+1. Install Ollama and a supported local model separately. Run the service with cloud features
+   disabled (`OLLAMA_NO_CLOUD=1`). The editor does not download models, launch the service
+   or switch to a paid provider. Local needs no API key or spending authorization.
+2. Use **Check local connection**. If needed, expand **Advanced** and choose **Local - Ollama**.
+   Check **Loopback endpoint** (normally `http://127.0.0.1:11434`) and **Installed model tag**
+   against your server. Click **Connect / Refresh (no inference)**. Use a numeric IPv4 loopback
+   address. One previously demonstrated setup is Ollama 0.40.18 with Qwen3.5 4B Q4_K_M.
+3. Open **Project access and attachment** and verify the root and save identity. Allow context
+   for this project and model, then **Choose allowed build-output parent** outside the project.
+   Grant changes only for editing. Context may include object names, hierarchy, asset details
+   and diagnostics. Script source, selected Game PNGs and testing on a separate fresh-identity
+   New Project copy have their own permissions. Don't mark an ordinary project as disposable.
+4. Keep **Ask before each session** and click **Grant and attach**. Attachment alone never
+   starts a task. Confirm the status says **Attached for inspection** or **Attached for changes**.
+
+### Request and review one change
+
+In a Basic 3D copy, choose **Examples > Create a marker**. The prompt asks for an empty
+root named `Welcome Marker`, with no save. Try **Find the courier** in a Windwake stage
+or **Scout an encounter** in a Cinder mission for an inspection task.
+
+1. Edit the prompt and select **Send**. This asks for a plan; it does not apply changes.
+2. Read the summary, proposed goal and expected result. Select **Execute one proposal**
+   on the step you want to attempt. A read can return a result directly. A change stops
+   for review in this interactive workflow.
+3. Compare the command, target and values with your intent. Choose **Approve these exact
+   operations once** or **Deny**. Approval covers that sequence only, not the rest of
+   the plan. A changed Scene or document can invalidate a proposal. Refresh your request
+   against the new state instead of trying to apply stale values.
+4. Check **Last operation** and **Native receipts (authoritative effects)**. Model text is
+   not evidence that an edit succeeded. Look for the new root in Hierarchy, try Undo and
+   Redo, then save and reopen the Scene to keep the change. An empty root has no visible
+   mesh. Repeat proposal and review explicitly for each additional step.
+5. **Stop** cancels pending work and releases test input. It does not reverse committed
+   edits or interrupt a synchronous file publication already underway. Earlier operations
+   can remain if a later one fails. Use normal Undo where available; publishing an external
+   asset file is not a Scene Undo command.
+
+**Disconnect project** ends the attachment; closing the panel also detaches. A saved setup
+draft is not a grant. **Remember (interactive review)** is an explicit opt-in for the same
+project, endpoint, installed model identity, output and permissions. Reopening can restore
+that attachment without starting inference. Use **Revoke remembered Local authorization**
+before replacing remembered scope.
+
+**Advanced** also exposes an exact scoped proposal and, only after separate **Remember
+(bounded autonomous tasks)** authorization, a bounded Local task. Starting such a task
+authorizes its explicit tool list within the existing grants and limits; it can commit changes
+without interactive review of each operation. It is distinct from **Send**. Use a disposable
+copy and retain backups. Runtime tests don't establish physical controller behavior, actual
+browser permissions or audible playback.
+
+## AI Designer Preview
+
+**Advanced > Provider > OpenAI Preview** selects a separate paid API integration. Its scope
+is inspection, planning, discovery, consented script reading, Project/Shared asset search
+and provenance, reviewed Add to Project and imported-Model assignment. Local examples that
+create objects do not apply. Check **Advanced > Operation availability** before choosing a step.
+
+1. Enter your API key in the masked field and click **Use session key**. Until then the entry is
+   marked pending. Optionally **Remember in Windows vault** for this Windows user; recall is hidden
+   and does not send a request. **Remove remembered key** deletes that one credential. Never paste
+   a key into a task, project, report or chat. The vault does not protect against other programs
+   running as the same Windows user.
+2. Review the project/model and context categories. Script source and selected rendered images need
+   separate consent. Choose the allowed output parent and **Grant and attach**; this is local, not
+   a network request. Non-secret choices persist, but normal startup does not restore active consent.
+3. Authorize a finite API allowance. API billing is separate from ChatGPT subscription billing;
+   any eligible API credits are managed on your API account. Exact input-token counting (including
+   tools) precedes reservation with a safety margin and the requested maximum output. Exposure is
+   conservative, not confirmed money spent. Interrupted unknown usage is retained, not refunded.
+4. **Send (paid)** asks for a plan. Use **Execute one proposal** on one supported step.
+   Each provider request can consume the allowance. A change waits for exact review;
+   approve once or deny it. A plan or a model message alone is not an edit.
+5. **Stop** cancels pending work; **Disconnect project** closes the attachment. **Close
+   allowance / expire unused authorization** permanently expires unused authorization
+   while retaining receipts and exposure. It cannot renew or transfer that authorization.
+
+Transform/property patches, component changes, creation/removal, non-Model assignments,
+script writes, history/save, automated Play/capture and publication are outside live OpenAI
+Preview. Use ordinary editor tools. The separate structured authoring adapter uses protocol
+1, capability revision 15, with typed commands for editor documents, history, bounded tests
+and builds. It is not an unrestricted filesystem or shell interface. Designer and an external
+stdio host cannot both control the same session.
+
+Ordinary editing, Play and **Build Game** remain offline and independent of AI. No credential,
+conversation or provider-only files enter a game package. OpenAI requests use `store=false`, which
+is not a zero-retention guarantee; review the
+[API data policy](https://developers.openai.com/api/docs/guides/your-data) and
+[API credit guidance](https://developers.openai.com/api/docs/guides/chatgpt-api-credits).
+There is no automatic retry, model fallback or spending refill. No new model qualification is
+implied by selecting a different model.
 
 ## 4. GameObjects, hierarchy, and transforms
 
@@ -408,6 +387,12 @@ Use **File > New Scene**, **Open...**, **Save**, and **Save As...**. Shortcuts a
 Before New/Open/Exit discards dirty work, the editor offers Save, Discard, or Cancel. Saving must succeed before the requested transition completes. Scene, Input Actions, Build Settings, and Material drafts have distinct saving responsibilities; resolve every dirty resource the editor reports.
 
 Use **File > Open Recent** for the project's recent Scene list. This is separate from **Open Recent Project**. Recent Scene selection affects editor reopening, not packaged startup. Build Settings remains the saved declaration for the game.
+
+This edition writes Scene 58 and ordinary prefab 51. Older supported files load with their
+existing movement choices; opening a file alone does not opt it into automatic travel or
+split-screen. Save a separate copy before converting a project you still need in an older
+editor. Use matching Player templates when publishing. These versions are distinct from
+a game's progress schema and Lua API version.
 
 ### Recovery is not Save
 
@@ -473,6 +458,38 @@ Referenced models, reusable Materials, their supported dependencies, Canvas imag
 
 Auto Reload is not Lua hot reload, Scene merge, or prefab propagation. New catalog content may still require explicit Refresh. A catalogued but uninspected model is not proof of a valid import, license, or package closure.
 
+### Terrain: make a walkable pass
+
+Open the Terrain tool from Assets. Create a 65×65 draft at one-metre spacing, name it under
+`assets/terrain/` with the suffix `.terrain.json`, and save. Add Terrain to a single root
+object, assign the file (and optionally an opaque Material), then enable the Component.
+Translate the owner to place its first corner. Its rotation and scale must stay at identity;
+do not add another Collider to supply ground.
+
+In Scene view enable **Scene brush**. Set a radius and signed height delta; drag on the
+surface and release to commit one stroke. Escape cancels. Use a straight ramp stamp for a
+pass, or sample local XZ to see the actual triangular slope. Panel fields use centimetres;
+agent operations use metres. **Undo terrain** restores this resource, not the Scene selection
+or object history. Save the terrain and its Scene assignment, bake navigation, then save the
+changed Scene reference. **Inspect navigation freshness** explains a stale or absent bake.
+Terrain is static during Play. Both Windows and Web export the saved resource, not the brush preview.
+
+### Paint a terrain road and review scenery
+
+Open the Terrain panel and select the terrain resource. Add a road color after the base
+palette slot. Create a named corridor with local XZ points and a half-width; preview and apply
+a corridor paint stamp. A mask defines clearance but does not paint by itself. Sample both
+banks, then **Save terrain**. Terrain Undo changes the draft, not your Scene or baked path.
+
+Choose **Placement (Scene Undo)**, set a group key and bounds, and add project models or
+scenery prefabs. Models are decoration. To place collision, choose a prefab with an explicit
+Static body and solid collider and enable its solid option. Choose the masks, seed and target.
+**Preview placements** lists additions, retirements, footprints and preserved member names
+and reasons. Apply only after reviewing them. If a guide cannot pass, inspect the obstacles,
+widen the clearance corridor, save the terrain, and preview **Replace**. An edited prop
+should appear under preserved. Apply, use Scene Undo/Redo if needed, save the Scene, then
+explicitly rebake and save the new navigation reference. Moving paint alone needs no rebake.
+
 ## 7. Materials and textures
 
 ### Make and assign a reusable Material
@@ -511,7 +528,10 @@ Material **Save**, **Save As**, and **Reload** are explicit. Resolve dirty/confl
 4. Switch the Viewport to **Game** to evaluate the composition.
 5. If spatial sound is used, add an **Audio Listener** to the intended listener object, usually this Camera.
 
-The primary Camera's pose comes from its world Transform, not the editor navigation Camera. Perspective projection uses the rendered image's aspect ratio. There is no orthographic Camera authoring in this release. Avoid an unnecessarily tiny near plane or enormous far plane; choose a range that covers your game.
+The primary Camera's pose comes from its world Transform, not the editor navigation Camera.
+Perspective projection uses the rendered image's aspect ratio. Top, Front and Side are
+orthographic **editor** views, not orthographic game Cameras. Avoid an unnecessarily tiny
+near plane or enormous far plane; choose a range that covers your game.
 
 A standalone Scene must have **exactly one enabled, effectively active primary Camera**. Editor Play can fall back to Scene view when a Camera is unavailable, but Player requires a valid primary Camera and reports missing/ambiguous/lost Camera state as an error. Multiple primary flags are not a camera-switching strategy.
 
@@ -550,6 +570,20 @@ Open **Window > Renderer Diagnostics**, select a **Preset**, and **Apply**. The 
 | Quality | 4 | On | On |
 
 Quality is the default. A failed resource transition retains the last working setting. Player graphics preferences are local user state, not Scene content; do not distribute your personal settings as part of the game. Diagnostics report the current complete frame and resource status, not a general CPU/GPU profiler.
+
+### Textured skies and section authoring (v1.15)
+
+In Sky Environment, keep Gradient for the original background or assign a project PNG/JPEG below
+`assets/images/` and select Equirectangular. Use a 2:1 panorama up to 4096×2048 (the sample uses 2048×1024).
+Yaw rotates the backdrop; background intensity controls its brightness. Lighting still comes from
+the analytic gradient, so a photograph does not automatically relight objects. Return to Gradient
+before clearing a required enabled image. Save/reopen and Build Game retain the image and declared notices.
+
+Compose a section with existing Checkpoints, paths and optional objective routes. Keep a single
+Navigation Surface and rebake after changing cover. For agent authoring, the installed skill now
+exposes complete section descriptors, typed Material create/patch and request/inspect/cancel bake
+commands. A stale Material digest rejects instead of overwriting edits. Do not edit Scene JSON.
+See [Windwake Courier](ULTIMATE_PLATFORMER.md) for optional Gems, recovery and durable saves.
 
 ## 9. Physics and character gameplay
 
@@ -596,13 +630,35 @@ Trigger Enter/Stay/Exit and response Collision Enter/Stay/Exit are distinct. A t
 | Maximum Step Height | Small rises the character can traverse without a jump. |
 | Floor Stick Distance | Helps maintain contact across small downward changes. |
 | Motor Move / Turn / Jump Speed | Movement speed, degrees per second, and jump launch speed. |
-| Movement Basis | Legacy preserves old behavior; World uses fixed Movement Yaw; Follow Camera reads its selected native Camera heading. |
-| Movement Camera | An Orbit, FixedHeading or PathGuided Follow Camera targeting this Character; unused for Legacy/World. |
+| Movement Basis | Legacy preserves old behavior; World uses fixed yaw. FollowCamera, FirstPerson and AutoForward take heading from the associated camera. |
+| Movement Camera | Link the matching Camera that targets this Character. Not used by Legacy or World. |
 | Camera-relative movement | Retained Legacy-only checkbox; it does not control the new movement bases. |
 
-Sky Orchard selects **Follow Camera** movement basis and its native Orbit Camera; Turn has one heading owner. The v1.16 Boulder Run candidate uses **Follow Camera** with **PathGuided**, heading offset 180, facing the player. **S/down-stick escapes toward the Camera; W/up moves away; A/D remain screen-left/right through bends.** Bindings are not inverted. Legacy remains available for existing projects.
+Sky Orchard selects **FollowCamera** and a native Orbit camera; Turn belongs to that
+camera. For a first-person game use **FirstPerson** and [link each view to its own
+motor](#local-split-screen). Existing projects retain their selected basis.
 
 Characters slide against walls, respect slopes/steps, ride Kinematic surfaces, and can push Dynamic props within the configured strength. They do not block one another as ordinary rigid bodies. v1.9 adds the bounded mechanisms and terminal ragdolls described below. High-speed collision, arbitrary controller shapes and general force/velocity scripting remain outside the current user API.
+
+### Auto-forward movement
+
+For a chase like Quarry Escape:
+
+1. Author a route with an enabled, open **Path Follower**. Include actual floor geometry,
+   barriers and intentional gaps. The path is a reference for the camera, not a floor.
+2. Add **Follow Camera** to the game Camera. Set Target to the running Character, set mode
+   to **PathGuided**, select the Path Source and use a **180°** heading offset. The camera
+   looks back at the runner; feet and body remain under normal Character Controller physics.
+3. On **Character Motor Behaviour**, choose **Movement Basis > AutoForward** and select
+   that Camera as **Movement Camera**. Keep the existing Move and Jump actions.
+4. Play with no forward input. The motor supplies forward demand at Move Speed. Move X
+   steers left/right relative to the screen through bends. Move Y cannot brake, accelerate
+   or reverse the runner. Jump still needs contact. A solid obstacle can stop you and a
+   missed gap can drop you; the route does not move the body through either one.
+
+Use the achieved position, not elapsed time, to advance warnings, checkpoints and results.
+The project controls the pursuer and its reset, not the AutoForward setting. Save the
+Scene and use a matching Player; older Scene and prefab versions cannot store this basis.
 
 ### Moving platforms
 
@@ -673,7 +729,7 @@ Clip names are case-sensitive. An Animator requires a compatible loaded rigged m
 
 Add **Character Animation Behaviour** to the Character Motor owner, with exactly one direct child carrying the appropriate Animator. Set **Grounded Idle Clip**, **Grounded Move Clip**, **Airborne Clip**, optional **Jump Takeoff Clip**, and optional **Landing Clip**. Tune movement threshold and transition duration.
 
-Ultimate uses `Idle`, `Run`, `Jump_Idle`, `Jump`, `Jump_Land`, and a 0.15-second transition. Native character motion determines accepted jumps and landings; animation does not drive the capsule through root motion. A rejected midair jump press should not start a new takeoff event.
+Windwake uses `Idle`, `Run`, `Jump_Idle`, `Jump`, `Jump_Land`, and a 0.15-second transition. Native character motion determines accepted jumps and landings; animation does not drive the capsule through root motion. A rejected midair jump press should not start a new takeoff event.
 
 Lua can request Play/CrossFade/Stop and read committed clip/status in Update/LateUpdate when the
 Animator is not owned by Character Animation or an enabled state controller. There is no graph
@@ -730,7 +786,10 @@ Open **Window > Input Actions**. This edits `assets/input/input_actions.json`, s
 | Axis1D | One signed/scalar value | Turn from Left/Right or RightX. |
 | Axis2D | Two numeric values | Move from WASD or LeftStick. |
 
-The sample map has **Move** (WASD/LeftStick), **Turn** (Left/Right/RightX), and **Jump** (Space/FaceSouth). Gamepad axes use a default dead zone of 0.20. Button/stick labels refer to standard mapped positions, not vendor-specific names. One active standard-mapped gamepad is used; this is not a local multiplayer device-assignment system.
+The platforming map uses **Move** (WASD/LeftStick), **Turn** (Left/Right/RightX) and
+**Jump** (Space/FaceSouth). The sample gamepad axes use a dead zone of 0.20. Labels refer
+to standard mapped positions, not vendor-specific names. Solo gameplay uses one active
+mapped pad. The two-view first-person configuration below routes two slots separately.
 
 Keyboard, Mouse buttons 1–8, standard gamepad buttons, scalar axes, and whole sticks are supported as documented binding types. Raw mouse motion/wheel are not exposed as arbitrary Input Actions in the released map. Escape is reserved for host/UI cancellation and exit.
 
@@ -757,10 +816,8 @@ Save a `Look` Axis2D action with RightStick, `Fire` Button with left mouse/Right
 input binding. Click the running Game image to acquire look; release the activation button
 before firing. Escape first releases capture without quitting. Click again to resume. Blur,
 Stop and overlays release control; return held buttons/sticks to neutral before resuming.
-Use standalone Chrome or a hosting frame that permits pointer lock for Web. If the prompt
-persists, do not assume focus means capture. Escape remains an exit from the attempted interaction;
-open the published URL in a standalone browser. The Codex embedded tab was not a passing FPS
-input surface in the implementation proof. Non-FPS controls and Escape remain unchanged.
+For Web, use a standalone supported browser or a frame that permits pointer lock.
+If the capture prompt persists, check the host's permissions; focus alone is not capture.
 
 Add a disabled **Firearm** draft, then assign its instigator, Camera, neutral muzzle child and
 optional visual child. Keep the primitive visual free of physics and other pose writers.
@@ -774,13 +831,45 @@ than erasing new mouse input. Stop resets ammo and transient state.
 Optional Audio Sources/Particle Bursts provide cues; they do not control damage. Native Health
 receives a hit once. Lua API27 can read `get_firearm_status` for an ammo/status HUD; a Scripted
 firearm accepts bounded `request_fire`/`request_reload` intents, not caller-supplied damage/hits.
-For external authoring, revision9's `play.combat.inspect` copies eye aim, actual blocker, ammo,
+For external authoring, `play.combat.inspect` copies eye aim, actual blocker, ammo,
 accepted damage and separate base/recoil values. Save/reopen and verify prefab internal remaps;
 bind external Character/Camera references explicitly after instantiation.
 
-The v1.23 Cinder Relay candidate develops the former repository-only drill into the Outpost
-mission and third template. See [Cinder Relay](CINDER_RELAY.md) for its ordered relays, safe
-recovery and three sentries; independent installed/owner acceptance is recorded separately.
+### Local split-screen
+
+Start from [Cinder Relay](CINDER_RELAY.md), **Local Versus**, or open
+`assets/scenes/versus.json` in Edit. This is two linked first-person rigs in one
+simulated world, not two Play sessions or the editor's 4 Split layout.
+
+1. Create **two** distinct active capsule Characters with Character Controller and Motor.
+   For each, create a separate active unit-scale Camera root and add **First Person View**.
+   Assign that Character, then point its **FirstPerson** motor's Movement Camera back at
+   that same root. Keep other pose writers, framing zones and physics off the Camera.
+2. Enable both views and Cameras. Mark **only the left Camera Primary**. The right,
+   non-primary First Person View requires the primary one. A disabled second draft or an
+   extra ordinary Camera alone does not enable split-screen. One primary view works solo.
+3. Put each world avatar beneath its Character and its private visual beneath its Camera.
+   Each player sees the other avatar and their own camera-mounted presentation. Place
+   HUD elements in left/right regions on the shared Canvas and choose **one** Audio Listener.
+   Rendering both views does not run scripts, physics or audio twice.
+4. Define Move, Look, Jump and other actions once. P1 (left) uses keyboard and mouse or
+   an optional second pad. P2 (right) uses the first mapped pad. Only P1 owns mouse motion.
+   Focus the running Game image, then click or press Start to engage look. If readiness is
+   lost, reconnect the pad and regain capture; release held controls before resuming.
+
+In Lua, use the ordinary typed action getters and runtime prefixes, for example
+`c:get_axis2d("P2:Move")` or `c:was_button_pressed("P1:Jump")`. Unprefixed actions
+address P1. Do not create prefixed Input Actions or duplicate the preference map.
+`c:is_button_held("P2:Connected")` reports the required gamepad connection;
+`c:is_button_held("P1:Ready")` checks that connection **and** primary look capture.
+These addresses apply to the paired configuration only.
+
+With Lua **API 29**, `c:set_local_controls_enabled(false)` in `start` or `update` gates
+both local rigs. Pass `true` to enable them when ready. The call returns false without
+a second view. This is not a world pause: your script still handles readiness, timers,
+menu actions and round transitions. See `concourse.lua` for a countdown, pause and rematch.
+This feature does not provide online multiplayer, arbitrary viewport layouts or separate
+audio outputs.
 
 ### Ranged enemies and hit reactions (v1.22)
 
@@ -801,7 +890,7 @@ bone paths, dimensions and part tree; optional Terminal Impulse acts once on its
 The retained corpse rests on Static geometry/Terrain, cannot damage or block gameplay and expires
 at its configured lifetime. Stop/replay rebuilds authored state; there is no revival command.
 
-API28 `get_ranged_combat_status` and `get_hit_reaction_status`, and revision10's copied
+API 28 `get_ranged_combat_status` and `get_hit_reaction_status`, and the copied
 `play.combat.inspect`, expose observation/LOS, aim/timers and accepted-hit/terminal facts without
 moving or firing anything. Missing/inactive/retired gameplay targets return nil in these Lua
 queries. Capture a reusable configured sentry with internal refs; bind the new Scene's player
@@ -816,11 +905,10 @@ it cannot overwrite a conflicting draft or publish unsaved declarations. Closing
 window/browser tab remains a normal quit path. Cinder's native Quit button closes the Windows
 Player; Web Quit stops the game and asks for reload without closing the browser tab.
 
-Revision11 exposes Panel, Controls/Graphics launchers and Quit through the existing typed
-authoring/history path (59 complete descriptors, 73 commands). A launcher/Quit marker requires
-an eligible same-object Button; the owning Canvas Script handles project navigation only.
-Use `scene.save_as` with an optional validated `displayName` for intentional published Scene
-names. No new Scene/prefab format or runtime menu authority is introduced.
+Panel, Controls/Graphics launchers and Quit use the same typed authoring and history
+as other Components. A launcher or Quit marker needs an eligible same-object Button;
+the owning Canvas script handles project navigation. Use `scene.save_as` with an
+optional validated `displayName` for intentional published Scene names.
 
 ## 12. Audio
 
@@ -877,7 +965,12 @@ Images use a required project-local image, tint, and Stretch/AspectFit. Store HU
 
 Only one built-in primary system action may be enabled on a Button. Its action identifier is not an Input Action name lookup. A child Text can label a Panel-based Button without becoming a second clickable Button.
 
-Mouse activation uses press/capture/release. Tab/Shift+Tab traverses focus; arrows and D-pad navigate; Enter, Space, or Face South press and release activate. Escape/Face East cancel UI ownership before the host's exit behavior. Stopped Game view is presentation-only: enter Play to test interaction.
+Mouse activation uses press/capture/release. Tab or Shift+Tab traverses focus; arrows
+and D-pad navigate. Press and release Enter, Space or Face South to activate. Escape
+and the Canvas Back button cancel UI ownership before host exit. Use **Gamepad Back**
+on the Canvas to choose Face East (default) or Face West. Both sample menus use Face West. A generated
+settings overlay handles its own cancellation before the underlying menu. Stopped Game
+view is presentation-only: enter Play to test interaction.
 
 ### Menus, HUD, and results
 
@@ -907,7 +1000,71 @@ A source can emit again next frame. To make periodic saw sparks, a script accumu
 
 `get_health_status` reads committed health. `get_pending_health_status` includes already queued ordered changes, useful in LateUpdate when simultaneous pickups/hazards must determine a final outcome. Both are copied observations, not writable health objects.
 
-The native **Damage On Trigger** and **Collectible** compatibility components exist, but the current sample uses project controllers for policy. Do not attach both a native damage/collection writer and a Lua controller that applies the same consequence; it would duplicate the rule. Ultimate Platformer's hearts heal two points and remain available when the player is full or depleted.
+The native **Damage On Trigger** and **Collectible** compatibility components exist.
+Avoid applying the same consequence through both a native writer and Lua. Keep Health
+units consistent with your HUD: Windwake's climbs and chases use different scales.
+
+### Compose reusable boxes and collectible feedback (v1.14)
+
+In a writable Windwake Courier copy, instantiate `orchard_ordinary`, `orchard_multi`,
+`orchard_reward`, `orchard_bounce` or `orchard_tnt` from Assets/Prefabs. These are ordinary
+GameObjects, not hard-coded game modes. Stack two independent roots with Dynamic Rigid Bodies;
+do not parent a Dynamic crate beneath the supporting crate. The reward recipe references
+`orchard_carrot_bundle`: three independent pickups under one 30-second expiry container.
+
+For a custom pad, add solid Collider + Rigid Body, then Bounce Surface; configure speed/top angle
+and enable it. Remove/disable Stompable first: the same object cannot be both. For a timed box,
+add Health + Destroy Breakable + solid Collider/Rigid Body and Timed Explosive. It starts Idle;
+an API24 script explicitly arms it. Fuse/radius/masks and receiving chain delay are Inspector
+settings. Do not use DestroyAfterTime to substitute for an explosion. Query remaining time for
+warnings; native physics/Health own the blast and one terminal break.
+
+For pickup feedback, add a UI Flight Emitter beneath the HUD Canvas, choose a resolved image,
+and set Target to a visible Rect Transform under that same Canvas. Configure a 32 px / 0.55 s / 64 px arc
+as a starting point, then enable. The pickup queues Health/objective credit first and calls
+`emit_ui_flight` with its current world point; unavailable presentation never prevents collection.
+Keep optional emitter lookup separate from the required, uniquely named Character collector.
+Save/reopen and Play; use Stop before editing. Existing Undo applies to document edits, not
+external prefab-file publication. [The Windwake tutorial](ULTIMATE_PLATFORMER.md#retained-reusable-garden-mechanics)
+describes the actual sample and its preserved health/progression rules.
+
+### Compose interactions, projectiles and framing
+
+In your own writable project, add **Interactor** to the player or another positive-uniform root.
+Add a named Button action in Input Actions (for example Interact, E / gamepad Face West), and set
+the Component's Action Name to match. Start with Range 2.5 and Origin Offset (0,1,0). New action
+Components start disabled; configure their dependencies before enabling them.
+
+Add **Interactable** to a lever, cache or other target. Set a short supported prompt, whether it
+needs clear line of sight, a cooldown, and optional One Shot. It does not need its own Collider.
+Native interaction selects the nearest eligible point and records activation; your Lua script
+decides what that activation does. In API23, poll `get_interactable_status(target).activation_revision`
+to open a gate or request a reward once. A Canvas-owned script can show
+`get_interactor_status(player).prompt` while a target is focused. Do not hardcode a keyboard glyph
+as if it were the current remapped binding. Holding the Button is not repeated activation.
+
+For a shot, create an ordinary prefab with a unit-scale root and **Projectile**, plus an optional
+scaled visual child. Do not add a Collider/Rigid Body/Character or another root motion controller.
+Set full Box dimensions, Speed, Lifetime, Damage and masks. Give the firing object a **Prefab
+Spawner** referencing that prefab. An API23 FixedUpdate/Update/LateUpdate script calls
+`fire_projectile(spawner, instigator, {x,y,z}, {dx,dy,dz})`, then polls the existing spawn ticket.
+Use nil for no instigator; a supplied instigator needs an enabled root Collider and is ignored by
+its own shot. The direction is normalized, with local -Z forward. Ordinary Spawn Prefab is not a
+projectile launch. A hit damages eligible Health once and retires the actor; expiry simply retires.
+Keep authored source limits small. There is a shared maximum of 32 live/reserved projectiles.
+
+For a wider side-area view, add **Camera Framing Zone** to a stationary root with an enabled Box
+trigger and no Rigid Body. Assign the player's enabled Follow Camera. Adjust Distance, Height,
+Look At Height and Blend Seconds; the selected Collider overlay shows the volume. The target point
+selects the highest-priority overlapping zone, with a small Exit Margin to avoid border flicker.
+Leaving restores the camera's authored framing. Heading, Orbit controls, movement basis and FOV
+do not change. Use Play/Stop to compare; runtime blends never overwrite your authored values.
+
+All four Components support ordinary Inspector/history/prefab workflows. Safe scalar/vector
+prefab properties can be overridden by a single-base variant, but Camera references cannot.
+Interactor, Interactable and framing zones are not runtime-spawnable actor types. Save your
+project before building Windows or Web; referenced project assets and required notices travel
+through the normal Build Game workflow. No compiler or external preview server is needed.
 
 ## 15. Lua scripting
 
@@ -924,10 +1081,11 @@ There is no embedded source editor, automatic script generator, `require` module
 ### Script shape and lifecycle
 
 A source chunk returns exactly one table with a supported integer **api_version** and at least one
-recognized function callback. v1.13.0 retains exact versions **1–23**. Use API13 or newer for bounded
-runtime prefabs, API22 for durable progress, and API23 for interaction/projectiles/framing status.
-Newer versions inherit the earlier supported surface. Older examples deliberately use the lowest
-sufficient version; they are not a statement that later APIs are unavailable.
+recognized function callback. This edition accepts integer versions **1–29**. Use at
+least API 13 for bounded runtime prefabs, 22 for durable progress, 23 for interaction,
+25 for route sampling, 27–28 for first-person combat observations and 29 for the
+[local controls gate](#local-split-screen). Newer versions inherit earlier supported
+calls. Examples deliberately use the lowest sufficient version.
 
 ```lua
 return {
@@ -1031,7 +1189,11 @@ local jumped = context:was_button_pressed("Jump")
 
 These fragments belong in an eligible gameplay lifecycle callback after Start. `is_button_held` and `was_button_released` complement pressed. Use a pressed edge for one-shot actions, held values for continuous behavior, and delta time for rates. Named action types must match the getter.
 
-Cross-object position/rotation setters are `set_object_local_position(target,x,y,z)` and `set_object_local_rotation(target,x,y,z)`. There is no general Lua scale/active setter, renderer tint/material mutation, runtime object creation, reparenting, or Component mutation API. UI visibility is a separate supported operation, not an active-state workaround for gameplay objects.
+Cross-object position/rotation setters are `set_object_local_position(target,x,y,z)`
+and `set_object_local_rotation(target,x,y,z)`. API 16 also provides bounded presentation
+changes such as `set_mesh_tint`, `set_ui_opacity` and `set_light_intensity`. There is no
+general Lua scale, active-state, Material, hierarchy or Component editor. Use declared
+prefabs for supported spawning. UI visibility does not change gameplay activity.
 
 `destroy_self()` or `destroy_object(target)` schedules the complete runtime subtree for destruction. A first target request returns `accepted`; overlapping pending destruction returns `already_pending`. Later callbacks are suppressed for pending objects even though physical removal is deferred. Stop restores the untouched edit world.
 
@@ -1071,7 +1233,7 @@ Queries read the committed physics snapshot. A Transform write does not force an
 context:set_kinematic_target(self.platform, {x, y, z}, {rx, ry, rz})
 ```
 
-The project computes the route; physics owns carrying and pose publication. Use [Ultimate's ferry recipe](ULTIMATE_PLATFORMER.md#8-build-reversing-ferries-and-physics-puzzles) instead of moving a platform with an ordinary setter.
+The project computes the route; physics owns carrying and pose publication. Use [Windwake's ferry recipe](ULTIMATE_PLATFORMER.md#8-build-reversing-ferries-and-physics-puzzles) instead of moving a platform with an ordinary setter.
 
 ### Audio, animation, and UI from Lua
 
@@ -1139,7 +1301,7 @@ Replay reloads a fresh attempt; Stop returns to untouched Edit state.
 A declared saved Scene can call API 15 `complete_level` from Update/LateUpdate and transition to a
 Results Scene. Last/best scores and awards survive Scene transitions in this Play run or Player
 process only. Stop/exit clears them; this is **not a permanent save-game**. Handle empty results
-when opening Results directly. See [the Platformer composition](ULTIMATE_PLATFORMER.md#current-two-level-flow-checkpoints-and-optional-rewards)
+when opening Results directly. See [Windwake's progress policy](ULTIMATE_PLATFORMER.md#saved-progress-and-compatibility)
 and [exact API contracts](../SCRIPTING_API.md#api-15--recovery-objectives-rewards-and-run-results).
 
 ### Reusable platformer interactions
@@ -1254,8 +1416,9 @@ Rigid Body still decide whether movement is safe. Damage, stomping and rewards r
    and select the Surface. Keep it a root, upright and uniformly scaled. Remove competing movement
    scripts/Behaviours; disabling the state controller does not release physical pose ownership.
 4. Add Perception and explicitly assign the player as a target. Set range, full viewing angle and
-   eye/target offsets. The target offset is also the pursuit point: for a player whose origin is
-   in its body's center, choose an offset near its feet on the walking surface.
+   eye/target offsets. The primary Target Offset also supplies the default pursuit point.
+   Add ordered sight samples if needed. Enable **Separate navigation offset** for a distinct
+   **Navigation Target Offset** near the feet while sight uses the torso.
 5. Add Agent State Controller. Enter world-space patrol points on the baked ground, a pause,
    leash distance and lost-sight grace. Play: approach, hide behind solid cover, then move away.
    The guard patrols, pursues the last point it actually saw and returns home before reacquiring.
@@ -1298,6 +1461,11 @@ deliberate retry/session-only path. Browser saves belong to that website's origi
 in private mode, after site-data removal or eviction. Restarting local Preview may use a new port
 and therefore a different save location. Saves are not cloud-synced or included in exported games.
 
+These are project policies, not automatic Scene snapshots. [Windwake Courier](ULTIMATE_PLATFORMER.md#saved-progress-and-compatibility)
+reads known earlier schemas and saves chapter outcomes in Results. [Cinder Relay](CINDER_RELAY.md)
+saves confirmed solo switch counts and completion flags, not the player's pose. Local Versus
+uses temporary match results only.
+
 For reusable prefab differences, right-click an ordinary prefab in **Asset Browser** and choose
 **Create Variant**. **Edit Prefab Properties / Inspect Base** opens a separate typed asset draft.
 Edit permitted values, remove an override to inherit again, then Save. Existing placed instances
@@ -1337,7 +1505,7 @@ The output contains the renamed Player executable, adjacent GLEW, `MoeMagicPlaye
 
 Player has mandatory embedded Moe Magic startup branding before gameplay. This is separate from a project Canvas logo; replacing `assets/images/logo.png` does not replace the embedded branding. Player attempts its supported fullscreen startup presentation with a decorated-window fallback when attachment cannot be established. The editor's maximized desktop window is a different policy.
 
-Build Game currently enforces specific approved model roots and their required notices, including the retained Kenney/Quaternius/Moe content policies. The installed starter shelf's two additional model roots (Blocky Characters and Ultimate Animated Character Pack) have reviewed notice mappings. Approved starter WAV packs carry adjacent provenance into games; unrelated valid project audio remains permitted. A model loading in the editor does not imply it is approved for packaging. Bring new-source licensing/package support to the engine owner rather than disguising an unapproved asset under an approved root. CC0 source assets retain their independent rights. The [engine license](../../LICENSE.txt) separately grants Player/runtime redistribution with games, commercial sample/template reuse and free engine use; keep its full text and the mandatory splash. It does not authorize Editor mirrors.
+Build Game currently enforces specific approved model roots and their required notices, including the retained Kenney/Quaternius/Moe content policies. The installed starter shelf's two additional model roots (Blocky Characters and Ultimate Animated Character Pack) have reviewed notice mappings. Approved starter WAV packs carry adjacent provenance into games; unrelated valid project audio remains permitted. A model loading in the editor does not imply it is approved for packaging. Bring new-source licensing/package support to the engine owner rather than disguising an unapproved asset under an approved root. CC0 source assets retain their independent rights. The engine license separately grants Player/runtime redistribution with games, commercial sample/template reuse and free engine use; keep its full text and the mandatory splash. It does not authorize Editor mirrors.
 
 The published artifact is a portable development folder—not an installer, signed executable/archive, encrypted asset bundle, console/mobile build, or automatic updater. See [Player Build format](../PLAYER_BUILD_FORMAT.md) for exact package policy and [Build Settings](../BUILD_SETTINGS_FORMAT.md) for its saved document.
 
@@ -1372,9 +1540,10 @@ Quality options reflect actual browser target support; unsupported startup prese
 Performance without redefining Quality. Export enforces 1,000 files, 240-byte relative paths,
 200 MB per file and 500 MB total; startup content has a stricter 256 MiB budget.
 
-The built-in Character Controller works with the shared physics/motor path; the complete sample
-projects demonstrate keyboard and standard-gamepad movement, jump and runtime menus. Use the
-manual's controller setup and Input Actions sections when composing your own game.
+For Cinder's local two-player game, verify the intended browser and hosting frame expose
+a standard gamepad and permit pointer lock. A second gamepad can supply P1 input when
+supported. Check focus loss, reconnection and both HUDs on the actual host. The editor
+cannot grant browser permissions or guarantee support for a particular device.
 
 ## 18. A maintainable game-development workflow
 
@@ -1403,6 +1572,11 @@ Before a handoff, run the game from its startup Scene and from the standalone pa
 | Reparent fails | Cycle/self-parenting, decomposition/shear, or physics-root restrictions. |
 | Black/missing Game view | Primary Camera count, enabled/effective activity, Camera direction and near/far range. |
 | Input stops after a click/Alt-Tab | Focus Game image, close modal, release keys/stick to neutral. Distinguish editor Camera controls from gameplay. |
+| Missing Scene views or wrong gizmo | Select Layout > 4 Split, focus the intended Scene image, or reopen the view through Window. |
+| Designer Send disabled | Check connection, exact attachment and output parent, pending key, task text and status. A plan alone never mutates a Scene. |
+| Chase needs forward input | Check AutoForward on the active motor, its target Camera and PathGuided 180° heading. Older user copies keep their original setup. |
+| Local match stuck waiting | Connect the first standard controller for P2, focus Game, regain look and check host permissions. P1 gets keyboard/mouse or pad two. |
+| Continue shows no progress | Check save identity, last successful save, Editor versus Player, and browser origin/port. |
 | UI Button does not activate | Enter Play; Rect + one visual + Button dependency, Canvas ancestry, interactable/active state, press then release. |
 | Lua property error | Exact case/name/type, required reference not None, correct source API version. |
 | Lua method is unavailable | Callback phase, exact API version, expired stored context, or an unsupported capability. |
@@ -1428,7 +1602,9 @@ When reporting a likely engine issue, include version, project/Scene identity, s
 | Camera Component | Perspective game view | Exactly one eligible Primary for Player. |
 | Light / Sky Environment | Illumination/background | One contributing Directional, eight local lights, one Sky. |
 | Collider / Rigid Body | Shape/filter and response | Body requires Collider; Dynamic/Kinematic roots. |
-| Character Controller / Motor | Capsule mechanics and named input | Upright uniform root, no Rigid Body. |
+| Character Controller / Motor | Capsule mechanics and named input | Upright uniform root, no Rigid Body. AutoForward needs a reverse PathGuided camera. |
+| First Person View | First-person pose, optional paired local views | A distinct linked Character per Camera; exactly one Primary, at most one active secondary. |
+| Terrain | Static ground, surface paint and placement | Translation-only root, saved terrain resource; rebake navigation after height or solid obstacle edits. |
 | Character Animation / Animator | Motion-state policy and clip playback | Motor owner plus one direct Animator child. |
 | Planar Motor | Bounded facing-relative XZ movement | Pot-style movement; not a physics Character Controller. |
 | Kinematic Motion | Constant driven motion | Kinematic body; no competing Lua target writer. |
@@ -1460,11 +1636,13 @@ Legacy Collection Game, Collection Player, Collectible, and Scored Timed Item re
 
 Current intentional limits include no arbitrary runtime creation or hierarchy/Component mutation in Lua (only bounded declared-prefab spawning), no cross-Scene persistent object handles, no linked prefab updates, no arbitrary glTF/FBX import, no general animation graph, no continuous particle emitter and no full audio mixer. AI Designer Preview has the limited live OpenAI scope documented above, not full live project editing. The roadmap describes possible future work; it is not a list of available commands.
 
-Continue with [Ultimate Platformer](ULTIMATE_PLATFORMER.md) for character/physics composition and a Canvas-owned menu controller.
+Continue with [Windwake Courier](ULTIMATE_PLATFORMER.md) for traversal, physical karts and
+a Canvas-owned campaign, or [Cinder Relay](CINDER_RELAY.md) for first-person missions and
+a two-player match.
 
 ## Authoring an arcade vehicle (introduced in v1.6)
 
-Start from the supplied Rally kart or `rally-kart.prefab.json` in a writable **New Project → Ultimate Platformer**
+Start from the supplied Rally kart or `rally-kart.prefab.json` in a writable **New Project → Windwake Courier**
 copy. Its root remains upright at unit scale. Add the Box Collider, Dynamic Rigid Body, then
 Arcade Vehicle Controller. Assign four distinct, direct-child empty pivots in **front-left,
 front-right, rear-left, rear-right** order; their authored rotation is zero and scale is one.
@@ -1568,4 +1746,5 @@ These changes are runtime-only and reads show the last committed pose. Physics t
 after terminal ragdoll handoff, retaining the last constrained pose before the fall. Stop/Restart
 restores the authored setup. Eight entries per visual and 64 per Scene include disabled drafts.
 Ordinary prefabs remap internal target/pole references; runtime-spawnable actors cannot contain
-Animation Constraint in this release. Terrain feet, kart hands and full-body IK are not included.
+Animation Constraint. Full-body IK and automatic terrain foot placement are not included.
+The rally sample uses explicitly authored two-bone constraints for the driver's hands.

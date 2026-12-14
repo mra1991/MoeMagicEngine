@@ -1,6 +1,9 @@
 # Moe Magic Prefab Format
 
-Current ordinary prefabs write **50** and read **1–50**. Version 50 shares the
+Current ordinary prefabs write **51** and read **1–51**. Version 51 adds the
+[AutoForward movement basis](SCENE_FORMAT.md#version-58--autoforward-and-paired-views).
+Older records keep their motor value; they cannot prematurely request this mode.
+The variant wrapper and internal reference remapping are unchanged. Version 50 shares the
 [Scene 57 Canvas Back policy](SCENE_FORMAT.md#version-57--canvas-back-policy); legacy Canvases
 migrate to `FaceEast`. It also requires the ordered Perception `additionalTargetOffsets` list
 (zero through two finite target-local offsets in metres); legacy prefabs migrate to
@@ -231,7 +234,7 @@ apply. Runtime copies use fresh IDs, remapped internal references, requested wor
 Euler rotation and authored scale/child transforms; no external reference injection or runtime parent.
 See [API 13](SCRIPTING_API.md) for request/result and instance limits.
 
-The approved v0.12.2 plan (see installed documentation/source reference)
+The approved v0.12.2 plan
 retains format 31 and existing typed Script reference remapping. Its runtime controls/UI state
 are not prefab fields. Deprecated collection records remain readable; no automatic guessed Lua
 conversion of unrelated prefabs is performed. The released implementation uses existing Script

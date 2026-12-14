@@ -1,13 +1,27 @@
 # Moe Magic Scene Format
 
 Moe Magic Engine scene files are UTF-8 JSON stored beneath `assets/scenes/`. The current save format
-is version 57 with marker `MoeMagicScene`; the current loader accepts versions 1 through 57 and rejects
+is version 58 with marker `MoeMagicScene`; the current loader accepts versions 1 through 58 and rejects
 malformed or future versions rather than guessing. The engine uses the official modular
 nlohmann/json 3.12.0 distribution.
 
 v1.23 retains Scene56. Optional validated Save As `displayName` publishes the existing
 `sceneName` header atomically with content; it adds no field or migration. The Outpost mission
 and native menu descriptors compose these existing records.
+
+## Version 58 — AutoForward and paired views
+
+`CharacterMotorBehaviour.movementBasis` accepts `AutoForward` only from version 58.
+Select a PathGuided Follow Camera targeting this Character with a reverse (180°) heading.
+Its horizontal basis steers screen-left/right while the motor supplies forward speed;
+the controller still resolves walls, gravity, jumping and landing. Older movement values
+are unchanged. There is no authored timer or implicit support on the camera path.
+
+One primary First Person View can now be paired with a second enabled nonprimary view
+using existing fields. Give each its own active root Camera and Character with reciprocal
+FirstPerson movement references. A spare Camera does not enable split-screen. The two
+views share one world and one HUD canvas; assigned controllers, input leases and viewport
+dimensions are runtime state. Author separate HUD regions for the left and right halves.
 
 ## Version 57 — Canvas Back policy
 
@@ -162,7 +176,7 @@ resolved image. Empty is permitted for Gradient/disabled drafts. Images are boun
 4096x2048/32MiB decoded RGBA8 and the existing4MiB encoded sky limit. WorldColor decodes display
 sRGB once. Yaw affects background only; gradient colors/lightingIntensity still supply lighting.
 Image reload/assignment is transactional and participates in normal dependency/notice closure.
-See [architecture (see installed documentation/source reference) for lifetime/sampling ownership.
+See [architecture for lifetime/sampling ownership.
 
 ## Version 48 — reusable boxes and flights
 
@@ -193,7 +207,7 @@ on hidden/lost target/Canvas or Stop. They never intercept UI input or delay rew
 
 Scene48/prefab42/API24 are the candidate authorities; variant1/protocol1/distribution8 and
 save/project formats remain unchanged. [API24](SCRIPTING_API.md#api-24--reusable-boxes-and-collectible-feedback)
-and the approved plan (see installed documentation/source reference) own scheduling/budgets.
+and the approved plan own scheduling/budgets.
 
 ## Version 47 — composable action gameplay
 
@@ -467,7 +481,7 @@ Released v1.1.0 accepts project-relative static `.fbx` through the existing Impo
 Skin/morph/animated FBX is rejected; [asset-source declarations](ASSET_LIBRARY_AND_PROVENANCE.md)
 are separate bundle files and never Scene Components or serialized runtime state.
 
-Released v1.2.0 (see installed documentation/source reference) adds Scene **38**.
+Released v1.2.0 adds Scene **38**.
 The optional singleton record has exactly these ordered fields:
 
 ```json
@@ -481,7 +495,7 @@ and published, including disabled/inactive declarations. Versions 1–37 migrate
 reject an injected new record. Spawned objects, tickets, live counts and prepared resources never
 write back into the edit Scene. The runtime actor subset is documented in [PREFAB_FORMAT](PREFAB_FORMAT.md).
 
-Released by owner approval: v0.12.2 (see installed documentation/source reference)
+Released by owner approval: v0.12.2
 keeps Scene 37 and existing authored Script/Canvas data. API 12 is a script-source contract;
 runtime UI, health projections and simulation control are not new persisted Scene fields.
 Current samples no longer author legacy collection-policy Components; older records remain

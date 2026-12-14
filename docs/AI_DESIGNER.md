@@ -1,6 +1,18 @@
-# AI Designer — v2.0.1
+# AI Designer — v2.1.0
 
-The v2.0.1 release (see installed documentation/source reference)
+Open **Window > AI Designer**. Describe one small change or pick an example.
+Read the model and project above the prompt. Opening the local panel can check metadata
+on loopback; it does not download a model or start inference. Expand **Project access and
+attachment** to inspect and grant the scope. **Send** asks for a plan, not permission to
+edit. Choose a step, inspect its proposed operands and approve or deny the exact change.
+Check **Last operation** and the native receipt, then Play, Undo or save deliberately.
+**Stop** ends pending work, not committed edits. Advanced contains model configuration,
+tool selection, diagnostics, bounded autonomous tasks and the separate paid Preview.
+The same grants and review checks apply across layout switches.
+
+## Background
+
+The v2.0.1 release
 adds a local, zero-cost provider to the same reviewed native workflow. Local and the existing
 OpenAI Preview have separate scope and accounting. There were no OpenAI requests for v2.0.1;
 the historical OpenAI experiment allowance is closed.
@@ -14,7 +26,7 @@ weights. Connect / Refresh checks version, cloud status, local digest and capabi
 inference. Grant attachment and bounded Start are separate. Local needs no key or allowance.
 The demonstrated setup is Ollama 0.40.18 with Qwen3.5 4B Q4_K_M. The actual model authored
 reviewed changes for both sample games. This is not a blanket qualification of other models or
-every tool. See the implementation evidence (see installed documentation/source reference).
+every tool. See the implementation evidence.
 
 Local authorization defaults to **Ask before each session**. For a trusted project, choose
 **Remember (interactive review)** or **Remember (bounded autonomous tasks)** and explicitly
@@ -53,9 +65,9 @@ sent for that selection. Provider-returned unadvertised tools cannot reach nativ
 
 ## Broader structured authoring
 
-The maintained skill (see installed documentation/source reference) and
+The maintained skill and
 [protocol](AUTHORING_PROTOCOL_V1.md) retain the full typed adapter: 61 descriptors/80 Editor commands,
-protocol1 revision14, plus the ten-command restricted Player subset. Native validation, confinement,
+protocol 1 revision 15, plus the ten-command restricted Player subset. Native validation, confinement,
 history and publishing remain authoritative. No arbitrary Scene/prefab JSON, shell or unrestricted
 filesystem editing is provided. External stdio and the local Designer cannot own one session at once.
 The deterministic offline provider is a developer validation transport, not a second user AI service.

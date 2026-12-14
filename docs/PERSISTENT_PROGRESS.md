@@ -1,17 +1,10 @@
 # Persistent Progress and typed prefab authoring
 
-Released in v1.11.0; acceptance/artifact status belongs to the implementation
-and independent test reports. Scene46, ordinary prefab40 and Project1 are unchanged. Player4,
-save settings1, save envelope1, prefab variant1 and exact Lua API22 are the new contracts.
-
-The v1.15 candidate migrates only Platformer's application schema1→2. Schema1 preserves all known
-completion/Green/Pink flags and resume level, supplying `awards.sky_orchard.blue_gem=false` in memory.
-Merely loading performs no save. A later ordinary Results save writes schema2 and unions accepted
-earned flags, including result award `blue_gem`. Missing means fresh defaults; future schemas,
-unknown keys, wrong types and a Blue key smuggled into schema1 remain refusal/Retry/Session-only.
-New Game still waits for explicit confirmation and the matching Reset receipt before transient
-clearing. The UUID, engine save formats and level-level Continue are unchanged; checkpoints remain
-attempt-local. Finish reads committed claim/counter state after queued work; lethal/recovery wins.
+The engine's **save envelope** and a game's **application schema** are separate.
+Save settings 1, envelope 1 and Player configuration 4 date from v1.11.0.
+Loading an older slot does not by itself rewrite the slot. Lua interprets the
+fields for each game; the native host owns storage, revisions and receipts.
+See the [sample policies](#sample-policies-in-v210) below.
 
 ## Game identity and authoring
 
@@ -65,14 +58,28 @@ invalid assets block use before partial publication. Build Game captures the wra
 only effective used resources. Bases count toward the 32-document runtime closure limit, not an
 extra spawn level. See [Prefab format](PREFAB_FORMAT.md) for descriptors, limits and encoding.
 
-## Ultimate Platformer
+## Sample policies in v2.1.0
 
-Slot1/schema1 stores completed Sky Orchard/Boulder Run/Workshop Rally and the two Orchard Gems.
-Results merge accepted completion, preserving previously earned Gems. Continue advances through
-the three known levels, wrapping Rally to Orchard; all levels remain directly selectable. New Game
-requires explicit confirmation and a successful reset receipt. Death/recovery/Restart stay attempt
-local. Retry reloads and reconciles after failure; Session Only never claims a durable reset.
-Main Menu and Results attach their progress policy to the owning Canvas ScriptBehaviour, which
-also preserves the UI sound palette. Canvas-scoped interaction callbacks record actions; ordinary
-Update performs progress/transition requests. Separate Scene-root scripts do not receive Canvas events.
-The two existing objective Gem paths now share one base; course mechanics and art are unchanged.
+### Windwake Courier
+
+Slot 1 uses application schema 4. It records the next chapter, ten completion
+flags, twelve Gem awards, three rally wins and best places. Results keeps earlier
+awards and improves rather than replaces a better finish. Finishing Stormspire
+sets Continue to the first skipped chapter, or Stormspire if all ten are complete.
+Level Select remains available independently. A checkpoint is attempt-local.
+
+The original three level keys survive the rename. Schema 1 had Green/Pink; 2
+added Blue; 3 added the Workshop Rally win. The reader fills later fields in
+memory and maps an existing Workshop win to first place. The next recognized
+completion writes schema 4. Unknown keys, fields ahead of their declared version,
+invalid values and future schemas are not silently treated as fresh progress.
+New Game requires confirmation and a successful reset to clear a durable slot.
+
+### Cinder Relay
+
+Slot 1 uses application schema 1, in a **different game identity**. The menu and
+mission coordinator share a resume index, ordered goal counts (limits 2, 2, 3)
+and completion flags. Continue restores saved goals at insertion, not a snapshot
+of player position. Confirmed extraction clears only that mission's partial count
+for Replay. A future or malformed slot is left intact; the UI reports unsaved
+play. Local Versus never reads or writes this slot.

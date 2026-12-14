@@ -1,5 +1,18 @@
 # Player Build Formats
 
+## Current examples · v2.1.0
+
+Player configuration 4, Windows manifest 2 and Web manifest 1 apply to both
+games. Windwake Courier starts at `assets/scenes/main_menu.json` and declares
+13 Scenes including Guide and Results. Cinder Relay starts at `assets/scenes/entry.json`
+and declares six, including the separate Concourse arena. The target uses the same
+saved Scene list for Windows and Web. Neither game includes personal saves.
+See [persistent progress](PERSISTENT_PROGRESS.md) for the application schemas.
+
+Earlier release sections below describe the version in their heading. In particular
+the old Coin Run filenames, Scene counts and manifest excerpts are historical
+examples, not a list of required files for a new project.
+
 ## v1.11 release — Player configuration 4 and variant closure
 
 Player configuration now writes **4**, with optional `saveGameId` only when project persistence
@@ -34,7 +47,7 @@ edits, while local notice hashes remain mandatory. Fixed legacy pack checks cann
 Every linked Player additionally carries `ThirdParty/ufbx/0.23.0/LICENSE` unchanged. Native manifest
 2 adds the `provenance` file-kind token; its structure and Player configuration 3 do not change.
 See [asset ownership and schema 1](ASSET_LIBRARY_AND_PROVENANCE.md). Publication evidence is tracked
-in the implementation report (see installed documentation/source reference), not implied by this reference.
+in the implementation report, not implied by this reference.
 
 ## v1.0.0 additional Web target
 
