@@ -1,4 +1,4 @@
-# AI Designer — v2.1.0
+# AI Designer — v2.2.0
 
 Open **Window > AI Designer**. Describe one small change or pick an example.
 Read the model and project above the prompt. Opening the local panel can check metadata
@@ -24,9 +24,9 @@ endpoint (default http://127.0.0.1:11434). Start Ollama with `OLLAMA_NO_CLOUD=1`
 local model outside the Editor first; the Editor neither installs the runtime nor downloads
 weights. Connect / Refresh checks version, cloud status, local digest and capabilities without
 inference. Grant attachment and bounded Start are separate. Local needs no key or allowance.
-The demonstrated setup is Ollama 0.40.18 with Qwen3.5 4B Q4_K_M. The actual model authored
-reviewed changes for both sample games. This is not a blanket qualification of other models or
-every tool. See the implementation evidence.
+The demonstrated setup is Ollama 0.40.18 with Qwen3.5 4B Q4_K_M. In v2.0.1 the actual model
+authored reviewed changes for Ultimate Platformer and Cinder Relay. This does not qualify
+other models, every tool or automated development of Little Tug, Long Night.
 
 Local authorization defaults to **Ask before each session**. For a trusted project, choose
 **Remember (interactive review)** or **Remember (bounded autonomous tasks)** and explicitly
@@ -66,8 +66,8 @@ sent for that selection. Provider-returned unadvertised tools cannot reach nativ
 ## Broader structured authoring
 
 The maintained skill and
-[protocol](AUTHORING_PROTOCOL_V1.md) retain the full typed adapter: 61 descriptors/80 Editor commands,
-protocol 1 revision 15, plus the ten-command restricted Player subset. Native validation, confinement,
+[protocol](AUTHORING_PROTOCOL_V1.md) retain the full typed adapter: 62 descriptors/80 Editor commands,
+protocol 1 revision 16, plus the ten-command restricted Player subset. Native validation, confinement,
 history and publishing remain authoritative. No arbitrary Scene/prefab JSON, shell or unrestricted
 filesystem editing is provided. External stdio and the local Designer cannot own one session at once.
 The deterministic offline provider is a developer validation transport, not a second user AI service.
@@ -110,4 +110,4 @@ and Cinder Relay, with scoped remembered authorization and bounded autonomous ta
 host-egress isolation remains deferred; full standalone Local E01 is not claimed complete.
 
 Simulation is not proof of browser gestures/focus, pointer lock/fullscreen permission, physical
-controllers or audible playback. Installed acceptance and release remain Tester-owned.
+controllers or audible playback.

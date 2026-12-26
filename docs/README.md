@@ -1,9 +1,10 @@
-# Current user references — v2.1.0
+# Current user references — v2.2.0
 
-These references describe the released engine. The installer includes the illustrated User Manual,
-Windwake Courier and Cinder Relay guides under **Help → User Manual**. Start with
+These references describe the released engine. The installer includes the illustrated [User Manual](user-guide/USER_MANUAL.md)
+and [lessons and game guides](user-guide/README.md) under **Help → User Manual**. Start with
 [Getting Started](../GETTING_STARTED.md) for installation, upgrades and writable sample projects.
 
+- **First lessons:** [Five playable starters](user-guide/STARTERS.md), [UI Designer](user-guide/UI_DESIGNER.md), [publish a game](user-guide/PUBLISHING.md).
 - **Authoring/data:** [Scenes and Components](SCENE_FORMAT.md), [walkable terrain](TERRAIN_FORMAT.md), [prefabs and variants](PREFAB_FORMAT.md),
   [projects](PROJECT_FORMAT.md), [materials](MATERIAL_FORMAT.md).
 - **Assets:** [import and Asset Database](ASSET_DATABASE.md), [Shared Library and provenance](ASSET_LIBRARY_AND_PROVENANCE.md).
@@ -14,7 +15,7 @@ Windwake Courier and Cinder Relay guides under **Help → User Manual**. Start w
 - **Publishing:** [Build Settings](BUILD_SETTINGS_FORMAT.md), [Windows Player package](PLAYER_BUILD_FORMAT.md),
   [Web package](WEB_BUILD_FORMAT.md), [editor distribution](EDITOR_DISTRIBUTION_FORMAT.md).
 
-Current formats are Scene 58, ordinary prefab 51, prefab variant 1 and Lua API 29. Other format
+Current formats are Scene 59, ordinary prefab 52, prefab variant 1 and Lua API 30. Other format
 versions are identified in their own references. Older-version migration descriptions remain
 historical compatibility information, not the current format default.
 
@@ -24,4 +25,4 @@ to use the installed engine. This repository does not distribute proprietary eng
 
 - **Structured authoring:** [Protocol1](AUTHORING_PROTOCOL_V1.md); maintained skill ships in the installed Authoring directory.
 - **Workspace and tools:** [Layouts](WORKSPACE_LAYOUTS.md), [AI Designer](AI_DESIGNER.md), [test sessions](AGENT_TEST_SESSION.md).
-- **Game guides:** [Windwake Courier](user-guide/ULTIMATE_PLATFORMER.md), [Cinder Relay](user-guide/CINDER_RELAY.md), [game development](GAME_DEVELOPMENT.md).
+- **Game guides:** [Little Tug, Long Night](user-guide/LITTLE_TUG_LONG_NIGHT.md), [Windwake Courier](user-guide/ULTIMATE_PLATFORMER.md), [Cinder Relay](user-guide/CINDER_RELAY.md), [game development](GAME_DEVELOPMENT.md).

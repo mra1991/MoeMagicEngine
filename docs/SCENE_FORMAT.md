@@ -1,13 +1,38 @@
 # Moe Magic Scene Format
 
 Moe Magic Engine scene files are UTF-8 JSON stored beneath `assets/scenes/`. The current save format
-is version 58 with marker `MoeMagicScene`; the current loader accepts versions 1 through 58 and rejects
+is version 59 with marker `MoeMagicScene`; the current loader accepts versions 1 through 59 and rejects
 malformed or future versions rather than guessing. The engine uses the official modular
 nlohmann/json 3.12.0 distribution.
 
 v1.23 retains Scene56. Optional validated Save As `displayName` publishes the existing
 `sceneName` header atomically with content; it adds no field or migration. The Outpost mission
 and native menu descriptors compose these existing records.
+
+## Version 59 — 2D planes
+
+CameraComponent accepts optional `orthographicHeight` in world metres. Omitted/zero
+keeps the perspective path. A positive height is the vertical span; horizontal span
+is height times viewport aspect. Sprite and collision coordinates are world XY
+(+Y up), not the Canvas pointer convention. The same camera drives the Game
+image and picking. Camera rotation/transform supply the axes as for perspective.
+
+Plane2DComponent is one component per object, with the following fields in addition
+to type and enabled. See the installed authoring descriptor for `Plane2DComponent`
+for ranges, defaults and operation names.
+
+| Purpose | Fields and interpretation |
+| --- | --- |
+| Atlas | imagePath (empty for no picture), frameWidth, frameHeight, margin, spacing in pixels, pixelsPerUnit, pivot (from lower left), tint RGBA, flipX, flipY, nearest |
+| Painting | layer, order (then object ID), visible and locked. Visibility hides the picture; locking protects against painting. Neither turns off collisions. |
+| Animation | firstFrame (zero based, left to right from top row), frameCount, fps and loop. A complete clip must fit the sheet. |
+| Map | columns and rows are both zero for a single sprite or both 1–256. tiles and collision are each exactly rows × columns ASCII characters, left to right from the **bottom** row. Art uses dot for blank and A–Z, a–z, 0–9, +, / for indices 0–63. Collision uses dot, # solid, = one-way floor or ? sensor. |
+| Motion | body (None, Static, Sensor, Character or Dynamic), shape (Box or Circle), size, gravity, category and mask. Filtering must agree in both directions. Maps allow None or Static only. |
+
+Animation cursors, speed overrides, active contacts and exits are transient. There
+is no conversion of older 3D colliders into XY bodies. Scene 58 and prefab 51
+cannot contain the new component. For a runnable old project save a **separate**
+upgraded copy before editing in the new version. See [starters](user-guide/STARTERS.md).
 
 ## Version 58 — AutoForward and paired views
 
@@ -176,7 +201,6 @@ resolved image. Empty is permitted for Gradient/disabled drafts. Images are boun
 4096x2048/32MiB decoded RGBA8 and the existing4MiB encoded sky limit. WorldColor decodes display
 sRGB once. Yaw affects background only; gradient colors/lightingIntensity still supply lighting.
 Image reload/assignment is transactional and participates in normal dependency/notice closure.
-See [architecture for lifetime/sampling ownership.
 
 ## Version 48 — reusable boxes and flights
 

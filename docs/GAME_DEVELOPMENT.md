@@ -1,5 +1,12 @@
 # Project-scoped sample-game development
 
+## v2.2.0 • 2D, Starters and Three Games
+
+[Start small](user-guide/STARTERS.md), [edit a HUD](user-guide/UI_DESIGNER.md)
+and [publish a copy](user-guide/PUBLISHING.md). For a larger study, change a rescue
+in [Little Tug](user-guide/LITTLE_TUG_LONG_NIGHT.md). Its atlas, Lua and maps are
+project resources. Edit the writable project copy, as with the two 3D games.
+
 ## Workspaces and Campaigns • v2.1.0
 
 This round uses direct project authoring, not autonomous generation by Designer.

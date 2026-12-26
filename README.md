@@ -2,7 +2,7 @@
 
 # Moe Magic Engine
 
-Build a small 3D game on Windows, inspect how a complete game works, then publish a
+Build a 2D or 3D game on Windows, inspect how a complete game works, then publish a
 Windows folder or browser build. The editor is lightweight: edit GameObjects in a Scene,
 configure Components in the Inspector and write gameplay in Lua. No C++ toolchain,
 account or AI service is required. If you know Unity's Hierarchy and Inspector, the workflow
@@ -11,16 +11,18 @@ will feel familiar. This is an independent engine, not a Unity project importer.
 [Download for Windows x64](https://github.com/mra1991/MoeMagicEngine/releases/latest) ·
 [User manual](docs/user-guide/USER_MANUAL.md) · [Support Moe Magic](https://patreon.com/MoeMagicEngine)
 
-**Stable: [v2.1.0](https://github.com/mra1991/MoeMagicEngine/releases/tag/v2.1.0)** · Workspaces and Campaigns
+**Stable: [v2.2.0](https://github.com/mra1991/MoeMagicEngine/releases/tag/v2.2.0)** · 2D, Starters and Three Games
 
-![Installed editor showing four views of one Scene](docs/screenshots/v2.1.0/editor-split.jpg)
+![Simple 2D: jump the second gap to reach the star](docs/user-guide/publication/simple2d-jump-v220.png)
 
-[Getting started](GETTING_STARTED.md) · [Layouts](docs/WORKSPACE_LAYOUTS.md) · [Reference index](docs/README.md)
+[Getting started](GETTING_STARTED.md) · [Install or upgrade](docs/PUBLIC_DOWNLOAD.md) · [Game guides](docs/user-guide/README.md#complete-games) · [Layouts](docs/WORKSPACE_LAYOUTS.md) · [Reference index](docs/README.md)
 
 ## From a template to your first build
 
 1. Install the editor. Select **New Project...** in the launcher or **File > New Project...**.
-   Choose **Basic 3D** for a small starting point, or one of the games below. Choose a
+   Pick a [starter](docs/user-guide/STARTERS.md): **Simple 2D**, **Simple 3D**,
+   **Third Person 3D**, **First Person 3D** or **Karting 3D**. You can also choose
+   **Blank / Basic 3D** or one of the three complete games below. Choose a
    writable folder outside the installation. The editor makes a separate project, so
    an engine upgrade doesn't replace your work.
 2. Select an object in Hierarchy, press **F** in Scene to frame it and move it.
@@ -34,10 +36,34 @@ will feel familiar. This is an independent engine, not a Unity project importer.
    Distribute the **whole** Windows folder. For Web, use **Preview**, then click **Start Game**.
    Upload the generated itch.io ZIP unchanged as an HTML game; `index.html` is at the root.
 
-## Two games you can take apart
+## From tiles to a playable room
+
+Play **Simple 2D** and try to reach the star. Stop, select **Course** and open
+**Window > 2D Studio**. Paint a grass tile across the first gap, then add a
+**Solid** cell there. Run it again: can you walk across without jumping?
+
+![The Simple 2D pause menu with Resume, Input and Audio and Graphics](docs/user-guide/publication/starter-menu-v220.png)
+
+The [UI Designer lesson](docs/user-guide/UI_DESIGNER.md) shows how to move the
+pause button and check its hit area at two aspect ratios. You can edit Lua
+behavior separately. [Publish the edited game](docs/user-guide/PUBLISHING.md)
+for Windows or the Web. None of these steps requires an AI model.
+
+## Three games you can take apart
+
+Each complete game is an editable example in the installer. Create a fresh copy
+to try the latest content. Upgrades leave existing project copies alone.
+
+**[Little Tug, Long Night](docs/user-guide/LITTLE_TUG_LONG_NIGHT.md)** opens with
+a blackout in Beacon Bay. Use WASD to steer, Space to answer the first call and
+E to shorten your tow. Your boats follow your wake: leave room for the last one
+to clear the pier. Try nine routes, then inspect the animated sprites, tile maps
+and rescue logic.
 
 **[Windwake Courier](docs/user-guide/ULTIMATE_PLATFORMER.md)** follows a courier rebuilding
 the machinery that protects a chain of sky islands. Use Level Select to jump into a chapter.
+Try breaking a blue-banded crate, racing for the Star shortcut or changing the pace
+in Settings before the next pursuit.
 
 | Chapters | Try it | Inspect it |
 | --- | --- | --- |
@@ -48,7 +74,8 @@ the machinery that protects a chain of sky islands. Use Level Select to jump int
 **[Cinder Relay](docs/user-guide/CINDER_RELAY.md)** sends you from Outpost through Ridge
 Assault to Relay Core. Restore each link and extract. Move with WASD, look with the mouse,
 interact with E and pause with P. Inspect terrain, baked navigation, animated opponents,
-objective scripts and persistent mission progress.
+objective scripts and persistent mission progress. A shot can draw patrols toward
+your position. Cut the squad radio and extract to earn a Signal ribbon.
 
 **Local Versus** is a two-player match in Concourse. Connect a gamepad and choose
 Local Versus on the Cinder menu. The left player uses keyboard and mouse or a second
@@ -58,21 +85,19 @@ wins. Both views share one simulation and audio mix. No networking.
 
 ## Inside the editor and games
 
-Click a frame to see the full-size image. These are actual Windows captures from
-the installed editor and exported games. Gameplay inputs for these frames were
-simulated at normal speed.
+The [four-view workspace](docs/screenshots/v2.1.0/editor-split.jpg) and editor
+pair below are from v2.1.0. The Simple 2D lesson and the six game images are
+v2.2.0 captures with simulated input, not artist reconstructions.
 
 | Scene and Game, side by side | AI Designer: start with a prompt |
 | --- | --- |
 | ![Scene and Game](docs/screenshots/v2.1.0/scene-and-game.jpg) | ![The Designer prompt and examples](docs/screenshots/v2.1.0/designer.jpg) |
-| **Sky Orchard** | **Quarry Escape** |
-| ![Sky Orchard](docs/screenshots/v2.1.0/sky-orchard.png) | ![The cave pursuit](docs/screenshots/v2.1.0/quarry.png) |
-| **Lantern Marsh** | **Reedwater Rally** |
-| ![Crossing the marsh](docs/screenshots/v2.1.0/marsh.png) | ![Racing on the causeway](docs/screenshots/v2.1.0/rally.png) |
-| **Clockwork Foundry** | **Outpost** |
-| ![Foundry route](docs/screenshots/v2.1.0/foundry.png) | ![Cinder Relay solo](docs/screenshots/v2.1.0/outpost.png) |
-| **Local Versus** | |
-| ![Two players in one arena](docs/screenshots/v2.1.0/versus.png) | Both players share the arena. Each has a camera and a separate HUD. |
+| **Little Tug, Long Night · The turn** | **Storm rescue** |
+| ![Guiding the tow past a pier](docs/screenshots/v2.2.0/turn.png) | ![Rescue in rough weather](docs/screenshots/v2.2.0/storm.png) |
+| **Windwake Courier · Sky Orchard** | **Workshop Rally** |
+| ![The orchard crossing](docs/screenshots/v2.2.0/orchard.png) | ![Racing rival karts](docs/screenshots/v2.2.0/rally.png) |
+| **Cinder Relay · Patrol** | **Concourse · Local split screen** |
+| ![An alert patrol](docs/screenshots/v2.2.0/react.png) | ![Two views of one arena](docs/screenshots/v2.2.0/disc.png) |
 
 ## Optional AI Designer
 
@@ -90,11 +115,13 @@ editor doesn't switch to it if Local is unavailable. [Setup and permissions](doc
 
 ## Current browser support and limits
 
-Use local HTTP or a suitable host, not a double-clicked HTML file. Target desktop
+Web export is experimental. Use local HTTP or a suitable host, not a double-clicked HTML file. Target desktop
 Chrome or Edge with hardware acceleration, WebGL 2 and floating-point render targets.
 Audio, pointer lock, gamepads and fullscreen depend on browser permissions, device
 support and the embedding page. Mobile browsers and Safari are not guaranteed. Browser
-saves are local to the site's origin, not your Windows saves.
+saves are local to the site's origin, not your Windows saves. Try the landscape
+touch controls in Little Tug and Windwake. Cinder Relay is designed for desktop;
+mouse look requires pointer lock and local split screen needs a mapped controller.
 
 ## Assets and license
 
@@ -111,7 +138,7 @@ Created by **Mohammadreza Abolhassani · Moe Magic Games**.
 
 ## History
 
-[Release notes through v2.1.0](docs/history/PUBLIC_RELEASE_NOTES.md) preserve the
+[Release notes through v2.2.0](docs/history/PUBLIC_RELEASE_NOTES.md) preserve the
 earlier milestones, including static asset publishing, structured authoring, the
 AI Designer Preview and local authoring. [Release downloads](https://github.com/mra1991/MoeMagicEngine/releases)
 include selected historical builds.

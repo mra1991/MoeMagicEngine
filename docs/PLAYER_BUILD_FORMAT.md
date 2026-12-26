@@ -1,12 +1,27 @@
 # Player Build Formats
 
-## Current examples · v2.1.0
+## Current examples · v2.2.0
 
-Player configuration 4, Windows manifest 2 and Web manifest 1 apply to both
+Player configuration 4, Windows manifest 2 and Web manifest 1 apply to all three
 games. Windwake Courier starts at `assets/scenes/main_menu.json` and declares
 13 Scenes including Guide and Results. Cinder Relay starts at `assets/scenes/entry.json`
-and declares six, including the separate Concourse arena. The target uses the same
-saved Scene list for Windows and Web. Neither game includes personal saves.
+and declares six, including the separate Concourse arena. Little Tug, Long Night starts
+at `assets/scenes/default_scene.json` and includes run_1 through run_9. The target uses the same
+saved Scene list for Windows and Web. No game includes personal saves.
+
+New Windows exports set `MoeMagicBuildManifest.json`'s unsigned
+`playerConfigurationVersion` to the version in the staged `MoeMagicPlayer.json`:
+**4**, whether or not persistence is enabled. Earlier Windows publishers through
+v2.1.0 could report **3** beside a valid format-4 configuration. Existing packages
+need no edits: the Player reads the configuration itself, not this inventory field.
+Web manifest 1 has no duplicate version field; it lists the size and SHA-256 of
+the same configuration bytes. No manifest structure or legacy reader changed.
+
+For a separate ordinary Windows Player profile, supply `--profile-id` and a fresh
+nonzero lowercase dashed UUID. Use that same ID on relaunch. It selects a separate
+PlayerProfiles directory, not a path supplied by a project. Never reuse someone
+else's ID. Incompatible with disposable `--agent-test-stdio`; the latter keeps
+its game state entirely in memory.
 See [persistent progress](PERSISTENT_PROGRESS.md) for the application schemas.
 
 Earlier release sections below describe the version in their heading. In particular

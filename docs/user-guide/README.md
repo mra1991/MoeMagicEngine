@@ -1,14 +1,25 @@
 # Moe Magic Engine user documentation
 
-**v2.1.0 • Windows x64 editor • Windows and Web games**
+**v2.2.0 • Windows x64 editor • Windows and Web games**
 
-Start with **New Project...** in the launcher or the File menu. Choose **Basic 3D** for a
-small workspace, or make a writable copy of either game. Give it a new folder outside
-the installation. The editor, games and exports work without an AI service.
+Try **New Project... > Simple 2D** in the launcher or the File menu. Give it a new
+folder outside the installation. Press Play, click Game and use A, D and Space to
+reach the star. Then [paint a bridge over the first gap](STARTERS.md#simple-2d).
+The editor, games and exports work offline without an AI service.
 
 | Guide | Try this first |
 | --- | --- |
+| [Getting started](../../GETTING_STARTED.md) | Install, create a copy and learn how to move between Play and Edit. |
+| [Five playable starters](STARTERS.md) | Pick a first lesson: sprite platformer, 3D switch, third-person jumps, first-person room or kart. Blank / Basic 3D is also available. |
+| [UI Designer](UI_DESIGNER.md) | Resize, recolor and rebind a pause button. Compare two aspect ratios and test the hit area. |
+| [Publishing](PUBLISHING.md) | Change a complete game, build Windows and Web versions and prepare a private itch.io test. |
 | [Complete User Manual](USER_MANUAL.md) | Install, make a project, edit a Scene, learn Lua, then publish a Windows folder or Web ZIP. |
+
+## Complete games
+
+| Editable project | Try this first |
+| --- | --- |
+| [Little Tug, Long Night](LITTLE_TUG_LONG_NIGHT.md) | Learn to navigate the harbor, then edit a 2D rescue game. |
 | [Windwake Courier](ULTIMATE_PLATFORMER.md) | Choose Level Select for ten chapters. Inspect a platforming route, auto-running cave escape or three-kart rally. |
 | [Cinder Relay](CINDER_RELAY.md) | Restore the valley across three missions or play a local two-player match in Concourse. |
 
@@ -18,16 +29,18 @@ the installation. The editor, games and exports work without an AI service.
    for Perspective, Top, Front and Side. Click a Scene image to work there. Keep a personal
    arrangement with **Layout > Save Layout As...**. See [Editor layouts](USER_MANUAL.md#editor-layouts).
 2. **Make one change.** Select an object, frame it with F and move it. Try Undo and Redo.
-   To work with [Local Designer](USER_MANUAL.md#local-designer-ollama), open **Window > AI
-   Designer**, check connection and project permissions, and choose an example. **Send**
-   asks for a plan. Choose a step, request one proposal and review its exact changes.
+   Use **Window > 2D Studio** for sprites and tiles, **Window > UI Designer** for
+   screen layouts and the project's Lua files for scripted behavior.
 3. **Play.** Click the Game image to focus it. Stop returns to the edit Scene. Save what
    you want to keep, then check your startup Scene and destinations in **Window > Build Settings**.
 4. **Publish.** Use **File > Build Game...**. Keep the entire Windows folder together.
    For Web, choose **Preview**, click **Start Game** in the browser and use the generated
    itch.io ZIP for upload. See [Build and distribute a game](USER_MANUAL.md#17-build-and-distribute-a-game).
 
-Local inference needs a separately installed Ollama service and model. The editor does not
+**Window > AI Designer** is separate and optional. For [Local Designer](USER_MANUAL.md#local-designer-ollama)
+review the exact project and permissions first. **Send** requests a plan. Choose a step
+and review the proposed change before approving. Local inference needs a separately
+installed Ollama service and model. The editor does not
 download them or switch to a paid service if they are missing. [OpenAI Preview](USER_MANUAL.md#ai-designer-preview)
 is an optional, narrower integration using a separately billed API account.
 

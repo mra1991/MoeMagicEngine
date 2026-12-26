@@ -1,6 +1,6 @@
 # Moe Magic Engine — Getting started
 
-This guide covers **v2.1.0** on 64-bit Windows with an OpenGL 3.3-capable graphics driver.
+This guide covers **v2.2.0** on 64-bit Windows with an OpenGL 3.3-capable graphics driver.
 Editing, playing and building games require neither a compiler nor an AI service. The engine is
 free to use under the included proprietary license (`Licenses/MoeMagicEngine.txt`).
 
@@ -28,15 +28,27 @@ Launch opens the exact most recent project if valid, otherwise the Project Launc
 does not open another recent game or use the current working directory as a fallback.
 
 1. Choose **New Project...** in the launcher or **File > New Project...** in the editor.
-2. Pick a **Template** and enter a project name. The name becomes the new folder name.
+2. Under **Choose a starting point**, select **Simple 2D**. Keep the default **Play**
+   option. Enter a project name like `My first jump`. This becomes the new folder name.
 3. Accept the suggested Documents parent or browse to another existing writable folder.
 4. Check the path and click **Create**. Use a new directory outside the installation.
 
-| Template | First thing to try |
+| Starting point | First thing to try |
 | --- | --- |
-| Basic 3D | Select an object in Hierarchy, press **F** to frame it, then use Move and Undo. |
+| Simple 2D | Press Play, click Game and use A, D and Space. Cross two gaps and take the star. |
+| Simple 3D | Walk up the ramp with W and operate the light with E. |
+| Third Person 3D | Use WASD and Space to jump to the stripe. Adjust **Follow Camera**. |
+| First Person 3D | Click Game to look, jump the sill and find the switch. Escape releases the pointer. |
+| Karting 3D | Accelerate with W, steer with A/D and brake with Space. Try **Player kart**'s acceleration. |
+| Blank / Basic 3D | Select an object in Hierarchy, press **F** to frame it, then use Move and Undo. |
 | Windwake Courier | Play the Main Menu. Choose **Level Select > Quarry Escape** for a cave chase: steer with A/D or left stick and jump with Space or Face South. The courier runs automatically. |
 | Cinder Relay | Play Entry and choose **Begin Campaign** for Outpost, or **Local Versus** for two players on one screen. The first gamepad is player 2; player 1 uses keyboard/mouse or a second pad. |
+| Little Tug, Long Night | Select **Answer the call**. Sound your horn with Space and tow the stranded boat to the lit pier. |
+
+The five **Starters** each offer **Customize interface** before creation. Choose a title
+screen or minimal HUD, 4:3 instead of widescreen, button color, label size and edge
+padding. Simple 2D also offers on-screen controls. All three openings keep pause and
+settings. **Complete games** bring a whole project with its own authored menus.
 
 The samples are independent writable copies with fresh game identities. Never edit installed
 `Samples` originals. The Windwake template uses the existing `UltimatePlatformer` project
@@ -45,7 +57,24 @@ copies its save identity. Use New Project for an independent test game.
 
 Use **Open Project...** or **Open Recent Project** to launch another project in a separate
 process. If creation succeeds but launch fails, open the reported folder rather than creating
-it again. Packages without a sample inventory may show that template as unavailable.
+it again. If the installed chooser lacks these entries, check About and repair the
+installation. Older and development builds may not offer the complete catalog.
+
+## Paint your first bridge
+
+1. In your **Simple 2D** copy, press **Play**, click **Game** and run into the first
+   gap. A fall restarts the room. Stop Play before editing.
+2. Select **Course** in Hierarchy. Open **Window > 2D Studio**, click **Frame selected**,
+   then zoom with the wheel. Pick **Paint**, choose the first grass tile and fill the
+   missing cell level with the grass. That's the artwork.
+3. Choose **Solid**. Click the same cell to add support. Toggle **Collision** to inspect
+   it. Undo removes the support but leaves the grass; Redo restores it. Save the Scene.
+4. Press Play again and hold D. You can now walk across that tile; the next gap still
+   needs a jump. Stop, reopen the saved Scene and check the bridge.
+5. Try **Window > UI Designer**. Choose **HUD**, select **Status backdrop**, and drag
+   the whole card. Compare **HD** and **Tablet** before saving. The world uses Y up;
+   screen layout uses Y down. For an illustrated walkthrough, see **Help > User Manual**
+   and choose **Starters** or **UI Designer**.
 
 ## Set up your workspace
 
@@ -60,7 +89,14 @@ The last working arrangement returns on launch. Rename or delete custom snapshot
 Layout. **Restore Built-in Layout** restores the selected preset, or Default for a custom
 selection. **Window > Reset Layout** returns to Default.
 
-## Ask AI Designer for a change (optional)
+## Choose how to edit
+
+**UI Designer** directly places screen elements. **2D Studio** edits world sprites and
+tiles. **Lua** scripts in your project control behavior, such as what the pause button
+does. Edit a script in a text editor, refresh project assets and start Play again.
+All three work offline. **AI Designer** is an optional assistant, not a prerequisite.
+
+### Ask AI Designer for a change (optional)
 
 Open **Window > AI Designer**. Check the provider, project and attachment status above
 **What would you like to build or change?** Local mode uses a separately installed model and
@@ -83,8 +119,9 @@ paid API option, never a fallback.
 ## Play and build
 
 A project's valid recent Scene takes precedence over its saved startup Scene. To start at
-the sample menu, open `assets/scenes/main_menu.json` (Windwake) or `assets/scenes/entry.json`
-(Cinder). Press **Play**, then click the **Game** image. In Cinder the capture click engages
+the sample menu, open `assets/scenes/main_menu.json` (Windwake), `assets/scenes/entry.json`
+(Cinder) or `assets/scenes/default_scene.json` (Little Tug). Press **Play**, then click
+the **Game** image. In Cinder the capture click engages
 look; Escape releases it. **Stop** discards temporary runtime state, not saved progress.
 Save Scene edits in Edit mode. Check startup and all destinations in **Window > Build Settings**.
 
@@ -99,7 +136,8 @@ Use **File > Build Game...** and choose an output location outside the project:
   ZIP** reveals the upload-ready archive. If only packaging failed, keep the folder, fix
   the error and choose **Retry ZIP**.
 
-**Help > User Manual** opens the offline instructions and both game tutorials. You can also
+**Help > User Manual** opens the offline instructions, publishing checklist and three
+game tutorials. You can also
 open `Documentation/index.html`. **Support Moe Magic on Patreon** opens
 [Patreon](https://patreon.com/MoeMagicEngine) on request.
 
@@ -141,7 +179,12 @@ the application, shortcuts and registration. External projects, layout, preferen
 history stay separate. Upgrade removes only verified unchanged obsolete files from a trusted
 inventory. Older personal copies, including the retired Pot Pursuit sample, are not replaced.
 
-The format-9 distribution manifest identifies application inputs by size and SHA-256. Optional
+This edition writes Scene 59 and ordinary prefab 52. Keep older-format originals if
+you still use an older Editor. Existing supported perspective Scenes stay perspective;
+opening a project does not convert it into a 2D game. For a published game's update,
+rebuild from its existing project, not a new template with a different save identity.
+
+The format-10 distribution manifest identifies application inputs by size and SHA-256. Optional
 authoring hosts start with `Authoring/moe-magic-game-authoring/SKILL.md`. Normal editing needs
 none of that setup. Keep required branding and notices with distributed games. Third-party CC0
 assets retain their own terms; the engine, scripts and branding are not CC0. See the included

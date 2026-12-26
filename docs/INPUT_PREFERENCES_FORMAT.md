@@ -5,6 +5,17 @@ authored `MoeMagicInputActions` format-3 asset remains the immutable base and is
 runtime controls. A preferences file is at most 262,144 bytes, has no BOM, uses two-space JSON
 indentation, and ends with one newline.
 
+## Current: format 2 (v2.2.0)
+
+The existing four fields are retained, with version 2 and one additional required
+`tuning` object. Use integer `lookPercent` (25–250), `deadZonePercent` (−1 to
+preserve the authored values, or 0–50), and `masterPercent`, `musicPercent`,
+`effectsPercent` (0–100 each). `invertLook` and `reducedEffects` are Booleans.
+The music bus applies to looping nonspatial tracks; one-shots use effects.
+Unknown fields and invalid ranges fail loading. A format-1 profile reads with
+default tuning, and writes format 2 on a successful commit. Display modes are
+a separate graphics preference, not fields in this file.
+
 ## Format 1
 
 The root has exactly four fields:

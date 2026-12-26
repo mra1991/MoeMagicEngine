@@ -18,11 +18,34 @@ play a two-player match on one screen. The project is by Mohammadreza Abolhassan
 | Pause | P | Face East |
 | Confirm / Back in menus | Enter / Escape | Face South / Face West |
 
-These are the defaults. **Controls** and **Graphics** open the normal settings panels.
+These are the defaults. **Controls and Audio** and **Graphics** open the normal settings
+panels. After rebinding, use the live HUD legends for your current controls. In
+**Mission Select**, cycle **Difficulty** or switch **Hit flash** off to keep directional
+damage text without the solo red wash. Preferences carry forward into the next mission.
+The engine's reduced-effects option takes priority in both solo and Concourse.
 The capture click engages look without firing. Escape releases mouse look. After changing
 focus, release buttons, center the sticks and click Game or press Start again. In a browser
 you must also click **Start Game** after loading. If mouse look won't engage in an embedded
-frame, use a standalone supported browser with pointer lock.
+frame, use a standalone supported browser with pointer lock. This is a desktop FPS;
+there is no supported two-thumb touch scheme.
+
+## Choose your approach
+
+**Standard** is the default. **Assist** limits opponents to single shots with a longer
+reaction window, less accurate aim and no squad radio. **Tactical** shortens that
+window and tightens aim and burst spacing. Changing difficulty doesn't add health:
+the operator has six points and a guard takes three hits. Directional damage text
+refers to the direction from which the shot arrived, not the enemy's current position.
+Read the opening briefing and acquire look at insertion. Moving, jumping, interacting
+or firing deploys you and activates the patrols. This peace lasts only until your
+first action; it does not reset when you stop or recover.
+
+Look for two tall cyan aerials beside a lever. Using the optional cutoff breaks radio
+coordination for the rest of that run and reduces incoming pressure. Every guard can
+still see you and investigate nearby gunfire. Extract after a cutoff to earn the
+**Signal** ribbon for that mission. Enemy reloads are a chance to change lanes.
+If you lose sight behind solid cover, move quietly instead of firing at the wall:
+patrols can search your last known position, but cannot track your new hiding place.
 
 ## Restore the valley
 
@@ -30,18 +53,24 @@ Follow the amber road and the radio messages from Ives and Mara. The upper-right
 gives direction and distance to the next objective. Use **E / Face North** when a prompt
 appears. The nearest eligible switch needs a clear line and sufficient proximity, not
 a perfectly centered reticle. Complete the switches in order, then reach the cyan exit.
-Each mission has three roaming guards; defeating all three is optional.
+Outpost has three guards. Ridge and Core each add a fourth flanking guard. Eliminations
+are never a switch or extraction prerequisite.
 
 1. **Outpost** (`default_scene.json`). Follow the cut through the hill to the canopy.
    Restore the pump. The service road and shallow ditch meet before the flag behind the
    shelter. Pass it to secure the checkpoint, start the transmitter beside the tower,
-   then reach the cyan pad. The checkpoint cannot substitute for a switch.
+   then reach the cyan pad. The twin aerials in the ditch mark the optional radio.
+   The checkpoint cannot substitute for a switch.
 2. **Ridge Assault** (`ridge_assault.json`). Restore the lower line by the twin ducts.
    Climb the painted switchback past the checkpoint. The low service track and upper
-   shelf meet near the receiver. Restore the high relay and descend to the cyan gate.
+   shelf meet near the receiver. The upper shelf is exposed to long-range fire; the
+   lower track crosses the reserve patrol. The cutoff is west of the flag. Restore
+   the high relay and descend to the cyan gate.
 3. **Relay Core** (`relay_core.json`). Charge the bus, follow the transfer ramp and open
-   the coolant valve. Cross the gallery, synchronize the core and follow the cyan gate
-   down to the lift for the conclusion.
+   the coolant valve. The radio lies on a side loop behind the fuse wall. Cross the
+   gallery and synchronize the core. Escort the pulse from the vault through the two
+   lift arches in sequence. Each bar turns cyan when linked. Finish on the glowing
+   pad beyond the second arch. Waiting on the pad cannot replace that crossing.
 
 Press **P / Face East** to pause and choose Resume or Main Menu. At Results, **Next**
 advances to the following mission where available; **Replay** starts this mission again.
@@ -52,14 +81,19 @@ Opening Results directly, without a matching completion, does not award a victor
 - **Defeat during a mission:** you recover at the current checkpoint with six Health.
   Resolved switches and defeated guards stay resolved for this attempt.
 - **Returning later:** wait for **Saved** after a switch or debrief. **Continue** opens
-  the saved chapter. **Mission Select** shows In progress or Complete. Both enter at
+  the saved chapter. **Mission Select** shows partial progress, completion or the best
+  completed difficulty and Signal ribbon. Both enter at
   the mission entrance with saved switches restored. Reload respawns guards; the save
-  contains no position, checkpoint pose, health or ammunition snapshot.
+  contains no position, checkpoint pose, health or ammunition snapshot. A saved
+  radio cutoff stays cut. The lift transfer itself is an in-world sequence, not a
+  persistent switch; after a cold Continue, carry the pulse through both arches.
 - **Extraction:** the debrief records completion and clears only that mission's partial
-  switch count. Other missions retain their progress. After all three, the start button
+  switch count and current radio cutoff. Other missions retain their progress. After all three, the start button
   can read **Play Again**.
 
-Solo progress uses slot 1, project schema 1. Older copies with saving disabled are not
+Solo progress uses slot 1, project schema 2. Schema 1 saves retain their original
+campaign flags and partial switch counts with Standard difficulty and the default
+hit flash. Conversion happens only on the next save. Older copies with saving disabled are not
 upgraded into this campaign by installing the editor. A missing slot starts fresh.
 **Not saved** means durable progress is unavailable; play can continue, but don't rely on a
 reload. Unrecognized data is not silently reset. Editor test saves, Windows Player saves
@@ -78,6 +112,9 @@ Connect a standard mapped controller. Device order matters:
 | Right | P2 — Ice | The first gamepad |
 
 Click Game or press Start. When both slots are ready a countdown leads into the round.
+The direct lane gives both players an immediate view of each other. Sidestep behind
+the striped screen to break sight, or take the stairs for an elevated angle. Each
+half shows its own fire/reload, resume or rematch prompts.
 If readiness is lost, controls and the round clock wait. Reconnect the controller,
 return the controls to neutral and recapture look. Main Menu is available from the lobby.
 
@@ -114,6 +151,36 @@ and pointer-lock features you use. There is no second-keyboard fallback for play
 4. Use Play from Entry to test a switch, defeat, reload, extraction and Replay. Reopen
    the saved copy before exporting. Check results from a genuine completed attempt.
 
+## Reuse squad tactics and feedback
+
+With a valid Nav Agent, Perception, Agent State Controller and Ranged Combat rig, call
+`c:set_squad_tactics(actor, skill)` from a running Lua API 30 FixedUpdate, Update or
+LateUpdate. Pass integer 0 (original controller), 1 (Assist), 2 (Standard) or 3 (Tactical).
+It returns the normal navigation result and optional reason. A `queued` change applies
+at a fixed boundary, not during the call. Set it once per actor, not every frame.
+The choice belongs to this Play session; it doesn't rewrite the authored components.
+
+Give each actor a distinct home, patrol and firing pattern. Supply up to eight
+**Ranged Combat > Reposition Points** in world coordinates on the baked surface, some
+shielded and some with a useful firing angle. Guards prioritize short reachable
+withdrawals, avoid occupied sites and use teammates' personal observations of common
+authored targets within 17 metres. Sound reports are approximate positions of accepted
+shots within 18 metres or the shorter perception range. Reports expire with the
+controller's Lost Sight interval (sooner for sound); they are not permission to fire.
+Only current personal sight can start an attack. Firearm spread, range, cadence,
+obstructions, ammunition and hit resolution remain in force.
+
+Inspect `c:get_ranged_combat_status(actor)` for the state, last reported navigation point,
+observation age and reason (`investigate`, `reinforce`, `search`, `flank`, `withdraw`,
+`hold_fire`). Ordinary Perception remains personal. API 30 also supplies the optional
+`incoming_direction` vector in `c:get_hit_reaction_status(actor)` for impacts with
+known travel direction. During a gameplay update, `c:get_input_device()` reports
+`KeyboardMouse` or `Gamepad` from authorized gameplay activity, not controller identity.
+`c:get_binding_hint("Interact")` returns the first effective binding label for that
+family, falling back to another mapped source or nil for an unknown action. In a
+two-view game `P2:` asks only for a gamepad label. These are display hints, not
+another path to drive input.
+
 ## Reuse split-screen in your project
 
 Open Concourse and inspect its two Camera/Character pairs. Each active **First Person View**
@@ -121,7 +188,7 @@ references a distinct Character; each Character Motor uses **FirstPerson** and p
 to that Camera. Only the left Camera is Primary. The HUD uses one Canvas with separate
 left/right rectangles. The central Audio Listener and distinct 2D cues serve both views.
 
-`assets/scripts/concourse.lua` uses Lua API 29. It checks `P1:Ready` and `P2:Connected`,
+`assets/scripts/concourse.lua` uses Lua API 30. It checks `P1:Ready` and `P2:Connected`,
 routes player actions through runtime prefixes such as `P2:Jump` and calls
 `set_local_controls_enabled(false)` during preparation. The script owns the timer,
 center hold and scoring. It reloads the same declared Scene for a fresh round, carrying

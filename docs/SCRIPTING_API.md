@@ -1,5 +1,49 @@
 # Scripting API — runtime control
 
+## API 30 — 2D games and presentation (v2.2.0)
+
+Choose `api_version = 30`. Existing method sets through 29 retain their previous meaning.
+Pass a live GameObject handle with Plane 2D, not an object name or editor ID.
+Motion and clip changes affect the running copy only.
+
+| Context call | Behavior |
+| --- | --- |
+| `c:plane_motion(actor, vx, vy)` | Set Character/Dynamic velocity (world units per second, ±1024). Pass nil for an axis to preserve it. Gravity and blocking contacts still apply. |
+| `c:plane_clip(actor, first, count, fps, loop, flipX)` | Zero-based consecutive atlas strip. Changing strip, rate or loop restarts the cursor; changing only direction does not. Use boolean flags. |
+| `c:plane_state(actor)` | Snapshot: vx, vy, grounded, wall, frame, finished (one-shot), contacts and exits. |
+| `c:plane_query(actor, dx, dy, includeSensors)` | Sweep up to 2048 units, without moving. Nil on miss; otherwise contact plus fraction along the displacement. |
+| `c:viewport_aspect()` | Last usable viewport width / height (16:9 before the first report). Multiply by orthographic height to obtain the visible world span. |
+| `c:has_touch_controls()` | Web browser reports touch points. False on Windows. This is capability, not evidence of the current input device. |
+| `c:reduced_effects()` | Use the player's presentation preference to attenuate cosmetic feedback without changing collision or scoring. |
+
+Each contact contains `normal_x`, `normal_y`, `sensor`, `phase` (enter, stay,
+exit, query), and `other` if the partner is still available. Test for nil before
+using that handle. For a jump that keeps the incoming horizontal speed:
+
+```lua
+if c:was_button_pressed("Jump") and c:plane_state(self.runner).grounded then
+    c:plane_motion(self.runner, nil, 8)
+end
+```
+
+See the [2D starter and UI guide](user-guide/STARTERS.md) for bindings and live
+Canvas controls. Little Tug's watch script also demonstrates a pool of wake
+sprites, delayed following, independent shape casts and camera bounds.
+
+### Input and guard decisions
+
+In the gameplay update `c:get_input_device()` returns Gamepad or KeyboardMouse.
+`c:get_binding_hint("Jump")` reads the current binding caption or nil; provide
+a fallback. Use `has_touch_controls` to decide whether to show a touch deck;
+a connected pad does not prove someone is using it.
+
+`c:set_squad_tactics(agent, skill)` queues a navigation decision; pass an integer
+0–3. Check the returned control result, not a presumed successful shot. The
+agent still needs a supported position, a reachable destination, perception,
+an unobstructed shot and a ready weapon. The optional `incoming_direction`
+in the hit reaction status is useful for directional feedback. Cinder Relay's
+outpost scripts show guard configuration and committed damage feedback.
+
 ## API 29 — local first-person rounds (v2.1.0)
 
 Declare `api_version = 29` to call `context:set_local_controls_enabled(boolean)`

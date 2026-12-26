@@ -44,17 +44,52 @@ climbs each offer three optional Gems. The other chapters have their own goals.
 | Rally: steer / service brake | A and D / Space | Left stick X / Face South |
 | Rally: recover | R | Face North |
 
-Use **Settings > Controls** to inspect or rebind gameplay actions; the Guide and on-screen
-hints show defaults. Closing Controls or Graphics returns to Settings first. **Guide** has
+Use **Settings > Controls and Audio** to inspect or rebind gameplay actions. The Guide
+shows defaults. Jump and rally prompts follow the active action bindings. Closing
+Controls and Audio or Graphics returns to Settings first. **Guide** has
 six pages. **Quit** stops preview in the editor or closes the standalone Windows Player.
 In Web, reload the page to play again after Quit.
+
+### Touch-capable Web browsers
+
+Use landscape orientation. Tap menu buttons, then use two thumbs in a stage:
+
+- **Climb:** slide from the centre of MOVE. Slide TURN sideways to orbit.
+  Tap JUMP to leap, or USE near the Orchard gate lever or Heart cache.
+- **Pursuit:** slide DODGE sideways and tap JUMP. The courier runs automatically.
+- **Rally:** slide STEER and hold GO. Let go of GO before holding REV to
+  brake into reverse. BRAKE stops without reversing. Tap RECOVER to return
+  to the last checkpoint.
+
+This is experimental browser input, not a native mobile release. The 3D
+campaign is intended primarily for desktop. In a writable copy, inspect
+**Touch deck** and **Portrait hint**. Their Canvas Components start disabled;
+`hud_presentation.lua` checks for browser touch capability and enables the
+appropriate visuals only during ordinary play. The pads bind to the existing
+gameplay actions, not separate touch-only movement. The blocked-recovery
+card keeps its ordinary menu buttons.
+
+### Pace
+
+Cycle **Pace** in Settings. **Standard** is the reference for values below.
+**Assist** slows the patrol crabs, buys a longer pursuit start, improves healing
+and adds a boost opportunity after gates 2 and 5. **Expert** accelerates patrols,
+reduces healing, gives rivals those boost opportunities and makes pursuit grates
+cost two hearts. This preference uses its own slot 2, schema 1. New Game resets
+campaign slot 1 only. Unknown preference data is not overwritten.
+After quick changes, **Saving pace** may stay visible briefly. Press Back once:
+the menu finishes the pending save before returning home.
 
 ## Climbing and Gems
 
 Sky Orchard takes you through Arrival, Terraced Gardens, Machinery, Ruined Ridge, Cloud Crossing
 and Citadel Ascent. Use the checkpoint flags. Side paths lead back to the main route. For
 Blue, try the western loop above the gardens. Keep climbing past the old Finish Garden to
-the vane tower. In Stormspire the Foreman must be gone before the final exit can activate.
+the vane tower. In Lantern Marsh, use the side channel to reach the high hut
+roof. At the Foundry, a blue strip shows the press has drawn back. Cross then
+or weave on the opposite lane. At Stormspire keep the red Foreman underfoot
+for three landings to unlock the engine. Stay on the last Results screen to
+hear from the crew in three more text dispatches.
 
 | Climb | Counted Coins | Designated boxes | Checkpoints |
 | --- | ---: | ---: | ---: |
@@ -88,16 +123,16 @@ last solid surface. Forward demand cannot carry you across a pit or through a cr
 The pursuer closes while you are blocked.
 
 All three pursuits have two checkpoint refuges and **three hearts**. A normal hazard
-costs one heart and gives brief flashing protection. A shelter Heart restores one,
+costs one heart and gives brief protection shown by a warm tint. A shelter Heart restores one,
 up to three. A pit or the physical pursuer can defeat you even with hearts left.
 Recovery restores all three, resets the threat behind the refuge and gives you a
 short head start. If a reset is blocked, use Restart or Main Menu.
 
 | Scene | Runner / threat speed (m/s) | What to inspect |
 | --- | ---: | --- |
-| Quarry Escape | 7.30 / 7.54 | The cave boulder is 10 m across, twice its earlier diameter. Collision and Rolling Visual both use a 5 m radius. |
-| Floodgate Escape | 7.60 / 7.84 | A moving flood front follows the spillway. Time the jumps over the lock cuts. |
-| Ironjaw Pursuit | 8.00 / 8.24 | The moving drill follows a different rail route with more frequent lateral warnings. |
+| Quarry Escape | 7.30 / 7.61 | Watch the braces fall as the boulder passes. Collision and Rolling Visual both use a 5 m radius. |
+| Floodgate Escape | 7.60 / 7.94 | Foam rises behind the moving flood front. Time the jumps over the lock cuts. |
+| Ironjaw Pursuit | 8.00 / 8.355 | The drill tears up rail sleepers on a route with more frequent lateral warnings. |
 
 In Edit, inspect **Character Motor Behaviour > Movement Basis > AutoForward** and
 the linked **PathGuided** camera at 180°. The motor steers using the camera's heading;
@@ -165,6 +200,19 @@ The Orchard opening has a carrot trail, one-hit and three-hit crates, a Question
 and a repeatable blue bounce pad. Try the stack near the Workshop. In Cloud Crossing,
 the red crates warn when touched or bounced on. Move clear before the three-second
 fuse; the neighboring crate can follow on a shorter delay.
+
+Wood splinters on a terminal impact. A blue band marks reinforced timber;
+the band and wood change color before the final hit. Metal shoes on the
+road or in a chase instead mark **solid** obstacles. The copper-latched gate
+opens as a unit when the Star is collected. The Star and gate have separate cues.
+Use **Reduced effects** for less chip motion and brightness.
+
+**Try an edit.** In your own template copy open Clockwork Foundry. Select the
+first Hot press at Z -43, set its script's full-cycle `period` from 3.72 to 6,
+save and enter Play. The light now stays blue longer because
+`rig_response.lua` observes the press itself, not an independent timer.
+Try crossing, stop Play and restore the period or keep your variant. Then
+publish the copy using the Windows and Web steps below.
 
 Question crates release three independent carrots. Collecting one does not remove its
 siblings. The container expires after 30 seconds. Credit happens before the optional

@@ -4,7 +4,7 @@ The engine's **save envelope** and a game's **application schema** are separate.
 Save settings 1, envelope 1 and Player configuration 4 date from v1.11.0.
 Loading an older slot does not by itself rewrite the slot. Lua interprets the
 fields for each game; the native host owns storage, revisions and receipts.
-See the [sample policies](#sample-policies-in-v210) below.
+See the [sample policies](#sample-policies-in-v220) below.
 
 ## Game identity and authoring
 
@@ -57,6 +57,19 @@ explicitly accept that digest, then Save. Nothing silently accepts a changed bas
 invalid assets block use before partial publication. Build Game captures the wrapper, base and
 only effective used resources. Bases count toward the 32-document runtime closure limit, not an
 extra spawn level. See [Prefab format](PREFAB_FORMAT.md) for descriptors, limits and encoding.
+
+## Sample policies in v2.2.0
+
+- [Windwake Courier](user-guide/ULTIMATE_PLATFORMER.md#saved-progress-and-compatibility)
+  keeps campaign progress in slot 1, schema 4. Pace has a separate slot 2, schema 1.
+  Confirming New Game resets the campaign, not the pace preference.
+- [Cinder Relay](user-guide/CINDER_RELAY.md#what-survives-defeat-or-reload)
+  uses slot 1, schema 2. It reads the earlier schema 1 and upgrades on the next save.
+  Continue restores saved switches, not position or ammunition. Local Versus scores
+  are separate from solo progress and last only for that match.
+- [Little Tug, Long Night](user-guide/LITTLE_TUG_LONG_NIGHT.md#first-rescue)
+  uses slot 1, schema 1. Completing a rescue records the route, score, time and stars.
+  Wait for the save confirmation. A guest session cannot guarantee records after relaunch.
 
 ## Sample policies in v2.1.0
 

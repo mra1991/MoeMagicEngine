@@ -1,15 +1,20 @@
 # Moe Magic Engine — Complete User Manual
 
-**v2.1.0** • This manual covers creating projects in the Windows editor, assembling Scenes
+**v2.2.0** • This manual covers creating projects in the Windows editor, assembling Scenes
 with GameObjects and Components, adding project-local Lua, previewing changes, and publishing
 Windows and Web games. Editing and publishing do not require an AI service.
 
-New here? Read chapters 1–3. Then try [Windwake Courier](ULTIMATE_PLATFORMER.md) for ten
+New here? Follow [Getting started](../../GETTING_STARTED.md) or choose one of the
+[five playable starters](STARTERS.md) and read chapters 1–3.
+Explore [Little Tug, Long Night](LITTLE_TUG_LONG_NIGHT.md) for a complete 2D rescue game,
+[Windwake Courier](ULTIMATE_PLATFORMER.md) for ten
 chapters of platforming, rallies and chases, or [Cinder Relay](CINDER_RELAY.md) for three
 solo missions and local two-player play. See the [guide index](README.md) for licensing
 and the Starter Asset Library.
 
-Quick links: [Editor layouts](#editor-layouts), [Local Designer](#local-designer-ollama),
+Quick links: [Build a 2D room](#plane-2d-and-your-first-room),
+[UI Designer](UI_DESIGNER.md), [Publish your first game](PUBLISHING.md),
+[Editor layouts](#editor-layouts), [Local Designer](#local-designer-ollama),
 [OpenAI Preview](#ai-designer-preview), [Auto-forward movement](#auto-forward-movement)
 and [Local split-screen](#local-split-screen).
 
@@ -50,12 +55,7 @@ Programs folder; setup is per-user. Launch **Moe Magic Engine** from its Start M
 or optional shortcut. The installer is unsigned; the checksum does not identify the publisher.
 See [License and Windows security](README.md#license-and-windows-security).
 
-The installation includes the editor, Player template, offline guide, Basic 3D and both sample sources. Keep game projects **outside** the installation. Use **Help > User Manual** for this offline guide. Ordinary authoring needs no Visual Studio, PowerShell or C++ build; contributors use the separate developer reference. The complete portable payload retains the same project ownership rules.
-
-![Setup destination page showing the per-user Programs location](publication/setup-destination-v0126.png)
-
-*Historical v0.12.6 developer-host capture. The wizard shows the default destination;
-the installation in this session used a temporary directory.*
+The installation includes the editor, Windows and Web Player templates, offline guide, Blank / Basic 3D, five starters and three complete games. Keep game projects **outside** the installation. Use **Help > User Manual** for this offline guide. Ordinary authoring needs no Visual Studio, PowerShell or C++ build. The complete portable payload retains the same project ownership rules.
 
 ### Launch behavior
 
@@ -66,17 +66,18 @@ Use the launcher's **New Project...** or **Open Project...**, or the same action
 ### Create a project
 
 1. In the launcher, select **New Project...**. In an existing editor, use **File > New Project...**.
-2. Choose **Basic 3D**, **Windwake Courier** or **Cinder Relay** in **Template**, then enter **Project name**. It also becomes the folder name, so use a valid Windows directory name.
+2. Under **Choose a starting point**, select a [Starter](STARTERS.md) for one playable lesson, **Complete games** for a full editable game or **Blank / Basic 3D** for a camera, light, ground and cube. On a starter, **Customize interface** chooses the initial HUD and menu. Enter **Project name**. It also becomes the folder name, so use a valid Windows directory name.
 3. Check the suggested Documents **Parent folder**, or choose another existing folder with **Browse...**. Redirected Documents locations are supported.
 4. Check the displayed **Project path**, then click **Create**. The final folder must not already exist.
 5. Your independent writable project opens in a new editor process. A sample retains its Scenes, assets, input and Build Settings, with your new project name and a fresh save identity.
 
 Installed `Samples` folders are source templates, not workspaces. Create your own copy through New Project, then edit/open that copy. Another copy or reinstall never overwrites an existing game. Source-built and older portable editors without declared sample inventories show sample choices unavailable; source developers can Open the repository's ordinary Projects instead.
 
-![Historical New Project dialog showing the name and parent folder fields](publication/template-chooser-v0126.png)
-
-*Historical v0.12.6 developer-host capture. The name field is still empty. The choices shown
-here predate Windwake Courier and Cinder Relay; Pot Pursuit is no longer a new template.*
+For an uncomplicated first project choose Simple 2D or Simple 3D. Pick Third Person
+3D to start with a rigged character, First Person 3D to start with mouse look, or
+Karting 3D for a vehicle. Choosing another starting point clears that dialog's
+customization draft. It never regenerates an existing project's menu. For a longer
+exercise, [make one change in each complete game](PUBLISHING.md#try-one-change-in-a-complete-game).
 
 Existing user projects remain separate. The optional installed `Authoring` directory
 contains integration guidance and schemas for agent hosts, not a required editor tool.
@@ -89,7 +90,7 @@ side-by-side installs. Keep the same destination; do not redirect a normal upgra
 test directory. Verify **Help > About Moe Magic Engine** and Windows **Installed apps** show
 the installer version. If a shortcut opens an old copy, select the original application folder
 explicitly during setup and recreate the shortcut. New samples do not overwrite existing
-projects. Choose **New Project > Windwake Courier** or **Cinder Relay** for a fresh copy.
+projects. Use **New Project...** to try a fresh copy, including updates to a game you already have.
 
 Close editor and Player windows first. Setup asks you to close hosts rather than force-terminating unsaved work. Reinstall replaces application inputs, not game copies or preferences. Windows' installed-apps list or Start Menu **Uninstall Moe Magic Engine** removes the application and shortcuts while preserving separately stored projects, layout and recent history. Keep backups; manually deleting a game folder is a separate action.
 
@@ -117,7 +118,7 @@ My Game/
 │   ├── models/               OBJ/glTF/FBX packages and their dependencies/notices
 │   ├── materials/            .material.json reusable surfaces
 │   ├── textures/             Material PNG/JPG/JPEG images
-│   ├── images/               Canvas images, logos, HUD artwork
+│   ├── images/               Sprite sheets, tiles, Canvas images and logos
 │   ├── audio/                Supported WAV clips and provenance
 │   ├── scripts/              UTF-8 .lua sources
 │   ├── terrain/              Editable terrain resources
@@ -147,11 +148,6 @@ text-size choice, while `imgui.ini` stores docking. Reset Layout does not reset 
 Malformed, unwritable or externally changed preferences retain their bytes; a warning identifies
 session-only choices. This setting does not resize authored Canvas text or Player UI.
 
-![Earlier Platformer sample in stopped Game view with Help open](publication/installed-sample-help-v0126.png)
-
-*Historical v0.12.6 developer-host capture. It shows how to find Help > User Manual,
-not the current sample menu or default workspace.*
-
 ### Workspace
 
 | Area | Purpose |
@@ -169,6 +165,8 @@ not the current sample menu or default workspace.*
 | Scene Controls | Scene operations and preview controls. |
 | Game | A separate view of the authored game while the Viewport stays available for Scene work. |
 | Orthographic views | Align shared objects in Top, Front and Side projections. |
+| 2D Studio | Select and move XY sprites; preview clips and paint tile art and collision. |
+| UI Designer | Position screen-space Canvas objects; compare menu and HUD layouts at different aspects. |
 | AI Designer | Optional model connection, prompt, proposals, review and operation results. |
 
 ### Editor layouts
@@ -330,7 +328,7 @@ create objects do not apply. Check **Advanced > Operation availability** before 
 Transform/property patches, component changes, creation/removal, non-Model assignments,
 script writes, history/save, automated Play/capture and publication are outside live OpenAI
 Preview. Use ordinary editor tools. The separate structured authoring adapter uses protocol
-1, capability revision 15, with typed commands for editor documents, history, bounded tests
+1, capability revision 16, with typed commands for editor documents, history, bounded tests
 and builds. It is not an unrestricted filesystem or shell interface. Designer and an external
 stdio host cannot both control the same session.
 
@@ -388,11 +386,12 @@ Before New/Open/Exit discards dirty work, the editor offers Save, Discard, or Ca
 
 Use **File > Open Recent** for the project's recent Scene list. This is separate from **Open Recent Project**. Recent Scene selection affects editor reopening, not packaged startup. Build Settings remains the saved declaration for the game.
 
-This edition writes Scene 58 and ordinary prefab 51. Older supported files load with their
-existing movement choices; opening a file alone does not opt it into automatic travel or
-split-screen. Save a separate copy before converting a project you still need in an older
-editor. Use matching Player templates when publishing. These versions are distinct from
-a game's progress schema and Lua API version.
+This edition writes Scene 59 and ordinary prefab 52. Supported older Scenes and prefabs
+keep perspective cameras and their previous movement choices. They don't acquire Plane 2D,
+automatic travel or split-screen by being opened. Keep an older-format backup and use
+**Save As...** to work on a separate copy if you still use an earlier editor. Do not
+change version numbers by hand. Use matching Player templates when publishing. These
+file versions are distinct from a game's progress schema and Lua API version.
 
 ### Recovery is not Save
 
@@ -524,14 +523,18 @@ Material **Save**, **Save As**, and **Reload** are explicit. Resolve dirty/confl
 
 1. Create a GameObject and add **Camera Component**.
 2. Position/rotate it toward the subject. Moe uses +Y up and local -Z forward.
-3. Enable **Primary**, then set **Field of View**, **Near Plane**, and **Far Plane**.
+3. Enable **Primary**. Set **Field of View** for perspective, or turn on
+   **Orthographic** and choose **View height**. Set **Near Plane** and **Far Plane**.
 4. Switch the Viewport to **Game** to evaluate the composition.
 5. If spatial sound is used, add an **Audio Listener** to the intended listener object, usually this Camera.
 
 The primary Camera's pose comes from its world Transform, not the editor navigation Camera.
-Perspective projection uses the rendered image's aspect ratio. Top, Front and Side are
-orthographic **editor** views, not orthographic game Cameras. Avoid an unnecessarily tiny
-near plane or enormous far plane; choose a range that covers your game.
+At an orthographic height of 10 metres you see 10 metres vertically and about 17.78
+metres across at 16:9, or 13.33 at 4:3. Moving closer along Z won't enlarge the sprites;
+reduce **View height** to zoom in. Use 0.01–100000 metres. Toggling Orthographic off
+restores perspective. Top, Front and Side remain separate editor views. Neither those
+views nor zoom in 2D Studio changes the gameplay Camera. Keep Near positive and Far
+larger, with the action between the two.
 
 A standalone Scene must have **exactly one enabled, effectively active primary Camera**. Editor Play can fall back to Scene view when a Camera is unavailable, but Player requires a valid primary Camera and reports missing/ambiguous/lost Camera state as an error. Multiple primary flags are not a camera-switching strategy.
 
@@ -571,6 +574,12 @@ Open **Window > Renderer Diagnostics**, select a **Preset**, and **Apply**. The 
 
 Quality is the default. A failed resource transition retains the last working setting. Player graphics preferences are local user state, not Scene content; do not distribute your personal settings as part of the game. Diagnostics report the current complete frame and resource status, not a general CPU/GPU profiler.
 
+In a standalone Windows game, cycle **Mode** through fullscreen desktop and the window sizes
+that fit the current display. Choose **Test** and then **Keep** within 12 seconds. **Revert**,
+Back, losing focus or letting the countdown expire restores the previous mode. Display testing
+does not change your pending quality preset. Editor Play and the Web game don't change the
+desktop; use the host browser's fullscreen control on Web.
+
 ### Textured skies and section authoring (v1.15)
 
 In Sky Environment, keep Gradient for the original background or assign a project PNG/JPEG below
@@ -586,6 +595,78 @@ commands. A stale Material digest rejects instead of overwriting edits. Do not e
 See [Windwake Courier](ULTIMATE_PLATFORMER.md) for optional Gems, recovery and durable saves.
 
 ## 9. Physics and character gameplay
+
+### Plane 2D and your first room
+
+Start with **File > New Project... > Simple 2D** and keep the default Play option.
+Give the copy a new name. Enter Play, click Game and try D and Space. Stop to edit.
+The [illustrated starter lesson](STARTERS.md#simple-2d) shows the course, jump and
+pickup. These are ordinary saved GameObjects, not a separate project format.
+
+1. **Add moving artwork.** Create a root GameObject near the course at (5, 4, 0).
+   In Inspector click **Add Plane 2D**. Leave **Body** at None for this decoration.
+   Select the existing `assets/images/lesson/runner.png` in **Sheet**. To use your
+   own art instead, copy a compatible RGB/RGBA PNG to your project's `assets/images`,
+   then choose **Asset Browser > Project > Refresh** and select it. PNG, JPG and
+   JPEG images must fit 4096 × 4096 and 4 MiB encoded; use PNG for transparency.
+2. **Slice and animate.** For the starter's 224 × 32 sheet set **Cell px** to
+   (32, 32), **Margin / gap** to (0, 0) and **Pixels / unit** to 32. That gives
+   seven one-metre frames before Transform scaling. Try **First frame** 2, **Frames**
+   4, **FPS** 10, **Loop** on. Indices start at zero at the top left and advance
+   right, then down. Open **Window > 2D Studio** and click **Frame selected**.
+   Toggle **Animate** or turn Loop off and **Replay clip**. Try **Flip X**.
+3. **Place the sprite.** Middle-drag to pan, wheel to zoom at the cursor, F over
+   the view to frame. Drag with **Move**, **Rotate** or **Scale**. The orange dot is
+   the pivot. Use the layer list to select obscured art or Alt+click to cycle hits.
+   Higher layer, then higher order, draws later. Use a shared parent to move a group
+   of nonphysical sprites. Turn on **Lock** to protect a background while painting.
+4. **Fix the first gap.** Select **Course**, frame it, choose **Paint** and the
+   first grass tile, and fill the gap at the top of the first platform. Switch
+   from **Art** to **Solid** and click the same cell. With **Collision** on, Undo
+   should remove the new support but leave the grass. Redo, then Play and run
+   across without jumping. Try jumping the next gap and collecting the star.
+5. **Adjust the view and HUD.** On **Camera**, compare **View height** 10 and 12.
+   In **Window > UI Designer** choose **HUD**, pick **Status backdrop**, and move
+   the whole card. Check the result at HD and Tablet sizes. In Play, the existing
+   script follows Runner horizontally; it may replace a manually set camera X.
+6. Stop, Save and reopen the Scene. Check the animation, bridge and HUD again.
+   [Build both targets](PUBLISHING.md#build-both-targets) from the saved declaration.
+   Compare the same crossing in the relocated Windows folder and Web Preview.
+
+**Make another layer.** Add Plane 2D on an unrotated root, assign the tile sheet,
+set the cell size and open **Tile grid**. Enter columns and rows (1–256 each) and
+choose **Convert to tile layer**. The object is the lower-left grid corner. The
+palette shows the first 64 frames at most. **Rectangle** applies on release;
+**Fill** replaces the connected matching cells. **Sample** picks from the current
+channel. **Erase** only changes that channel. Resize preserves shared cells and
+crops the top or right; Undo recovers discarded cells. The tile grid isn't a set
+of hundreds of separate objects.
+
+**Try a passage.** On a fresh Course, count from zero at the bottom left. Paint
+art at column 4, rows 2 through 4, directly in front of the runner. Leave the
+collision channel empty, save and Play: you can walk through it. Stop, paint the
+same three cells **Solid** and try again without jumping. The wall stops the runner.
+Erase only the lower two cells in both channels, leaving the overhead tile.
+Save, reopen and walk underneath. If an invisible barrier remains, turn on the
+collision overlay and check which channel you erased.
+
+**Choose collision deliberately.** Art and collision are independent. A tile can be
+empty, solid, a one-way platform you land on from above, or a nonblocking sensor.
+Turning off **Visible** hides art, not support. A sprite can use Static, Sensor,
+Character or Dynamic. Keep physical owners at the root without a 3D Rigid Body or
+Character Controller. Keep grids unrotated. Box dimensions are full width and height;
+Circle uses X diameter. Shapes center on the Transform and remain axis aligned even
+when the sprite flips or rotates. For two objects to interact, each mask must include
+at least one bit of the other's category. Character and Dynamic sweep and slide;
+they don't simulate mass, torque or spinning rigid-body impacts. Negative gravity
+pulls down, zero suits top-down motion. See [the Lua example](#control-a-sprite).
+
+**If the new picture is missing**, check the image location, frame dimensions,
+margin, spacing and clip range together. First try one frame starting at 0. If the
+new sheet is smaller than the current slice, set **Sheet** to None, change the
+slice, then reassign the image. A tile layer also requires every painted index to
+exist. Check **Enabled**, **Visible**, parent activity and Camera framing. If Play
+rejects the layer, check its root, rotation and any 3D motion components.
 
 ### Collider and body are different
 
@@ -799,7 +880,19 @@ Actions allow 1–8 bindings and a project 1–64 actions. Type/name changes can
 
 In the editor, focus a running **Game** image to supply gameplay input. Text editing, dialogs, lost application focus, minimization, and ownership changes can neutralize it. Release held keys or return a stick to neutral after focus changes. The first click may establish focus rather than perform a gameplay mouse action.
 
-An authored Button with **Input Preferences Launcher** opens the Controls overlay. It changes existing source slots through Rebind, Reset Selected, Reset All, and Close; it does not add actions or change their types/dead zones. Rebinding waits for neutral controls before capturing a replacement. Escape cancels capture or closes the overlay.
+An authored Button with **Input Preferences Launcher** opens the Controls overlay. It changes existing source slots through Rebind, Reset Selected, Reset All, and Close; it does not add actions or change their types. Rebinding waits for neutral controls before capturing a replacement. Escape cancels capture or closes the overlay.
+
+Open **Mix and feel** to adjust the local profile. **Apply** saves the draft, **Back**
+leaves without applying it, and **Defaults** prepares the original values for Apply.
+
+| Setting | Effect |
+| --- | --- |
+| Master, Music, Effects | Percent gain. Master affects all sounds. Music covers looping non-spatial clips; one-shots and spatial sounds use Effects. |
+| Dead zone | Auto keeps each authored gamepad dead zone. A manual percentage overrides it for the player, without editing the Input Actions file. |
+| Look, Invert Y | Scale first-person mouse and stick look relative to the authored sensitivity; reverse the authored vertical direction. |
+| Reduce FX | Suppress first-person view kick. Lua scripts can check `c:reduced_effects()` in API 30 for their own visuals. This does not turn off every animation or particle. |
+
+The binding list and look/dead-zone controls depend on the game's input map and view.
 
 Controls settings persist as local user preferences, separate from authored Input Actions and the package. While the overlay is open, gameplay input is neutral but simulation can continue. It is not an automatic game pause. UI claims its owned controls; do not assume every key is globally disabled merely because one Canvas Button has focus.
 
@@ -936,12 +1029,49 @@ An **Audio Button** is a simple same-object Button/Audio Source bridge. For shar
 
 ## 13. Canvas, menus, and HUDs
 
+### Edit a menu visually
+
+Use **Window > UI Designer** for direct layout work. It needs no model, connection
+or scripts. **AI Designer** is a separate optional assistant for reviewed project
+operations. Lua owns gameplay and runtime menu policy; moving a visual element in
+the editor doesn't change its action or overwrite the script.
+
+For exact sizes, color, action and script edits see
+[UI Designer: make a working pause menu](UI_DESIGNER.md). The following steps
+illustrate how to reposition a built-in settings launcher without changing its action.
+
+1. In a new starter, choose **Title** under **Customize interface**, or on an
+   existing starter enable `show_title` in the **Menu** Script Behaviour.
+   In Edit, open UI Designer and choose the **Menu** Canvas. Choose **Item**
+   for an exact selection. Alt+click cycles overlapping rectangles. Select a
+   single Canvas to preview even a disabled root. **Reveal children** also shows
+   inactive and disabled descendants in this preview, without changing Play.
+2. Pick **Controls** and drag it a little. Its child label travels with it. Drag
+   any corner to resize while the opposite corner stays in place. **Snap** uses
+   four reference units and nearby center, edge and safe-inset guides; hold Shift
+   for free movement. Inset guides do not enforce a device safe area. Resize the
+   separate label if required. Keep enough room for the button text.
+3. Choose **Menu heading**, then **Pin to parent > Top**. This sets both anchors
+   and the pivot, clears the position offset and preserves the current size.
+   Move it down. Compare **HD** and **Tablet**, then **Embed** and **Portrait**.
+   To keep it centered relative to the menu card instead of the top edge, try
+   a center pin with a negative Y offset. Set precise offsets or stretch anchors
+   in Inspector. Check **All active** for overlaps with other Canvases.
+4. Undo a drag, Redo it, save and reopen. Enter Play. Check the new center and
+   edges with a press and release. Try Tab or the D-pad to acquire focus, then
+   arrows or D-pad to select, Enter or Face South to activate and Back to return.
+   A stopped preview doesn't run the menu logic. Check both the initial title
+   and the menu reopened with P.
+
 ### Compose screen-space UI
 
 A **Canvas** establishes a reference resolution and render order. Descendant **Rect Transform** Components resolve screen rectangles; **UI Panel**, **UI Text**, and **UI Image** provide visuals. The ordinary 3D Transform is not the screen-layout editor.
 
-1. Create a root with Canvas; 1280×720 is the sample reference resolution.
-2. Create a child, add Rect Transform, then add one visual.
+1. Create a root and choose **Add CanvasComponent**. Set **Reference Resolution**;
+   1280×720 is the starter default. A Scene supports eight Canvases and 256 UI visuals.
+2. Create a child, then choose **Add RectTransformComponent** and one visual,
+   for example **Add UIPanelComponent**. Add a separate child Rect and UIText
+   for the caption; set its Render Order above the Panel.
 3. Set anchors, pivot, anchored position, size delta, and render order.
 4. Switch to Game view to evaluate placement at the actual image size.
 
@@ -961,16 +1091,37 @@ Images use a required project-local image, tint, and Stretch/AspectFit. Store HU
 2. Add **Button** after those dependencies.
 3. Set **Interactable**, **Action Name**, and hover/pressed/focused/disabled tint multipliers.
 4. Optionally make one eligible Button **Initially Focused** for keyboard/gamepad navigation.
-5. Add one primary action: a **Scene Transition Button Behaviour**, **Input Preferences Launcher**, **Graphics Preferences Launcher**, **Quit Game**, or your same-object Lua callback as appropriate.
+5. Choose a primary action: **Scene Transition Button Behaviour**, **Input Preferences Launcher**,
+   **Graphics Preferences Launcher** or **Quit Game**. Alternatively, handle a normal
+   named action in Lua. The starter's Menu Canvas script handles child button events.
 
-Only one built-in primary system action may be enabled on a Button. Its action identifier is not an Input Action name lookup. A child Text can label a Panel-based Button without becoming a second clickable Button.
+Only one built-in primary system action may be enabled on a Button. Ordinary UI
+action names are separate from Input Actions. A child Text can label a Panel-based
+Button without becoming a second clickable Button. A Graphics launcher needs an
+eligible Button under an active Canvas even at startup. Hide the menu in its script's
+Start callback if needed. If a label looks correct but the click misses, select the
+Button itself, not its label. Check its Rect, active ancestors, enable flags,
+Interactable and other Buttons drawn above it.
 
 Mouse activation uses press/capture/release. Tab or Shift+Tab traverses focus; arrows
 and D-pad navigate. Press and release Enter, Space or Face South to activate. Escape
 and the Canvas Back button cancel UI ownership before host exit. Use **Gamepad Back**
-on the Canvas to choose Face East (default) or Face West. Both sample menus use Face West. A generated
+on the Canvas to choose Face East (default) or Face West. A generated
 settings overlay handles its own cancellation before the underlying menu. Stopped Game
 view is presentation-only: enter Play to test interaction.
+
+### Web touch pads
+
+For the **Simple 2D** starter, enable on-screen controls at creation or set `touch`
+on the Menu script. In UI Designer inspect **Tap controls**. A Web touch that begins
+on an eligible Button named by **Action Name** `Touch.Jump` supplies the existing Jump
+Input Action while held. `Touch.Move` supplies a two-axis pad; `Touch.Move.left`,
+`.right`, `.up` and `.down` select fixed directions. Use exactly the project's action
+names. Put the direction pad under one thumb and jump under the other. These special
+buttons are not ordinary Web menu focus or mouse targets. Keep normal desktop bindings.
+Web can track four action-pad contacts and a separate ordinary UI tap. Test simultaneous
+movement and jump, release outside, cancellation, resize and returning from pause in
+the actual Web game; a responsive desktop preview is not phone validation.
 
 ### Menus, HUD, and results
 
@@ -1081,10 +1232,11 @@ There is no embedded source editor, automatic script generator, `require` module
 ### Script shape and lifecycle
 
 A source chunk returns exactly one table with a supported integer **api_version** and at least one
-recognized function callback. This edition accepts integer versions **1–29**. Use at
+recognized function callback. This edition accepts integer versions **1–30**. Use at
 least API 13 for bounded runtime prefabs, 22 for durable progress, 23 for interaction,
-25 for route sampling, 27–28 for first-person combat observations and 29 for the
-[local controls gate](#local-split-screen). Newer versions inherit earlier supported
+25 for route sampling, 27–28 for first-person combat observations, 29 for the
+[local controls gate](#local-split-screen) and 30 for Plane 2D, binding hints and
+viewport queries. Newer versions inherit earlier supported
 calls. Examples deliberately use the lowest sufficient version.
 
 ```lua
@@ -1196,6 +1348,54 @@ general Lua scale, active-state, Material, hierarchy or Component editor. Use de
 prefabs for supported spawning. UI visibility does not change gameplay activity.
 
 `destroy_self()` or `destroy_object(target)` schedules the complete runtime subtree for destruction. A first target request returns `accepted`; overlapping pending destruction returns `already_pending`. Later callbacks are suppressed for pending objects even though physical removal is deferred. Stop restores the untouched edit world.
+
+### Control a sprite
+
+For a small example in a **Simple 2D** copy, use a **new** root with Plane 2D,
+the runner sheet sliced into 32 × 32 cells, Body **Character**, and Gravity Y
+−23. Give it a starting position above solid ground. Put this API 30 script
+on that new object only. Do not attach it to the existing Runner: the script
+on **Tap controls** already drives that character. Both characters will respond
+to Move and Jump in this exercise; leave space between them.
+
+```lua
+return {
+    api_version = 30,
+    update = function(self, c)
+        local actor = c:get_owner_object()
+        local s = c:plane_state(actor)
+        local x = c:get_axis2d("Move")
+        local jump = s.grounded and c:was_button_pressed("Jump")
+        c:plane_motion(actor, x * 5.5, jump and 11 or nil)
+        if x ~= 0 then self.left = x < 0 end
+        local walking = x ~= 0
+        c:plane_clip(actor, walking and 2 or 0, walking and 4 or 2,
+            walking and 10 or 3, true, self.left == true)
+    end
+}
+```
+
+The velocity is metres per second, not displacement per frame. Supply both axes;
+`nil` preserves the current speed on that axis. For a top-down game, set gravity
+to zero and use both returns of `get_axis2d` as X and Y instead. Run these writes
+in gameplay Update, not Start, the UI callback or a suspended menu.
+
+| API 30 on the callback context | Meaning |
+| --- | --- |
+| `c:plane_motion(actor,vx,vy)` | Dynamic or Character only. Each speed is bounded to ±1024. Setting velocity doesn't guarantee travel. |
+| `c:plane_clip(actor,first,count,fps,loop,flipX)` | Textured sprite, not a tile layer. First frame is zero-based; count 1–4096, speed 0–120 fps. A range, rate or loop change restarts playback; flipping alone doesn't. |
+| `c:plane_state(actor)` | Current `vx`, `vy`, `grounded`, `wall`, atlas `frame`, one-shot `finished`, `contacts` and `exits`. A nonlooping clip holds its final frame. Zero fps freezes it. |
+| `c:plane_query(actor,dx,dy,includeSensors)` | Sweep the sprite shape along a displacement of at most 2048 metres. Returns nil or the nearest hit, including `fraction`. No movement. |
+| `c:get_input_device()`, `c:get_binding_hint("Jump")` | In gameplay Update, read the preferred Gamepad or KeyboardMouse family and the effective display hint (or nil). Recheck after rebinding. |
+| `c:viewport_aspect()` | Last usable gameplay render width divided by height. Falls back to 16/9 before a size is available. Recheck after resize. |
+| `c:has_touch_controls()`, `c:reduced_effects()` | Web touch capability and the player's Reduce FX preference. Neither confirms a gesture or automatically modifies your effects. |
+
+Plane contacts are **not** 3D trigger callbacks. Inspect `s.contacts` for `enter`
+or `stay`, and `s.exits` for `exit`. An entry has `phase`, `sensor`, `normal_x`,
+`normal_y` and, when available, `other`. Check the handle before use. A tile contact
+identifies the layer rather than a tile index. A query returns the same kind of
+contact with phase `query`. See `assets/scripts/runner.lua` for the star pickup,
+separate airborne frame, follow Camera and room reset.
 
 ### Physics events and queries
 
@@ -1448,6 +1648,10 @@ A runtime Scene transition replaces the temporary runtime world, not the open ed
 
 ## 17. Build and distribute a game
 
+For a guided first export, see [Publish your first game](PUBLISHING.md). It includes
+three edits to make on independent game copies, both export targets, a private
+itch.io test and a checklist for updates.
+
 ### Persistent progress and prefab variants (v1.11)
 
 In **Build Settings**, enable and Save the separate **Save Settings** document if your game needs
@@ -1497,7 +1701,7 @@ All runtime transitions must target declared Scenes. References do not create ad
 
 Repository builds need the compatible Release Player/GLEW template. Portable editor distributions carry their own validated template. Do not replace it with a random older Player to bypass a stale-template error.
 
-Moe packages the declared Scenes plus their **dependency closure**: the unique models, supporting buffers/MTLs/textures, reusable Materials, Canvas images, WAVs, scripts, input, and required notices actually needed. It does not copy every project asset. A Lua string does not grant arbitrary runtime file discovery; required resources must be authored through supported references/declarations.
+Moe packages the declared Scenes plus their **dependency closure**: the unique models, supporting buffers/MTLs/textures, reusable Materials, Plane 2D sheets, Canvas images, WAVs, scripts, input, and required notices actually needed. It does not copy every project asset. A Lua string does not grant arbitrary runtime file discovery; required resources must be authored through supported references/declarations.
 
 The output contains the renamed Player executable, adjacent GLEW, `MoeMagicPlayer.json`, `MoeMagicBuildManifest.json`, and required content/notices. Keep that folder intact. Zero-argument launch resolves its adjacent configuration independently of the working directory; relocating the whole folder is supported. Editing the manifest by hand is not a packaging workflow.
 
@@ -1532,8 +1736,10 @@ Archives use standard uncompressed STORE entries for deterministic dependency-fr
 they can be larger than compressed ZIPs. No external archive tool is needed.
 
 Use accelerated desktop Chrome or Edge with WebGL 2 and floating-point render-target support.
-Web does not support mobile/Safari, `file://`, wireframe, arbitrary network asset
-discovery or automatic context restoration. Context loss asks for reload. Gameplay/audio pause when
+The Web target includes [touch input](#web-touch-pads) for projects that author
+controls. It is not a native mobile export or a guarantee for every phone or Safari.
+Web does not support `file://`, wireframe, arbitrary network asset discovery or
+automatic context restoration. Context loss asks for reload. Gameplay/audio pause when
 hidden/unfocused; controller support uses standard browser mappings. Browser settings are scoped
 to the game's origin and URL directory; unavailable storage is reported as session-only.
 Quality options reflect actual browser target support; unsupported startup presets fall back to
@@ -1547,7 +1753,10 @@ cannot grant browser permissions or guarantee support for a particular device.
 
 ## 18. A maintainable game-development workflow
 
-Start with a small vertical slice: one room, one player, one objective, one result, and a working build. Add presentation after the mechanics are understandable. Both tutorials use this order even though the shipped Scenes contain many objects.
+Start with one room, one player, one objective, one result and a working build.
+Add visual and audio feedback as each interaction becomes playable. Use a starter
+to isolate a mechanic; keep a separate complete game copy to study how it fits
+into a larger project.
 
 Keep native Components responsible for mechanics: collision, character motion, health bounds, animation playback, audio, and rendering. Put project policy in Lua/configuration: what counts as food, whether a hazard subtracts score or health, when a level ends, and which sound/HUD responds.
 
@@ -1599,7 +1808,8 @@ When reporting a likely engine issue, include version, project/Scene identity, s
 | --- | --- | --- |
 | Transform | Local placement | Mandatory; cannot remove or duplicate. |
 | Mesh Renderer | Geometry reference, tint, wireframe, Material override | Imported or procedural; no automatic collision. |
-| Camera Component | Perspective game view | Exactly one eligible Primary for Player. |
+| Camera Component | Perspective or orthographic game view | Exactly one eligible Primary for Player. |
+| Plane 2D | Sprite clip or tile grid, XY body, collision and sorting | Project image for art, unrotated root for a grid, no 3D motion on physical roots. |
 | Light / Sky Environment | Illumination/background | One contributing Directional, eight local lights, one Sky. |
 | Collider / Rigid Body | Shape/filter and response | Body requires Collider; Dynamic/Kinematic roots. |
 | Character Controller / Motor | Capsule mechanics and named input | Upright uniform root, no Rigid Body. AutoForward needs a reverse PathGuided camera. |

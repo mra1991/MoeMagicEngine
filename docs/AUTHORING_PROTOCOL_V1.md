@@ -1,11 +1,18 @@
 # Bounded editor authoring protocol 1
 
-**v2.1.0:** Protocol 1, descriptor schema 1, revision 15. There are 61 descriptors,
+**v2.2.0:** Protocol 1, descriptor schema 1, revision 16. There are 62 descriptors,
 80 Editor commands and ten Player commands. Revision 14 added Canvas Back and ordered
-Perception sample positions; revision 15 adds AutoForward and bounded
+Perception sample positions; revision 15 added AutoForward and bounded
 [test pacing and ticket release](AGENT_TEST_SESSION.md). Use live capabilities and the
-current schema export with this build. Scene 58, prefab 51 and Lua API 29 are separate
+current schema export with this build. Scene 59, prefab 52 and Lua API 30 are separate
 version boundaries.
+
+Revision 16 adds Plane2DComponent and CameraComponent.orthographicHeight.
+Use the live descriptor and `component.patch` for a complete candidate. To change
+an atlas and its grid together, include the validated project-relative `imagePath`,
+frame dimensions and dependent fields in the **same** patch. Empty imagePath
+removes just the picture; a collision layer can be invisible. No new write command,
+external path or Player mutation grant. See [2D storage](SCENE_FORMAT.md#version-59--2d-planes).
 
 ## Historical v1.24.0 baseline
 
@@ -462,7 +469,7 @@ state token but has no Scene Undo. `assets.inspect` supplies the current project
 
 PrefabSource permits an incomplete empty Edit assignment, with existing enabled Play requirements.
 FlightImage may clear only on a disabled emitter; enabled emitters require a resolved image and
-same-Canvas target. Resource paths cannot be written through component.patch. CanvasImage and
+same-Canvas target. Except for the explicitly typed Plane image field above, resource paths cannot be written through component.patch. CanvasImage and
 AudioClip retain their required-resource rejection semantics; Material/Script retain optional clears.
 
 ## 5. Descriptor schema 1 and complete coverage

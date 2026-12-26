@@ -1,6 +1,24 @@
 # Editor distribution format and layout
 
-v2.1.0 retains **format 9** with Basic 3D, Windwake Courier (the UltimatePlatformer inventory)
+## Format 10 — v2.2.0
+
+The `templateIds` array is an ordered closed catalog, not optional download instructions.
+It names Basic3D, Simple2D, Simple3D, ThirdPerson3D, FirstPerson3D, Karting3D,
+UltimatePlatformer (Windwake Courier), CinderRelay and LittleTugLongNight.
+Basic 3D is the blank recipe. The other eight use their own reviewed
+`Samples/<id>` inventory. The two New Project surfaces and native publisher read
+the same registered IDs. A source folder with the right name is not sufficient.
+Creation checks the installation and copies only trusted files to an independent
+writable project, including a new save identity. Normal setup includes all nine.
+
+Keep the manifest ≤1 MiB, file count ≤2048, and each listed file ≤256 MiB.
+Packaging also limits the combined sample inventories to 1792 entries. Never patch
+the installed hash list by hand. Reject a duplicate, missing, unregistered or
+traversing identity and incorrect roles.
+
+## Previous catalogs
+
+v2.1.0 retained **format 9** with Basic 3D, Windwake Courier (the UltimatePlatformer inventory)
 and Cinder Relay. Personal [workspaces](WORKSPACE_LAYOUTS.md) are not payload files.
 v1.22 introduced the Cinder slot but left it empty in its public installer. Use the current manifest and exact
 maintained inventories for file counts/hashes. Earlier numbered sections describe historical

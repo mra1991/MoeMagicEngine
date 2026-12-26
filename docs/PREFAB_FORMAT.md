@@ -1,6 +1,10 @@
 # Moe Magic Prefab Format
 
-Current ordinary prefabs write **51** and read **1–51**. Version 51 adds the
+Current ordinary prefabs write **52** and read **1–52**. Version 52 adds the
+[2D plane and orthographic Camera fields](SCENE_FORMAT.md#version-59--2d-planes).
+As in Scenes, animation time and live contacts are not saved. Clones start from
+the authored frame. Keep a physics root unparented when placing a prefab.
+Version 51 adds the
 [AutoForward movement basis](SCENE_FORMAT.md#version-58--autoforward-and-paired-views).
 Older records keep their motor value; they cannot prematurely request this mode.
 The variant wrapper and internal reference remapping are unchanged. Version 50 shares the

@@ -1,6 +1,12 @@
 # Bounded agent gameplay test sessions
 
-**v2.1.0 • protocol 1, capability revision 15.** The same seven commands now support
+**v2.2.0 • protocol 1, capability revision 16.** The Editor has 62 descriptors
+and 80 commands. The three session commands and seven `test.*` commands remain
+the entire Player subset. Scene 59, ordinary prefab 52 and Lua API 30 add Plane 2D
+and orthographic gameplay cameras. No new device injection, runtime setters or
+AI permission. See the [2D recipe](#2d-and-canvas-checks) below.
+
+**v2.1.0 • protocol 1, capability revision 15 (historical).** The same seven commands added
 bounded pacing and explicit receipt retirement. There are still 61 descriptors and 80
 Editor commands. New saves use Scene 58, prefab 51; scripts may opt into API 29. The
 version statements immediately below describe the original v1.24.0 introduction.
@@ -24,12 +30,12 @@ The implemented revision12/61/73 checkpoint remains valid historical evidence, n
 Focused native/browser evidence and its simulation/host limitations are recorded in the
 implementation report and final test report.
 
-**Approved v2.0.1 use, not implemented:** the
-Local Designer plan reuses this
-unchanged bounded testing authority for real-model E01, game tasks and independent installed E02.
+**v2.0.1 Local Designer:** the
+Local Designer plan reused this
+bounded testing authority for project development. Its historical E01 remained partial.
 Local inference is not a deterministic fixture and grants no extra runtime setter or source-root
 admission. Disposable identity/storage, actual captures, release cleanup and host/physical evidence
-distinctions stay authoritative. Planned Scene/prefab/descriptor extensions are separate from these
+distinctions stay authoritative. Scene/prefab/descriptor extensions are separate from these
 unchanged seven test commands. No paid request or owner key-holding is required.
 
 **Released v2.0 addition:** the
@@ -133,7 +139,7 @@ Stop is an emergency end, never blocked by the lease. Editor document writes can
 | Command | Closed operands and result |
 | --- | --- |
 | `test.begin` | `disposable:true`, `expectedContentDigest`, `viewport:{width,height}`. Requires stopped/clean runtime startup, no unresolved document decision or authoring/bake/build job. Starts through normal saved-content/preflight/Play startup, then returns a controlled-idle lease before simulation advances. Returns testId, content/host identity, initial boundary, limits, session-local storage and input-source disclosure. |
-| `test.run` | `testId`, `expectedBoundary`, exactly one of `frames`/`fixedTicks`, `events`, optional `observe`, `captureAt`, `wallTimeoutMs`. Validates the entire schedule before changing any input; returns accepted job ticket, not completion. One active job, no queue chaining. |
+| `test.run` | `testId`, `expectedBoundary`, exactly one of `frames`/`fixedTicks`, `events`, optional `observe`, `captureAt`, `wallTimeoutMs`, `pacing`, `releaseTicket`. Validates the entire schedule before changing any input; returns accepted job ticket, not completion. One active job, no queue chaining. |
 | `test.inspect` | `testId`, optional `ticket`, `collection` = `status`, `objects`, `observations` or `diagnostics`; collection-specific `targets`, `groups`, `after`, `limit`, `cursor` only. Returns current/terminal receipts or bounded copied data. Does not advance time. |
 | `test.cancel` | `testId`, `ticket`. Idempotently cancels that job, neutralizes devices/pending deltas and leaves controlled-idle, with completed counts and reason. It never rolls back already committed gameplay. |
 | `test.capture` | `testId`, `expectedBoundary`. Queues one actual Game-frame render/readback at that idle boundary without simulation; returns an accepted job ticket. `test.inspect` reports the artifact only after render/encoding completes. No arbitrary image or path operand. |
@@ -325,6 +331,42 @@ encoding of the captured pixel buffer. No hand-written image codec, new download
 renderer redesign. Keep WIC/COM out of the Web/shared simulation build. Async encoding holds the
 boundary/reservation until completion or failure; no unbounded stream/video. Raw buffers and GL state
 are released/restored even on failure. A second pending capture/job rejects as busy.
+
+### 2D and Canvas checks
+
+Use the installed **Simple 2D** starter with its default gameplay option, 1280 × 720
+reference UI and unmodified bindings. Work on an explicitly disposable copy.
+The following offsets are zero-based within each job. Recheck mappings and state
+after edits; these inputs are an example for this course, not an engine contract.
+
+1. Begin at 960 × 540, resolve **Runner** and **Camera** via `test.inspect` objects,
+   and run 12 neutral frames. At offset 11 collect both `motion` targets and a PNG.
+   Compare `samples[].targets[].worldPose.position` X and Y in metres; world Y is up.
+2. Run 12 frames with P down at 2 and up at 4. Check the visible pause menu and
+   reduced fixed-tick count. A newly visible menu can have no keyboard focus:
+   for Resume, run 16 frames with Tab down/up at 2/4, Enter down/up at 6/8.
+   Verify ticks resume. Use frame jobs, not fixed tick targets, to navigate overlays.
+3. From that entry, try 224 frames with D down at 2, Space down/up at 32/34
+   and 138/140, then D up at 210. Inspect 60, 130, 168 and 223. Check actual
+   height gain, scrolling, elevated landing and the HUD. Page the object list:
+   **Star** with `Plane2DComponent` should disappear, not the HUD image named Star.
+   R should return `boundary_changed` even though the Scene path is identical;
+   reacquire the new generation and verify the collectible is present again.
+4. A 3D Character observation may be unavailable. It does not describe the Plane's
+   grounded state. `plane_state` contacts, velocity and clip frame belong to API 30
+   project Lua, not another inspection group. Do not inject fake evidence.
+
+For a pointer check, the default **Controls** Button on that pause menu has center
+(480, 288) at 960 × 540. The normalized top-left pointer is about (0.5, 0.53333).
+Send a pointer **inside** before pressing and releasing Mouse Left on separate
+frames. Observe the overlay, Back, and return. Recompute after editing anchors:
+the nearest parent's actual rectangle supplies the anchor and the smaller reference
+scale multiplies the offset. A label over a panel is not a second button.
+
+The agent bridge does **not** generate browser touch events. In a normal Web session
+test two simultaneous controls, leaving the canvas, cancellation, focus loss and
+resize. Distinguish browser emulation from physical touchscreen evidence. Likewise
+compare normal-speed rendered playback separately from accelerated jobs and captures.
 
 ## 6. Cleanup and what simulation cannot prove
 

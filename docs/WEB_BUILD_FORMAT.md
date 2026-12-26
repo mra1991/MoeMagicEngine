@@ -1,5 +1,19 @@
 # Web Player and export
 
+## Gameplay touch controls (v2.2.0)
+
+Use a Canvas Button with an action such as `Touch.Move`, `Touch.Move.left` or
+`Touch.Jump`. After the prefix, the name must identify an existing input action.
+For direction use a final lowercase left/right/up/down. A free stick uses its
+clipped rectangle with centre dead zone and normalized outer rim. Each gameplay
+finger owns its control from touch-down until release, cancellation or loss of
+authority. Layout and input use the same clipped Canvas rectangles. Single-pointer
+menus remain separate. Hide the controls on desktop and outside play. See the
+[rescue game](user-guide/LITTLE_TUG_LONG_NIGHT.md). This is not native mobile
+distribution. Split views and captured first-person look exclude the touch deck.
+
+## First-person input
+
 For a first-person game, click the game canvas after Start. Escape releases the cursor; a
 fresh click resumes look. Embedded hosts must permit pointer lock for mouse gameplay. A
 focused canvas or working menu alone is not evidence of a lock grant. If the resume prompt
@@ -20,7 +34,7 @@ browser gameplay fork or runtime file discovery. The shared publisher includes d
 bytes and their recursive resources/scripts/provenance, reparses the staged graph and rejects
 unsupported/over-budget actors before publication. Unrelated prefabs remain excluded. Web manifest
 1, archive structure, preview and strict immutable verification are unchanged; `index.html` remains
-the host-mutable wrapper. Current Scene47/prefab41/API23 do not advance these Web package formats.
+the host-mutable wrapper. At v1.12.0, Scene47/prefab41/API23 did not advance these Web package formats.
 
 ## v1.0.1 archive publication
 
@@ -88,7 +102,7 @@ editor, SDK, source project metadata, undeclared Scene, library shelf or validat
 Windows Player configuration **4** is the sole ordered included/startup Scene authority, with
 the separate save-settings identity introduced in v1.11.0.
 Windows Build Manifest **2**, Build Settings **1** and Project **1** remain unchanged.
-Current v1.12.0 supports Scene **47**, ordinary prefab **41**, variant **1** and Lua API **23**.
+At v1.12.0, the runtime supported Scene **47**, ordinary prefab **41**, variant **1** and Lua API **23**.
 
 `MoeMagicWebBuildManifest` **1** has exact fields `format`, `version`, `engineVersion`, `target`
 (`web-experimental`), `runtime` (`emscripten-6.0.10-webgl2`), `files`. Records are strictly sorted by

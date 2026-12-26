@@ -21,7 +21,7 @@ Run setup, read the free proprietary license, then launch the normal Start Menu/
 shortcut. For upgrades, keep the existing normal destination; setup replaces application files,
 updates Installed apps and shortcuts, and preserves external projects/settings/saves. About and
 installed-app metadata should match the version on the release page. Create a writable
-Basic 3D project or a copy of one of the two game templates outside
+project from Blank / Basic 3D, one of the five starters or a complete game outside
 the installation. Use Help > User Manual for the offline reference and tutorials.
 Asset Browser > Shared Library searches the selected library; Plan Add to Project > Add to Project
 copies the selected dependency/notices closure without overwriting existing bundles. SourceAudio OGGs require WAV
@@ -39,10 +39,11 @@ Third-party assets retain their own licenses; CC0 remains CC0.
 
 ## Current scope and limits
 
-The v2.1.0 package (distribution format 9) includes the compiled Web template, native preview,
-license, manuals, Basic 3D, Windwake Courier, Cinder Relay and curated Shared Library.
-It writes Scene 58 and prefab 51 and supports Lua APIs 1–29. No AI service is needed.
-Ollama and model weights are optional external installations. Both sample projects are independent, with no shared-library lookup or implicit project fallback.
+The v2.2.0 package (distribution format 10) includes the compiled Web template, native preview,
+license, manuals, Blank / Basic 3D, [five starters](user-guide/STARTERS.md), Windwake Courier,
+Cinder Relay, Little Tug, Long Night and the curated Shared Library.
+It writes Scene 59 and prefab 52 and supports Lua APIs 1–30. No AI service is needed.
+Ollama and model weights are optional external installations. All template projects are independent, with no shared-library lookup or implicit project fallback.
 About includes **Support Moe Magic on Patreon**, opening the owner-confirmed
 https://patreon.com/MoeMagicEngine through the same safe handler as GitHub.
 
@@ -54,7 +55,7 @@ folder or manually edit/repack output. If only ZIP creation fails, the folder re
 **Retry ZIP** revalidates that output. See the [Web workflow and limits](WEB_BUILD_FORMAT.md).
 The owner confirmed actual hosted acceptance in Chrome and Incognito for the v1.0.1 publication at
 https://mra1991.itch.io/ultimate-platformer-coin-run; local archive checks were not substituted.
-That upload is historical evidence, not a test of either current ZIP.
-Create fresh installed samples for current content. The v2.1.0 report
-distinguishes local package checks from hosted or independent clean-machine verification.
-For installation and first steps, see Getting Started.
+That upload is historical evidence, not a test of any current ZIP.
+Create fresh installed samples for current content. Local checks do not establish hosted
+behavior or compatibility on an independent clean machine.
+For installation and first steps, see [Getting Started](../GETTING_STARTED.md).

@@ -1,12 +1,16 @@
 # Moe Magic Project Descriptor
 
-## Current project ownership — v2.1.0
+## Current project ownership — v2.2.0
 
 Project 1 and Build Settings 1 remain unchanged. Windwake Courier keeps the former
 Ultimate Platformer folder, source UUID and historical Scene paths. New Project assigns
 fresh identities to independent writable copies. Windwake slot schema 4 migrates older
 progress without erasing awards. Cinder Relay now persists solo mission progress;
-local rounds never use that slot. Scene 58 and prefab 51 are independent of the project
+local rounds never use that slot. Little Tug retains rescue records in its own slot 1.
+New Project keeps Blank / Basic 3D alongside five playable starters and three complete
+games. Installed sources are immutable. Choose a new writable directory; copy a whole
+existing project to preserve its identity instead of generating a new project on top of it.
+Scene 59 and prefab 52 are independent of the project
 wrapper. Authoring grants and custom workspace layouts live outside project data.
 
 ## Historical v2.0.1 boundary

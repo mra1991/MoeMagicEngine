@@ -1,10 +1,48 @@
-# Published release notes through v2.1.0
+# Published release notes through v2.2.0
 
-The v2.1.0 delivery follows the 22 releases archived before this round's cleanup.
-They describe those versions, not the current installation or its requirements. The
-[releases page](https://github.com/mra1991/MoeMagicEngine/releases) holds downloads for
+These entries describe their own versions, not necessarily the current installation.
+The [releases page](https://github.com/mra1991/MoeMagicEngine/releases) holds downloads for
 selected milestones; older notes do not promise continued availability of their installers.
 Markdown inside each entry is preserved as text.
+
+<a name="release-v2-2-0"></a>
+
+## Moe Magic Engine v2.2.0 — 2D, Starters and Three Games
+
+2026-12-26 · v2.2.0
+
+```text
+# Moe Magic Engine v2.2.0 — 2D, Starters and Three Games
+
+Make a small platformer in **Simple 2D**. Select Course, fill a gap with grass in **Window → 2D Studio**, paint its collision separately and try walking across. In **Window → UI Designer**, move the pause button, change its label and check the hit area at a second aspect ratio. The [starter lessons](https://github.com/mra1991/MoeMagicEngine/blob/main/docs/user-guide/STARTERS.md) walk through the edits.
+
+## What's new
+
+- Five editable starters: Simple 2D, Simple 3D, Third Person 3D, First Person 3D and Karting 3D. Keep **Blank / Basic 3D** for an empty start.
+- An orthographic game camera, layered tiles, sprite sheets and animation, and fixed-step 2D bodies, contacts and triggers. Game logic stays in the project.
+- **Little Tug, Long Night**: answer distress calls and guide a tow through nine harbor crossings. Your boats follow your wake, so give the last one room on turns.
+- **Windwake Courier**: breakable crates throw chips as they break, rivals challenge the racing line and the three pursuits put different pressure on the courier.
+- **Cinder Relay**: guards investigate sightings and gunfire, coordinate and change firing positions. Try an alternate approach to each of the three missions or play Concourse in local split screen.
+
+## Install or upgrade
+
+`MoeMagicEngine-2.2.0-Setup.exe` · 96,433,353 bytes (91.97 MiB) · SHA-256
+`363049ab40ba6724054f26ffa183f3c94b33aa2b42d7bacd03c89059c245fa21`
+
+Use the Windows x64 installer and matching SHA-256 file below. Close the editor and games and reuse your current installation folder. A driver with OpenGL 3.3 support is required. The installer is unsigned; comparing its checksum identifies the file, not the publisher. Keep your security protections enabled.
+
+Setup retires an unchanged `boulder_visual.lua` left in the installed Ultimate Platformer template by older releases. If an edited copy prevents startup, preserve your changes by moving that file out of the installation, then relaunch. Do not change your personal projects.
+
+Existing projects do not become new sample versions during an upgrade. Use **New Project** to make a separate copy. Back up older projects before saving: this version writes Scene 59 and prefab 52 and supports Lua APIs through 30.
+
+For Windows games keep the whole export folder. For Web, test with Preview and upload the generated HTML5 ZIP unchanged. Web export is experimental. Use landscape for touch controls. Browser storage, audio, gamepads, fullscreen and pointer lock depend on the device, browser and host permissions.
+
+Editing and publishing require no AI account. Local AI Designer uses a separately installed runtime and model. No model or paid service is included.
+
+[User manual](https://github.com/mra1991/MoeMagicEngine/blob/main/docs/user-guide/USER_MANUAL.md) · [License](https://github.com/mra1991/MoeMagicEngine/blob/main/LICENSE.txt)
+
+Mohammadreza Abolhassani · Moe Magic Games
+```
 
 <a name="release-v2-1-0"></a>
 

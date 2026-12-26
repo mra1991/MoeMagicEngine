@@ -2,7 +2,7 @@
 
 Physics Constraint and Ragdoll are ordinary authored Components on Windows and Web.
 Originally introduced with Scene45/prefab39/API20, they now save under
-[Scene 58](SCENE_FORMAT.md) and [prefab 51](PREFAB_FORMAT.md) without a new solver.
+[Scene 59](SCENE_FORMAT.md) and [prefab 52](PREFAB_FORMAT.md) without a new solver.
 The v1.9 report records introduction; the v1.22/v1.23 final reports record accepted combat/impulse
 and mission evidence. Their historical pending implementation notes do not reopen those gates.
 
