@@ -1,13 +1,66 @@
 # Moe Magic Scene Format
 
 Moe Magic Engine scene files are UTF-8 JSON stored beneath `assets/scenes/`. The current save format
-is version 59 with marker `MoeMagicScene`; the current loader accepts versions 1 through 59 and rejects
+is version 60 with marker `MoeMagicScene`; the current loader accepts versions 1 through 60 and rejects
 malformed or future versions rather than guessing. The engine uses the official modular
 nlohmann/json 3.12.0 distribution.
 
 v1.23 retains Scene56. Optional validated Save As `displayName` publishes the existing
 `sceneName` header atomically with content; it adds no field or migration. The Outpost mission
 and native menu descriptors compose these existing records.
+
+## Version 60 — optional graphics records
+
+Scene 60 and [ordinary prefab 53](PREFAB_FORMAT.md) add three optional records.
+Earlier versions reject these keys. Without them, cameras use Classic, planes
+stay unlit and particles emit only on events. Loading does not rewrite files.
+Saving omits default records; history stores authored values, not simulation
+clocks, live particles, preview comparisons or render targets.
+
+**CameraComponent.profile** is a value, not a link. If present, it requires
+`version: 1`, `enabled` (true), `reducedEffects` (false), `focusGroup` (0 off,
+1–7 for matching surfaces), `look` (Classic, Daylight, Golden, Fantasy,
+Industrial, Harbor or Noir), `toneMap` (Inherit, Reinhard, Neutral or Filmic)
+and all these controls, before preset adjustments:
+
+| Controls | Default | Range |
+| --- | --- | --- |
+| `exposure` | 0 | −5…5 stops |
+| `contrast`, `saturation`, `bloomGain` | 1 | 0…2 |
+| `temperature`, `tint`, `shadows`, `midtones`, `highlights` | 0 | −1…1 |
+| `vignette`, `grain`, `sharpen`, `haze`, `softness`, `ink` | 0 | 0…1 |
+| `skyFill`, `wind` | 0 | 0…2 |
+
+The profile can also store [`tonalGrade`](POST_AND_LOOKS.md#persistence-notes)
+and `atmosphere`. Each is a complete version-1 object when present. Atmosphere
+defaults to `enabled: false`, `airHour` 14, `airStars` 0.75, `airClouds` 0.28,
+`airFalloff` 0.08, `airCurve` 1, `airScatter` 0.45, and zero for `airRate`,
+`airYaw`, `airRain`, `airSnow`, `airDust`, `airNear` and `airGround`.
+`airStart` and `airDuration` default to zero seconds (no authored crossfade).
+`airToHour`, `airToClouds`, `airToRain` and `airToSnow` default to 14, 0.28,
+0 and 0. Both `zoneA` and `zoneB` require `enabled` (false), `center` (origin),
+`halfSize` (5 m per axis), `feather` (3 m), `stops`, `warmth`, `density`
+(all zero) and `shelter` (1). The Camera eye determines coverage; B blends
+over A. [Lua weather changes](SCRIPTING_API.md#api-31--weather-and-physical-impacts-v230)
+affect the running copy only.
+
+**Plane2DComponent.surface** is a sparse set of sprite and tile controls,
+not a Material path. Defaults: `lit` false, `lightMask` 7 (Directional 1,
+Point 2, Spot 4), `normalStrength` 1, `emission`, `contactShadow`, `wind`
+and `focusGroup` zero, `parallax` 1. Only non-colliding backdrops with body
+None can change parallax. Water defaults to `water` false, `waveScale` 2 m,
+`waveSpeed` 0.35 m/s, `waveDirection` 0° (right, positive counterclockwise),
+`reflectivity` 0.5 and `foam` 0.4. These controls do not move colliders.
+
+**ParticleBurstComponent.effect** is sparse too. `rate` (0–128 particles/s)
+defaults to zero and is separate from the event count. `area` (box dimensions
+in metres), `direction` (zero means up; impacts prefer the hit normal) and
+`wind` (m/s) default to zero triples. `frequency`, `velocityEnd` and `cycles`
+default to 1; `turbulence`, `colorCurve`, `sizeCurve`, `spin` (rad/s) and
+`softDistance` (metres) to zero; `additive` to false. Integer `sheet` 0–8
+selects Soft disc (default), Cloud, Flame, Flash, Spark, Splinter, Ring,
+Rain or Snow. Up to 256 ambient particles share the 512-live budget with
+event bursts; the limits do not multiply per Camera.
 
 ## Version 59 — 2D planes
 
@@ -526,7 +579,7 @@ Current samples no longer author legacy collection-policy Components; older reco
 readable through explicit deprecated compatibility. Existing Script properties carry score,
 lifetime, group references, routes and sound mappings; Canvas data carries HUD/results. Runtime
 values do not serialize. Inspector Planar Motor keeps the `PotPlayerBehaviour` token and mechanics.
-See [SCRIPTING_API.md](SCRIPTING_API.md) for current API 15 and retained API 1–14 contracts.
+See [SCRIPTING_API.md](SCRIPTING_API.md) for current API 31 and retained API 1–30 contracts.
 
 ## Current post-v0.12.1 authored additions
 
@@ -975,11 +1028,14 @@ preserve-world disabled.
 `materialPath`. A procedural
 record additionally contains `primitiveType` and every validated `primitiveParameters` field; an
 imported record instead contains one nonempty normalized project-relative `modelPath` ending in
-`.obj` or supported static/one-skin animated `.gltf`. An empty `materialPath` retains the Model
-section Material; a nonempty path overrides every section in static and skinned color passes while
-remaining irrelevant to bounds, picking, and shadow depth. See `docs/MATERIAL_FORMAT.md`.
-`LightComponent` contains `enabled`, RGB `color`, `intensity`,
-`ambientStrength`, and `lightingEnabled`. Generated Models, Materials, Mesh buffers, textures,
+`.obj`, supported static/one-skin animated `.gltf` or bounded static/skeletal `.fbx`.
+An empty `materialPath` retains the Model section Materials; one path overrides
+every section. [Material 5](MATERIAL_FORMAT.md) stores maps and finishes outside
+the Scene. Cutout coverage affects shadow depth; AlphaBlend does not cast.
+Neither changes picking or bounds.
+`LightComponent` retains `enabled`, `lightType`, RGB `color`, `intensity`,
+`ambientStrength`, `range`, `innerConeAngleDegrees`, `outerConeAngleDegrees`,
+`lightingEnabled` and `castsShadows`. Generated Models, Materials, Mesh buffers, textures,
 pointers, OpenGL handles, shaders, and ImGui state are never serialized; Application reconstructs
 them through existing caches.
 
@@ -1037,14 +1093,14 @@ authored Particle Burst data; version 34 appends the field-free Graphics Prefere
 version 35 appends the optional path-only Script Behaviour; version 36 appends its required ordered
 typed property list; version 37 adds the optional Scene-local GameObject property value;
 version 38 adds Prefab Spawner; version 39 adds the three interaction Components; version 40 adds
-Respawnable, Checkpoint, Objective Counter and Conditional Reward. Version 41 adds paths/follow Cameras and Motor basis fields. Version 42 adds vehicles, target orientation and the receiver-mask spelling. Current saves emit version 56; later additions are detailed above.
+Respawnable, Checkpoint, Objective Counter and Conditional Reward. Version 41 adds paths/follow Cameras and Motor basis fields. Version 42 adds vehicles, target orientation and the receiver-mask spelling. Current saves emit version 60; later additions are detailed above.
 All accepted versions retain the same file-local
 ID remapping, hierarchy restoration, Camera, Transform, MeshRenderer, and LightComponent contracts.
 
 Optional Component absence is ordinary current-version state. Removing a Component in the editor causes
 the next Save to omit that Component object; Undo reinserts its detached configuration at the exact
-original runtime position. Current Scene50 emits canonical type order and does not persist
-arbitrary optional-Component insertion order; ordinary prefab44 separately records
+original runtime position. Current Scene 60 emits canonical type order and does not persist
+arbitrary optional-Component insertion order; ordinary prefab 53 separately records
 exact authored order. Changing this Scene contract requires a future explicit version bump.
 Transform remains the mandatory embedded `transform` object and is never part of optional Component
 mutation. Editor command history and logical target remaps are session-only and never serialized.

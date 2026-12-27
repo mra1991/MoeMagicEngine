@@ -1,6 +1,15 @@
 # Moe Magic Prefab Format
 
-Current ordinary prefabs write **52** and read **1–52**. Version 52 adds the
+Current ordinary prefabs write **53** and read **1–53**. Version 53 shares
+[Scene 60's optional graphics records](SCENE_FORMAT.md#version-60--optional-graphics-records):
+`CameraComponent.profile`, `Plane2DComponent.surface` and `ParticleBurstComponent.effect`.
+Omitting them keeps Classic, unlit planes and event-only bursts. Earlier
+versions cannot contain them. Capture and history keep the authored settings,
+not runtime weather transitions or live particles. Variant format 1 is
+unchanged: use individual exposed plane and particle property names, not
+nested JSON paths or a replacement Camera profile.
+
+Version 52 adds the
 [2D plane and orthographic Camera fields](SCENE_FORMAT.md#version-59--2d-planes).
 As in Scenes, animation time and live contacts are not saved. Clones start from
 the authored frame. Keep a physics root unparented when placing a prefab.
@@ -580,8 +589,10 @@ Procedural MeshRenderer state contains its primitive type, complete validated pa
 wireframe, enabled flag, and optional Material identity. Imported renderers contain one normalized
 project-relative `.obj`, supported static/one-skin animated `.gltf`, or bounded static/skeletal
 `.fbx` path plus that same optional
-Material identity. The override applies to every Model section in color rendering but does not
-change depth, picking, bounds, collision, or animation data.
+Material identity. The [Material](MATERIAL_FORMAT.md) is an external asset
+(writer 5, readers 1–5), not copied into the prefab. A nonempty override
+applies to every Model section. Cutout alpha affects shadow depth; AlphaBlend
+does not cast. Picking, bounds, collision and animation are unchanged.
 Instantiation additionally applies the existing canonical containment gate beneath `assets/models`
 and rejects the complete operation when the model or a required resource cannot be restored.
 
@@ -600,4 +611,4 @@ Instantiation creates ordinary independent Scene objects with fresh runtime IDs,
 hierarchy/order/values, the stored root local Transform, and no parent. Existing instances never
 change when the source file changes or disappears. Undo removes the instance subtree; Redo uses the
 command's in-memory snapshot and never rereads this file. Saving a Scene containing instances
-writes ordinary current-version Scene50 objects and references, with no prefab source link.
+writes ordinary Scene 60 objects and references, with no prefab source link.

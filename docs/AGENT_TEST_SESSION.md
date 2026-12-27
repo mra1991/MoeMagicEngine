@@ -1,6 +1,13 @@
 # Bounded agent gameplay test sessions
 
-**v2.2.0 • protocol 1, capability revision 16.** The Editor has 62 descriptors
+**v2.3.0 • protocol 1, capability revision 17.** The Editor has 62 descriptors
+and 80 commands. The Player still has only three session commands and the
+seven `test.*` commands. Scene 60, ordinary prefab 53, Material 5 and Lua API 31
+expand graphics authoring, not test authority. There is no model-initiated
+desktop capture, grade override or extra mutating Player channel.
+See [graphics comparisons](#graphics-comparisons).
+
+**v2.2.0 • protocol 1, capability revision 16 (historical).** The Editor has 62 descriptors
 and 80 commands. The three session commands and seven `test.*` commands remain
 the entire Player subset. Scene 59, ordinary prefab 52 and Lua API 30 add Plane 2D
 and orthographic gameplay cameras. No new device injection, runtime setters or
@@ -162,8 +169,10 @@ executing native frame is not preemptible, and a slow return records overrun rat
 hard-real-time compliance.
 
 Retain at most8 terminal jobs/capture receipts and8 PNG artifacts, max4MiB each/32MiB total, plus
-one viewport-sized readback/encoding scratch set. Retained non-image samples/receipts have a2MiB
-per-job and16MiB aggregate ceiling. Reject new evidence reservations at capacity, never evict a referenced
+one viewport-sized readback/encoding scratch set. Read `limits.receiptBytes` (900 KiB).
+Observation reservations must fit that budget less 32 KiB of envelope headroom.
+For example, eight targets with motion, combat and progress reserve 218 KiB per
+sample: request three such samples, not four. Reject new evidence reservations at capacity, never evict a referenced
 artifact during encoding/read or silently downscale. Artifacts/receipts remain readable after
 test.end until session close/new test/explicit documented expiry; no files are written by capture.
 For a longer route, copy the oldest terminal receipt before supplying its ticket as
@@ -331,6 +340,37 @@ encoding of the captured pixel buffer. No hand-written image codec, new download
 renderer redesign. Keep WIC/COM out of the Web/shared simulation build. Async encoding holds the
 boundary/reservation until completion or failure; no unbounded stream/video. Raw buffers and GL state
 are released/restored even on failure. A second pending capture/job rejects as busy.
+
+### Graphics comparisons
+
+1. Record the build, host, graphics settings, content digest, dimensions, camera
+   pose, input schedule and actual boundary. Use the same packaged content for a
+   repeatability control, or name the precise authored difference and keep
+   **both** digests for an art comparison. Publish each variant normally outside
+   the project. Do not alter assets or a manifest under an active lease.
+2. For a transient, combine `observe` and `captureAt` at the same zero-based
+   post-update offset. Check the terminal receipt and committed frame, then read
+   that artifact and verify its byte length and SHA-256. A transition can stop a
+   job before the requested offset. Do not substitute a later frame. For a still,
+   `test.capture` at an idle boundary advances the render serial, not gameplay.
+3. For a static firearm contact inspect `combat.targets[i].firearm.lastShot`.
+   Require a fresh revision and compare `actualHit.object` to a current runtime
+   reference. The eye and muzzle traces can differ. Only use `actualHit.normal`
+   when `hasNormal` is true and `initialOverlap` false. A blocked contact is
+   not accepted damage, a particle count or evidence of sound. See the
+   [Cinder examples](user-guide/CINDER_RELAY.md#follow-a-shot).
+4. In split play a PNG is the **composed** image. Check both HUDs, aim points and
+   the center seam. For a leakage control, change just one Camera's look in a
+   separate test copy and compare the untouched half pixel for pixel at matching
+   boundaries. Do not treat a world effect visible to both players as overlay
+   leakage. Use ordinary-speed playback for motion, and time uncaptured runs
+   separately; readback and PNG encoding add work.
+
+The [Local Designer meter](AI_DESIGNER.md#see-the-difference-without-sharing-pixels)
+is a separate user action on the stopped, single-camera Editor Game view. It
+does not use this lease, retrieve artifacts or send an image. Context permission,
+permission for disposable testing and permission to share a specifically chosen
+image are distinct. Text-only feedback is not an inspection of captured pixels.
 
 ### 2D and Canvas checks
 

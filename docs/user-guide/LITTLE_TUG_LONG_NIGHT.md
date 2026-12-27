@@ -47,7 +47,11 @@ The other eight routes keep their original rules.
 3. Switch to **Art** and **Paint**. Hover the palette for tile numbers. Finish
    the stump with tiles 17 at (15, 3) and 11 at (16, 3). Finish the new island
    edge with tiles 20 at (17, 6) and 17 at (17, 7). Select **Wharf lights** and
-   erase its artwork over the same opening. Leave the **Water** layer intact.
+   erase its artwork over the same opening.
+4. Select **Water**. Paint tile 0 in the empty cells of the opening, leaving
+   the corner that already has water alone. Do not add collision to this layer.
+   Blank water cells mark dry land for the foam. If you see a hole or a line of
+   foam across the new channel, check the Water artwork before changing Solid.
 
 ### 2. Swap the boats
 

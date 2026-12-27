@@ -1,5 +1,52 @@
 # Project-scoped sample-game development
 
+## Current graphics workflow · v2.3.0
+
+Start with a writable **New Project** copy. Blank / Basic 3D and the five
+starters offer **Choose a starting look**. **Target** suggests an **Art
+budget** for the initial Scene: Balanced for Windows desktop, Performance
+for integrated graphics or Web / mobile. You can change the suggestion,
+select lighting and Camera independently or choose **Use original template
+look**. The swatches and values preview settings, not a rendered frame.
+They do not choose the build platform or write player preferences. The
+three complete games keep their authored looks.
+
+For a small edit, use **Game** while stopped and select the rendering
+Camera. In **Look and post**, **Pin A**, then change one control. Compare
+the same view before and after; check Play for movement, timed lighting and
+zones. The Camera owns a copy of the settings; a saved look in the project
+library is not a live dependency. In contrast, saving a shared Material
+affects all its users. Use **Save As** and assign the new Material before
+changing just one object. See [Graphics workshop](GRAPHICS_WORKSHOP.md),
+[Camera looks and post](POST_AND_LOOKS.md) and [Material format](MATERIAL_FORMAT.md).
+
+### Three game studies
+
+- [Windwake Courier](user-guide/ULTIMATE_PLATFORMER.md): compare a dry
+  platform and a moving water surface from the follow Camera. Separate a
+  visual wave or spray from the collision or script that makes water a
+  hazard. Check the route, gates and landing cues with bloom off.
+- [Cinder Relay](user-guide/CINDER_RELAY.md): compare weapon highlights and
+  enemy silhouettes against a bright opening and a dark interior. In local
+  versus, edit one Camera at a time. Compare each side's exposure and HUD
+  independently; a shared Material change is not a per-view grade.
+- [Little Tug, Long Night](user-guide/LITTLE_TUG_LONG_NIGHT.md): compare
+  the lit harbor and the unlit indicators. Edit water appearance independently
+  of the breakwater's solid cells. Check the 1.04 m follower through the bend,
+  not just the tug. Keep the rope, berth and distress signal readable with
+  glow disabled and motion reduced.
+
+Save, reopen and try the **same** section in the Windows and Web builds.
+Check effective targets in Renderer Diagnostics and use the game's Graphics
+panel where provided. Preset changes retain player overrides; **Fine Tune >
+Reset**, then **Apply**, restores the preset values. See [input and graphics
+preferences](INPUT_PREFERENCES_FORMAT.md). Test authored visibility and cost
+at normal speed; accelerated progression is not frame-rate or audio evidence.
+
+The versioned entries below describe earlier development rounds. In
+particular, the v2.0.1 Local Designer-only production rule is historical,
+not a requirement to use a model for ordinary project edits.
+
 ## v2.2.0 • 2D, Starters and Three Games
 
 [Start small](user-guide/STARTERS.md), [edit a HUD](user-guide/UI_DESIGNER.md)

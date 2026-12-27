@@ -1,6 +1,6 @@
 # Moe Magic Engine user documentation
 
-**v2.2.0 • Windows x64 editor • Windows and Web games**
+**v2.3.0 • Windows x64 editor • Windows and Web games**
 
 Try **New Project... > Simple 2D** in the launcher or the File menu. Give it a new
 folder outside the installation. Press Play, click Game and use A, D and Space to
@@ -11,6 +11,7 @@ The editor, games and exports work offline without an AI service.
 | --- | --- |
 | [Getting started](../../GETTING_STARTED.md) | Install, create a copy and learn how to move between Play and Edit. |
 | [Five playable starters](STARTERS.md) | Pick a first lesson: sprite platformer, 3D switch, third-person jumps, first-person room or kart. Blank / Basic 3D is also available. |
+| [Graphics workshop](../GRAPHICS_WORKSHOP.md) | Turn a flat panel into worn metal, stage a sunset, light a harbor or tune a Web build. Nine short lessons, no shader code. |
 | [UI Designer](UI_DESIGNER.md) | Resize, recolor and rebind a pause button. Compare two aspect ratios and test the hit area. |
 | [Publishing](PUBLISHING.md) | Change a complete game, build Windows and Web versions and prepare a private itch.io test. |
 | [Complete User Manual](USER_MANUAL.md) | Install, make a project, edit a Scene, learn Lua, then publish a Windows folder or Web ZIP. |

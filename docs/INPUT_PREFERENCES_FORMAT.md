@@ -1,11 +1,11 @@
-# Input Preferences Format
+# Input and graphics preference formats
 
-Moe Magic Engine v0.6.8 stores optional player-local rebinding deltas as strict UTF-8 JSON. The
+Input preferences store optional player-local rebinding deltas as strict UTF-8 JSON. The
 authored `MoeMagicInputActions` format-3 asset remains the immutable base and is never rewritten by
 runtime controls. A preferences file is at most 262,144 bytes, has no BOM, uses two-space JSON
 indentation, and ends with one newline.
 
-## Current: format 2 (v2.2.0)
+## Current input format: 2
 
 The existing four fields are retained, with version 2 and one additional required
 `tuning` object. Use integer `lookPercent` (25–250), `deadZonePercent` (−1 to
@@ -15,6 +15,14 @@ The music bus applies to looping nonspatial tracks; one-shots use effects.
 Unknown fields and invalid ranges fail loading. A format-1 profile reads with
 default tuning, and writes format 2 on a successful commit. Display modes are
 a separate graphics preference, not fields in this file.
+
+The tuning defaults are 100 percent for look and all three mix levels,
+−1 for dead zone and false for both flags. The dead zone applies to the
+effective gamepad axes and sticks **after** matching the authored binding
+fingerprints. It does not change the base map. **Reduce FX** suppresses
+first-person view kick, reduces ambient particle emission and moderates
+impact effects. Lua can respond via `c:reduced_effects()`. It does not set
+the [Camera look](POST_AND_LOOKS.md) or the Graphics motion override.
 
 ## Format 1
 
@@ -39,8 +47,9 @@ exact finite dead zone. The closed slot vocabulary is `Key`, `Negative`, `Positi
 `replacement` has exactly `device` and `code`. Digital slots accept every released Keyboard key
 except Escape, all eight Mouse buttons, and all released standard-Gamepad buttons. `Axis` accepts
 only a complete standard-Gamepad scalar axis; `Stick` accepts only a complete standard-Gamepad
-stick. Runtime preferences cannot add/delete/reorder actions or bindings and cannot edit dead
-zones, processors, or inversion.
+stick. Binding overrides cannot add/delete/reorder actions or bindings, edit
+processors, or change a binding's authored dead zone or inversion. The separate
+format-2 tuning values apply across the effective controls.
 
 Canonical output orders overrides by authored action order, binding order, then slot order. A
 generated document is reparsed before storage. Matching base digests require every override to
@@ -78,3 +87,76 @@ override document; it does not recursively delete a profile directory.
 
 Build Game packages the exact authored Input Action bytes and never copies this file or its profile
 directories. Relocating a package does not change its profile identity.
+
+## Graphics preferences
+
+The Windows Player normally stores `graphics-preferences.json` under
+`%LOCALAPPDATA%/MoeMagicEngine/GraphicsPreferences/Player/<digest>/`.
+This is **not** the input digest. Hash just the length-framed UTF-8 domain
+`MoeMagicGraphicsPreferencesProfileV1` and validated game name using the
+same eight-byte big-endian length convention and lowercase SHA-256. Moving a
+game or changing its startup Scene does not rekey its graphics settings.
+Editor viewport choices are not a Player preference file. A separately
+selected Windows Player profile uses its own storage root; disposable test
+leases are not evidence of the owner's persisted settings.
+
+Graphics data is strict UTF-8 JSON, at most 4,096 bytes, no BOM or duplicate
+members. The writer uses two-space indentation and a final newline. The
+document is closed; exact keys depend on the chosen representation:
+
+| Version | Fields written |
+| --- | --- |
+| 1 | `format`, `version`, `preset`. Desktop display, no custom overrides. |
+| 2 | Also `display`. Used for a non-desktop window without overrides. |
+| 3 | Also `display` and the complete `overrides` object. Used for any non-default override, including on Desktop. |
+
+The format name is `MoeMagicGraphicsPreferences`. Presets are
+`Performance`, `Balanced`, `Quality`. Display tokens are `Desktop`
+(fullscreen desktop), `Window540`, `Window720`, `Window900`, `Window1080`
+(16:9 windows named for their height). Display testing is a Windows Player
+operation, independent of applying the quality preset. The writer chooses the
+smallest applicable version on each commit, not necessarily the version read.
+
+```json
+{
+  "format": "MoeMagicGraphicsPreferences",
+  "version": 3,
+  "preset": "Balanced",
+  "display": "Desktop",
+  "overrides": {
+    "samples": 1,
+    "shadows": "1024",
+    "bloom": "Preset",
+    "simpleWeather": false,
+    "lighterParticles": true,
+    "reducedFlashes": false,
+    "noGrain": false,
+    "reducedMotion": false
+  }
+}
+```
+
+All eight keys are required in version 3. `samples` is an unsigned integer
+0 (inherit), 1 (no MSAA), 2 or 4. `shadows` is the string `Preset`, `Off`,
+`1024` or `2048`; `bloom` is `Preset`, `Off` or `On`. The five switches are
+Booleans, initially false. `reducedFlashes` wins over even an explicit bloom
+`On`. See [Fine Tune](POST_AND_LOOKS.md#style-quality-and-motion) for effects.
+
+An absent or invalid graphics file selects Quality defaults initially. Invalid
+bytes are not overwritten on load; an explicit Apply can replace them after
+checking the previous bytes. When custom startup targets cannot be prepared,
+the host can retry with 1×, shadows and bloom off while retaining the five
+switches. This fallback is not a save. A failed live Apply leaves the prior
+active configuration in place.
+
+## Browser storage
+
+The Web Player uses origin-local storage with the URL directory pathname and
+the corresponding profile digest. Keys are `MoeMagicWeb1:<directory>:input:<digest>`
+and `MoeMagicWeb1:<directory>:graphics:<digest>`. A changed origin, port or
+directory can therefore present fresh preferences. Unavailable storage or
+an oversized browser value can result in session-only settings. A mismatch
+with another tab's write is a conflict, not permission to overwrite it.
+Unavailable base graphics presets are skipped; if the selected preset cannot
+be offered, the browser starts with Performance. Even that requires the
+minimum WebGL 2 floating-point render targets.

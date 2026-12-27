@@ -1,11 +1,55 @@
 # Bounded editor authoring protocol 1
 
-**v2.2.0:** Protocol 1, descriptor schema 1, revision 16. There are 62 descriptors,
-80 Editor commands and ten Player commands. Revision 14 added Canvas Back and ordered
-Perception sample positions; revision 15 added AutoForward and bounded
-[test pacing and ticket release](AGENT_TEST_SESSION.md). Use live capabilities and the
-current schema export with this build. Scene 59, prefab 52 and Lua API 30 are separate
-version boundaries.
+**v2.3.0:** Protocol 1, descriptor schema 1, capability revision `"17"`. There are
+62 descriptors, 80 Editor commands and ten Player commands. Check `session.open`
+for the deployed revision; Scene 60, ordinary prefab 53, Material 5 and Lua API 31
+are separate versions. The revision expands existing typed operands. No new
+Player commands or graphics setters are available during a test lease.
+
+## Revision 17: authored graphics
+
+Read `capabilities.describe` and `object.inspect` on the matching build. Apply
+`component.patch` with one resolved Edit `target`, exact `type` and a nonempty
+`changes` object. Keys are flat; do not submit the storage-format profile, surface
+or effect object. Omitted values stay intact. One coherent patch goes through native
+whole-component validation and Scene history. For example, with a live Camera
+reference, the following is the **changes operand only**:
+
+~~~json
+{"profileEnabled":true,"look":"Golden","toneMap":"Filmic","exposure":0.15,"highlights":-0.1}
+~~~
+
+- `CameraComponent` adds a look, tone mapper, 17 numeric look controls,
+  `reducedEffects`, `focusGroup` and `profileEnabled`. Enabling a profile is
+  not the same as enabling the Camera. Advanced tonal tints, curve pivots and
+  effect/parameter mutes are Inspector controls, not writable descriptor fields.
+  `airEnabled` opts into atmosphere. `airHour` is local solar time, `airRate`
+  hours per second, `airStart` and `airDuration` seconds. Zero duration skips
+  the authored crossfade. `airA_*` then `airB_*` specify world boxes, center
+  and half-size in metres, feather outside, local exposure, warmth, haze and
+  shelter. A visual transition is not a gameplay timer.
+- `Plane2DComponent` exposes `lit`, `lightMask` (sun 1, point 2, spot 4),
+  `normalStrength`, `emission`, `water`, `waveScale`, `waveSpeed`,
+  `waveDirection`, `reflectivity`, `foam`, `parallax`, `wind` and
+  `contactShadow`. Non-unit parallax requires no physical body.
+- `ParticleBurstComponent` extends the original event fields with `rate`
+  (zero for event only), `area`, `direction`, `wind`, `turbulence`,
+  `frequency`, `velocityEnd`, `colorCurve`, `sizeCurve`, `sheet`,
+  `cycles`, `spin`, `softDistance` and `additive`. Surface and particle
+  settings are authored intent, not counters of visible fragments.
+
+[Local Designer](AI_DESIGNER.md#direct-a-visual-change-with-local) can project a
+subset of component fields onto target-specific tools. Its graphics facts and
+Editor image meter are **not** new protocol requests. External clients always
+supply their own live references and state guards. See [Material operations](#documents-scripts-and-publication)
+and [Game captures](AGENT_TEST_SESSION.md#graphics-comparisons).
+
+## Historical v2.2.0 baseline
+
+Protocol 1, descriptor schema 1, revision 16. Revision 14 added Canvas Back and
+ordered Perception sample positions; revision 15 added AutoForward and bounded
+[test pacing and ticket release](AGENT_TEST_SESSION.md). That build used Scene 59,
+prefab 52 and Lua API 30.
 
 Revision 16 adds Plane2DComponent and CameraComponent.orthographicHeight.
 Use the live descriptor and `component.patch` for a complete candidate. To change
@@ -401,8 +445,8 @@ The machine-readable command schemas generated during implementation must match 
 | `diagnostics.read` | `after?, limit?` | Bounded copied diagnostics, severity/source, next cursor and dropped count |
 | `build.request` | `target: Windows or Web` | One job ticket using granted output parent, saved Build Settings and compatible installed templates |
 | `build.inspect` | `ticket` | queued/running/succeeded/failed, copied publisher result, output and ZIP receipts |
-| `material.inspect` | `identity` | Copied typed Material values, digest/bytes and dirty/conflict relation |
-| `material.create` | `identity, properties` | Native defaults plus typed fields; destination must be absent |
+| `material.inspect` | `identity` | Copied typed Material values, digest/bytes, dirty/conflict state and consumers |
+| `material.create` | `identity, properties`; optional `copyFrom` | Native defaults or a guarded Mesh Renderer override plus typed fields; destination must be absent |
 | `material.patch` | `identity, expectedSha256, properties` | Nonempty typed patch; exact lowercase digest, complete candidate validation and atomic publication |
 | `navigation.bake.request` | `target, identity` | Guarded Surface and confined navigation identity; admitted job is not publication |
 | `navigation.bake.inspect` | `job` | Copied Working/Published/Cancelled/Rejected/Failed receipt, effects and published digest/bytes |
@@ -420,11 +464,30 @@ that limitation is advertised, never described as complete agent support.
 
 ### Documents, scripts and publication
 
-Material commands confine identities to `assets/materials/*.material.json`, use the current13
-MaterialAssetData fields/format4, and reject dirty GUI drafts or changed source bytes. Texture paths
-are typed confined Material fields, not an arbitrary filesystem channel. Native publication
-rechecks conflicts/containment; prepublication failure preserves old bytes. A postpublication
-refresh warning is not rollback. File effects advance session tokens but are not Scene Undo.
+Material writes use [format 5](MATERIAL_FORMAT.md) under `assets/materials/*.material.json`.
+Pass only named fields in `properties`, without a format/version wrapper. The strict
+command schema includes `finish`, UV controls, `primitiveUV`, map strengths, surface
+controls and five confined texture identities (base color, normal, packed ORM,
+emissive and detail). An empty path clears an optional map. The corresponding
+images must be available to publish a mapped candidate.
+
+`material.inspect` includes `users.live` for Scene Mesh Renderer and Terrain
+references and `users.indexedFiles` for saved reverse dependencies. Read
+`liveCount`, `indexedCount` and `truncated`: each list holds up to 64 entries.
+They overlap; do not add the counts. A Designer shared-file review rejects a
+truncated list. A shared `material.patch` requires the current saved digest,
+a nonempty patch and a clean, non-conflicting source.
+
+For a distinct file, `material.create` can take `copyFrom:{target,expectedSha256}`.
+The target is an Edit Mesh Renderer owner; its exact current override must match
+the supplied source digest. Pass null **only** when the renderer has no override.
+That starts from native defaults rather than importing embedded model surfaces.
+If `copyFrom` is omitted the basis is also defaults. An empty `properties` object
+is allowed on create. A successful file write does not bind it: separately
+`resource.assign` the new identity in slot `Material` using the latest guard.
+Assignment is a Scene edit; Undo restores the prior binding but does not delete
+the file. File publication rechecks containment and conflicts, advances the token
+and is not Scene Undo. A post-publication refresh warning is not rollback.
 
 Navigation exposes the existing detached native bake, one active job/eight bounded session receipts.
 The main thread validates unchanged document/source/destination before publishing
@@ -506,8 +569,10 @@ AssetIdentity, PrimitiveParameters, ScriptPropertyList and bounded typed structu
 through resource operations; mesh geometry/source only through `mesh.use_primitive`/Model assign.
 Mixing these routes into component.patch rejects rather than partially applying ordinary fields.
 
-The following **initial ten** type records have complete writable authored coverage. Transform is an
-inherent object record, not an addable/removable Component. All nine optional Components include
+The following **initial ten** type records describe the historical starting point,
+not a current field inventory. Use the live descriptors and revision notes above.
+Transform is an inherent object record, not an addable/removable Component.
+All nine optional Components include
 their native `enabled` field (default true). Type IDs match existing persisted names exactly.
 
 | Type | All fields/defaults and constraints |

@@ -1,5 +1,38 @@
 # Scripting API — runtime control
 
+## API 31 — weather and physical impacts (v2.3.0)
+
+Choose `api_version = 31` to opt in. Scripts declaring 1–30 keep their
+existing methods and result shapes.
+
+`c:set_weather(camera, hour, clouds, rain, snow, seconds)` queues a change
+on a live Camera object's [enabled look](SCENE_FORMAT.md#version-60--optional-graphics-records).
+Use finite numbers: hour 0–24, each coverage 0–1, duration 0–3600 seconds.
+For example, from a Script Behaviour on the Camera:
+
+```lua
+return {
+    api_version = 31,
+    start = function(self, c)
+        self.weather = c:set_weather(c:get_owner_object(), 19, 0.8, 0.35, 0, 6)
+    end
+}
+```
+
+The result is `"queued"` or `"capacity"` (256 shared presentation commands).
+Invalid arguments, stale handles and missing Cameras or disabled looks are
+errors. At presentation commit the running copy enables atmosphere and
+transitions from its current sampled weather, taking the shortest path
+across midnight. Zero seconds applies the target immediately at commit.
+The authored clock rate resumes afterward. This does not save a profile,
+change gameplay or wait for the transition to finish.
+
+`c:get_firearm_status(weapon)` can now report `impact_object` (the physical
+obstruction's handle) and `impact_normal` (world-space unit vector) with
+`impact_point`. These describe the actual shot, not the eye ray or the optional
+Health `target`. Check each for nil; initial overlap has no usable normal.
+Use `shot_revision` to avoid replaying one impact every frame.
+
 ## API 30 — 2D games and presentation (v2.2.0)
 
 Choose `api_version = 30`. Existing method sets through 29 retain their previous meaning.

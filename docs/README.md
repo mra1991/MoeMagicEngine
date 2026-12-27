@@ -1,10 +1,11 @@
-# Current user references — v2.2.0
+# Current user references — v2.3.0
 
 These references describe the released engine. The installer includes the illustrated [User Manual](user-guide/USER_MANUAL.md)
 and [lessons and game guides](user-guide/README.md) under **Help → User Manual**. Start with
 [Getting Started](../GETTING_STARTED.md) for installation, upgrades and writable sample projects.
 
 - **First lessons:** [Five playable starters](user-guide/STARTERS.md), [UI Designer](user-guide/UI_DESIGNER.md), [publish a game](user-guide/PUBLISHING.md).
+- **Graphics:** [Practical workshop](GRAPHICS_WORKSHOP.md), [Camera looks](POST_AND_LOOKS.md).
 - **Authoring/data:** [Scenes and Components](SCENE_FORMAT.md), [walkable terrain](TERRAIN_FORMAT.md), [prefabs and variants](PREFAB_FORMAT.md),
   [projects](PROJECT_FORMAT.md), [materials](MATERIAL_FORMAT.md).
 - **Assets:** [import and Asset Database](ASSET_DATABASE.md), [Shared Library and provenance](ASSET_LIBRARY_AND_PROVENANCE.md).
@@ -15,7 +16,7 @@ and [lessons and game guides](user-guide/README.md) under **Help → User Manual
 - **Publishing:** [Build Settings](BUILD_SETTINGS_FORMAT.md), [Windows Player package](PLAYER_BUILD_FORMAT.md),
   [Web package](WEB_BUILD_FORMAT.md), [editor distribution](EDITOR_DISTRIBUTION_FORMAT.md).
 
-Current formats are Scene 59, ordinary prefab 52, prefab variant 1 and Lua API 30. Other format
+Current formats are Scene 60, ordinary prefab 53, prefab variant 1, Material 5 and Lua API 31. Other format
 versions are identified in their own references. Older-version migration descriptions remain
 historical compatibility information, not the current format default.
 

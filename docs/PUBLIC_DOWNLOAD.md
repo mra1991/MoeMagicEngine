@@ -39,10 +39,10 @@ Third-party assets retain their own licenses; CC0 remains CC0.
 
 ## Current scope and limits
 
-The v2.2.0 package (distribution format 10) includes the compiled Web template, native preview,
+The v2.3.0 package (distribution format 10) includes the compiled Web template, native preview,
 license, manuals, Blank / Basic 3D, [five starters](user-guide/STARTERS.md), Windwake Courier,
 Cinder Relay, Little Tug, Long Night and the curated Shared Library.
-It writes Scene 59 and prefab 52 and supports Lua APIs 1–30. No AI service is needed.
+It writes Scene 60 and prefab 53 and supports Lua APIs 1–31. No AI service is needed.
 Ollama and model weights are optional external installations. All template projects are independent, with no shared-library lookup or implicit project fallback.
 About includes **Support Moe Magic on Patreon**, opening the owner-confirmed
 https://patreon.com/MoeMagicEngine through the same safe handler as GitHub.

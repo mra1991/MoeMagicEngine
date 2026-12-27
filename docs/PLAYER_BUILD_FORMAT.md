@@ -1,6 +1,6 @@
 # Player Build Formats
 
-## Current examples · v2.2.0
+## Current examples · v2.3.0
 
 Player configuration 4, Windows manifest 2 and Web manifest 1 apply to all three
 games. Windwake Courier starts at `assets/scenes/main_menu.json` and declares

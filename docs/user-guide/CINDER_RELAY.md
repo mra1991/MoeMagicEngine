@@ -5,6 +5,10 @@ Open `assets/scenes/entry.json`, press **Play** and click the Game image. **Begi
 starts Outpost. **Mission Select** lets you visit any mission. Choose **Local Versus** to
 play a two-player match on one screen. The project is by Mohammadreza Abolhassani / Moe Magic Games.
 
+The graphics examples below refer to the v2.3 project. Opening an older working
+copy does not add new art to it. Make a separate project to compare versions;
+don't overwrite a campaign you want to keep.
+
 ## Controls
 
 | Action | Keyboard and mouse | Standard gamepad |
@@ -131,6 +135,61 @@ The views share one simulation and audio mix. Each displays its own first-person
 the opposing avatar and its own HUD. Scores are temporary run results. Concourse neither
 loads nor writes the campaign slot. Browser play requires a host exposing the gamepad
 and pointer-lock features you use. There is no second-keyboard fallback for player 2.
+
+## Tune the industrial look
+
+Follow the power line across the campaign. In Outpost, overhead cables connect the
+sunlit cut gate to the pump. In Ridge Assault, two pressure lines climb toward the
+receiver. In Relay Core, overhead louvers break up the skylight; lit panels and
+red work lamps mark the machinery. These details help you read the route. They
+are not extra switches or guaranteed cover. Follow **amber** for work still to
+do and **cyan** for the exit.
+
+Try one change on a copy:
+
+1. Open `assets/scenes/relay_core.json` in Edit. Select **Main Camera**, open
+   **Camera > Look and post** and pin the original look with **Pin A**.
+   Compare in **Game**, not the free Scene camera.
+2. On the **Industrial** look, lower **Exposure** slightly, then lift **Shadows**
+   to keep dark uniforms distinct from the machinery. Press **Hold A** to compare.
+   If using an already attached Local Designer instead, ask: “Make only this
+   Camera a little darker. Keep the guards readable. Leave my HUD and
+   controls alone.” Check the proposed target and fields before approval.
+3. Inspect **West bus status** and its shared `cinder-console.material.json`.
+   To adjust just this panel, **Save As** a separate Material and assign it in
+   **Mesh Renderer**. Emission brightens its surface; it does not light a nearby
+   wall. For spill, inspect **Emergency lamp 1**. Compare with bloom off so the
+   route doesn't depend on a halo.
+4. Save and reopen the copy. In Play, approach the bus and turn toward the
+   gallery. Check for readable prompts, a distinct enemy outline and a clear
+   reticle when firing. Repeat at your target quality in Windows and Web.
+   Undo a Scene edit if it obscures the route; this doesn't delete a saved
+   Material file. See the [graphics workshop](../GRAPHICS_WORKSHOP.md).
+
+In Concourse compare **Ember camera** and **Ice camera**. Their separate Daylight
+looks give opposite warmth cues. Adjust just one Camera and compare both halves
+at the same positions. Its grade should not tint the other HUD or view. A spark
+on a shared wall, by contrast, belongs in every view that can see the impact.
+
+### Follow a shot
+
+In Outpost, compare the timber **Switchback shield**, an exposed metal section
+of the shelter and a stone end wall. Look for short-lived chips or sparks, dust
+and a contact mark. Listen for the corresponding impact. Fire again and reload:
+`assets/scripts/receiver.lua` drives decorative bolt, magazine and support-hand
+motion from accepted shots and remaining reload time. Keep the native weapon
+and muzzle fixed when editing these children. **Reduced Effects** suppresses
+this extra movement and the scripted impact bursts. Reload timing doesn't change.
+
+For a reusable example inspect **Ember - last surface hit** and
+`assets/scripts/impact_bank.lua`. Its API 31 script checks
+`c:get_firearm_status(weapon)` for a new `shot_revision`. A blocked shot without
+a damage target can supply `impact_object`, `impact_point` and `impact_normal`.
+Skip placement if the object is invalid or the normal is absent. The real muzzle
+hit can differ from the center of the view. The script uses explicit stone and
+timber object references; other eligible hits use the metal response. Changing
+a Material's color does not change this mapping. Each weapon reuses one world
+mark for up to 1.65 seconds, not a permanent bullet-hole texture.
 
 ## Edit a mission
 

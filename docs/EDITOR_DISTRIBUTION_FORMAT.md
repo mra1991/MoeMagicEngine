@@ -1,6 +1,6 @@
 # Editor distribution format and layout
 
-## Format 10 — v2.2.0
+## Format 10 — v2.2.0 and v2.3.0
 
 The `templateIds` array is an ordered closed catalog, not optional download instructions.
 It names Basic3D, Simple2D, Simple3D, ThirdPerson3D, FirstPerson3D, Karting3D,

@@ -38,6 +38,18 @@ Terrain2 keeps the height fields and diagonal above. It adds exactly three field
 
 Terrain1 opens as one white base without overlays or masks. No-op saves preserve exact existing bytes; height-only edits retain Terrain1. Explicit Save of surface state writes compact Terrain2 JSON and one newline. Once saved as Terrain2, subsequent saves do not downgrade it. The limit remains 131,072 **encoded file bytes**.
 
+**Optional road and bank treatment.** Assign an opaque [Material 5](MATERIAL_FORMAT.md)
+with Stone or Asphalt finish via the Terrain Inspector. Existing palette colors
+still multiply the lit surface. Slot 1 softens detail and polishes a track;
+slot 2 increases detail, soil shade and roughness. Names are arbitrary. High
+ground and sloped faces expose more stone. Add a Detail texture and adjust
+Pattern per m to control grain. The world-aligned, three-axis detail blend
+uses the smoothed geometric normal, not a normal-map highlight. Base cutout
+coverage and base UV stay in local XZ. World fields do not restart at section
+boundaries. Painted weights travel with the samples; moving an entire terrain
+relative to world space changes its procedural pattern. Use Standard to
+retain ordinary UV sampling. No additional palette slots or physics layers.
+
 Paint moves the chosen byte toward its target by the metric brush falloff and integer strength (nearest, half away from zero). Split the remaining weight in proportion to the previous other weights, floor the shares, then award the residual byte to the largest remainder, lower slot winning a tie. When previous other weights total zero, the lowest other active slot takes the remainder. A one-slot palette is always 255. Example: base/road/bank weights (85,170,0) painted to bank 128 become (42,85,128). Point sampling returns fractional byte weights interpolated on the same triangle as height, without rounding them back to bytes.
 
 Source SHA guards the actual file; authored content SHA governs dirty state and history. Appearance SHA hashes the domain `MoeMagicTerrain/appearance/1`, zero byte, little-endian u16 sample count, each slot's one-byte key length + key + three sRGB bytes, zero terminator, then all decoded overlay byte pairs. Content SHA hashes ASCII `MoeMagicTerrain/content/1:`, the two lowercase hex geometry and appearance hashes, then compact canonical mask-array JSON. Neither mask edits nor paint change the released physical digest or require a nav bake. Palette edits affect cached colors throughout the grid; a modified border weight belongs to both neighboring render sections.

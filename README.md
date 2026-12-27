@@ -11,9 +11,21 @@ will feel familiar. This is an independent engine, not a Unity project importer.
 [Download for Windows x64](https://github.com/mra1991/MoeMagicEngine/releases/latest) ·
 [User manual](docs/user-guide/USER_MANUAL.md) · [Support Moe Magic](https://patreon.com/MoeMagicEngine)
 
-**Stable: [v2.2.0](https://github.com/mra1991/MoeMagicEngine/releases/tag/v2.2.0)** · 2D, Starters and Three Games
+**Stable: [v2.3.0](https://github.com/mra1991/MoeMagicEngine/releases/tag/v2.3.0)** · Creator Graphics
 
-![Simple 2D: jump the second gap to reach the star](docs/user-guide/publication/simple2d-jump-v220.png)
+![Sunlight on the shallow steps and above the waterline](docs/user-guide/publication/workshop-after-v230.png)
+
+## Try a different light
+
+Create a **Simple 3D** project. Select the Camera, switch to **Game** while
+stopped and open **Look and post**. Click **Pin A**, try **Golden**, then
+hold A and B in turn to compare the same shot. Try switching off glow.
+Does the light still read without it?
+
+The [graphics workshop](docs/GRAPHICS_WORKSHOP.md) starts with plain shapes.
+Try worn metal, sun through leaves, shallow water or a harbor at night.
+Styles change the picture; the player's quality setting controls its cost.
+[See what each effect does](docs/POST_AND_LOOKS.md) and how to bypass it.
 
 [Getting started](GETTING_STARTED.md) · [Install or upgrade](docs/PUBLIC_DOWNLOAD.md) · [Game guides](docs/user-guide/README.md#complete-games) · [Layouts](docs/WORKSPACE_LAYOUTS.md) · [Reference index](docs/README.md)
 
@@ -38,6 +50,8 @@ will feel familiar. This is an independent engine, not a Unity project importer.
 
 ## From tiles to a playable room
 
+![Simple 2D: jump the second gap to reach the star](docs/user-guide/publication/simple2d-jump-v220.png)
+
 Play **Simple 2D** and try to reach the star. Stop, select **Course** and open
 **Window > 2D Studio**. Paint a grass tile across the first gap, then add a
 **Solid** cell there. Run it again: can you walk across without jumping?
@@ -50,6 +64,10 @@ behavior separately. [Publish the edited game](docs/user-guide/PUBLISHING.md)
 for Windows or the Web. None of these steps requires an AI model.
 
 ## Three games you can take apart
+
+On a fresh copy, follow the moonlight on the water in Little Tug, watch
+the light change from the orchard to the foundry in Windwake, or compare
+painted metal with rough concrete in Cinder Relay.
 
 Each complete game is an editable example in the installer. Create a fresh copy
 to try the latest content. Upgrades leave existing project copies alone.
@@ -86,18 +104,19 @@ wins. Both views share one simulation and audio mix. No networking.
 ## Inside the editor and games
 
 The [four-view workspace](docs/screenshots/v2.1.0/editor-split.jpg) and editor
-pair below are from v2.1.0. The Simple 2D lesson and the six game images are
-v2.2.0 captures with simulated input, not artist reconstructions.
+pair below are from v2.1.0. The Simple 2D lesson images are from v2.2.0. The workshop and
+game images show v2.3.0 with simulated input. These are actual rendered
+frames, not artist reconstructions.
 
 | Scene and Game, side by side | AI Designer: start with a prompt |
 | --- | --- |
 | ![Scene and Game](docs/screenshots/v2.1.0/scene-and-game.jpg) | ![The Designer prompt and examples](docs/screenshots/v2.1.0/designer.jpg) |
 | **Little Tug, Long Night · The turn** | **Storm rescue** |
-| ![Guiding the tow past a pier](docs/screenshots/v2.2.0/turn.png) | ![Rescue in rough weather](docs/screenshots/v2.2.0/storm.png) |
+| ![Guiding the tow past a pier](docs/screenshots/v2.3.0/turn.png) | ![Rescue in rough weather](docs/screenshots/v2.3.0/storm.png) |
 | **Windwake Courier · Sky Orchard** | **Workshop Rally** |
-| ![The orchard crossing](docs/screenshots/v2.2.0/orchard.png) | ![Racing rival karts](docs/screenshots/v2.2.0/rally.png) |
+| ![The orchard crossing](docs/screenshots/v2.3.0/orchard.png) | ![Racing rival karts](docs/screenshots/v2.3.0/rally.png) |
 | **Cinder Relay · Patrol** | **Concourse · Local split screen** |
-| ![An alert patrol](docs/screenshots/v2.2.0/react.png) | ![Two views of one arena](docs/screenshots/v2.2.0/disc.png) |
+| ![An alert patrol](docs/screenshots/v2.3.0/react.png) | ![Two views of one arena](docs/screenshots/v2.3.0/disc.png) |
 
 ## Optional AI Designer
 
@@ -106,6 +125,11 @@ Check the model and project, grant only the access you intend and press **Send**
 the plan, request a proposal and check the actual operands before approving it. Use
 the native result to confirm what changed. **Stop** cancels pending work. Use Undo for
 a committed Scene edit; stopping a task does not undo it.
+
+For graphics, start small: “Make only the selected object deep red
+metal. Leave the other one alone.” Inspect the selected object, the
+proposed file and its other users. Check the result in Game and adjust
+the roughness yourself. Text alone cannot judge the rendered frame.
 
 Local Designer uses a separately installed, cloud-disabled **Ollama** service and local
 model. The installer does not contain model weights or silently download them. Local
@@ -138,7 +162,7 @@ Created by **Mohammadreza Abolhassani · Moe Magic Games**.
 
 ## History
 
-[Release notes through v2.2.0](docs/history/PUBLIC_RELEASE_NOTES.md) preserve the
+[Release notes through v2.3.0](docs/history/PUBLIC_RELEASE_NOTES.md) preserve the
 earlier milestones, including static asset publishing, structured authoring, the
 AI Designer Preview and local authoring. [Release downloads](https://github.com/mra1991/MoeMagicEngine/releases)
 include selected historical builds.

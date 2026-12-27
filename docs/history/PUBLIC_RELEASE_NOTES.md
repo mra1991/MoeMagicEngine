@@ -1,9 +1,82 @@
-# Published release notes through v2.2.0
+# Published release notes through v2.3.0
 
 These entries describe their own versions, not necessarily the current installation.
 The [releases page](https://github.com/mra1991/MoeMagicEngine/releases) holds downloads for
 selected milestones; older notes do not promise continued availability of their installers.
 Markdown inside each entry is preserved as text.
+
+<a name="release-v2-3-0"></a>
+
+## Moe Magic Engine v2.3.0 — Creator Graphics
+
+2026-12-27 · v2.3.0
+
+```text
+# Moe Magic Engine v2.3.0 — Creator Graphics
+
+Try **Game** view, select the main Camera and open **Look and post**. Pin
+your starting point, compare it to a new style and keep only the changes you
+like. Share a saved look between cameras or copy a single effect. The
+[graphics workshop](https://github.com/mra1991/MoeMagicEngine/blob/v2.3.0/docs/GRAPHICS_WORKSHOP.md) starts with simple shapes and
+shows how to revise an effect, compare the same shot and export it.
+
+## Windows download
+
+Windows x64 · **MoeMagicEngine-2.3.0-Setup.exe** · 99,171,546 bytes
+(94.58 MiB) · SHA-256
+`b178f958942c86d110b8d4a5a0694491713ef5481a14381f54128fcf2fe6b900`.
+Use the matching .exe.sha256. The installer is unsigned. Keep backups and use
+the existing installation folder for a normal upgrade.
+
+## What's new
+
+- **Materials.** Give painted metal, bare stone and a lit panel different
+  responses to the same light. Normal detail, packed occlusion/roughness/metal,
+  a coat, emissive marks and light through leaves share the existing renderer.
+  Check who uses a material before editing. Assign a copy for a local change.
+- **Air and water.** Shape distance with height haze and local fog, animate
+  daylight and weather, and add waves, shoreline foam and light on submerged
+  steps. See these in context in Windwake's Lantern Marsh and Reedwater Rally.
+- **Camera looks.** Adjust exposure, white balance, shadows, mids, highlights,
+  glow, contrast and mapping. Use Noir with a focus group to keep a subject
+  in color. Compare, bypass, reset or copy settings. The two halves of a
+  split view can use distinct grades; interface colors stay outside the stack.
+- **2D.** Add lamp response, moving water streaks and depth layers to an
+  illustrated world. Art and collision remain separate. Inspect the fleet,
+  pier lights and towing route in Little Tug, Long Night.
+- **Three editable games.** New orchard growth, race surfaces and foundry
+  machinery in Windwake Courier. New terrain finishes, pipework, vents,
+  sights and impact feedback in Cinder Relay. Follow the changing light
+  through Little Tug's nine crossings. The five starters and Basic 3D retain
+  simple defaults; experiment with a style without starting from a full game.
+- **Optional Local Designer.** Ask in ordinary words, review the affected
+  object, file and values, then approve a specific operation or reject it.
+  Use the Inspector to make the next adjustment. Local inference requires a
+  separately installed, cloud-disabled Ollama and compatible local model.
+  No weights, service or credentials are included. A proposed plan is not an
+  edit. Model behavior and speed vary; inspect the result in Play.
+
+## Compatibility and limits
+
+Windows x64 with an OpenGL 3.3-capable driver. Web remains experimental and
+requires WebGL 2 and HTTP(S). Use Preview Web Build locally. Start with
+Balanced, then lower the quality budget independently of the style. Make
+route cues legible even when bloom and shadows are off. Water uses bounded
+surface and background approximations, not a second live mirror camera.
+Do not expect accurate nearby character reflections, ray-traced transport
+or an arbitrary shader editor. Filmic is an ACES-style fit. GPU timings
+are device- and workload-specific.
+
+**Make an unconverted backup before saving.** New saves use Scene 60,
+ordinary prefab 53 and Material 5. Lua APIs through 31 are supported.
+Older projects retain their original data on disk until you save.
+Do not open upgraded files in an older editor. New template content appears
+in fresh projects, not in existing copies of a game. Make a new copy to
+compare; keep your old saves. To return to 2.2.0, preserve new work separately,
+uninstall the newer engine, reinstall the
+[previous release](https://github.com/mra1991/MoeMagicEngine/releases/tag/v2.2.0)
+and open the unconverted backup, not the upgraded project.
+```
 
 <a name="release-v2-2-0"></a>
 

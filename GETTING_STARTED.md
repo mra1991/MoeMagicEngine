@@ -1,6 +1,10 @@
 # Moe Magic Engine — Getting started
 
-This guide covers **v2.2.0** on 64-bit Windows with an OpenGL 3.3-capable graphics driver.
+This guide covers **v2.3.0** on 64-bit Windows with an OpenGL 3.3-capable graphics driver.
+
+To try a look on a new project, open the [Graphics workshop](docs/GRAPHICS_WORKSHOP.md) or find it in the offline manual.
+Style is part of the Camera in your Scene, not a change to every game on your device.
+Keep Classic for the original image. Compare the **Game** view before exporting.
 Editing, playing and building games require neither a compiler nor an AI service. The engine is
 free to use under the included proprietary license (`Licenses/MoeMagicEngine.txt`).
 
@@ -179,7 +183,7 @@ the application, shortcuts and registration. External projects, layout, preferen
 history stay separate. Upgrade removes only verified unchanged obsolete files from a trusted
 inventory. Older personal copies, including the retired Pot Pursuit sample, are not replaced.
 
-This edition writes Scene 59 and ordinary prefab 52. Keep older-format originals if
+This edition writes Scene 60, ordinary prefab 53 and Material 5. Keep older-format originals if
 you still use an older Editor. Existing supported perspective Scenes stay perspective;
 opening a project does not convert it into a 2D game. For a published game's update,
 rebuild from its existing project, not a new template with a different save identity.

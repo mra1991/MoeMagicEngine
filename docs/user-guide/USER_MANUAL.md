@@ -1,6 +1,6 @@
 # Moe Magic Engine — Complete User Manual
 
-**v2.2.0** • This manual covers creating projects in the Windows editor, assembling Scenes
+**v2.3.0** • This manual covers creating projects in the Windows editor, assembling Scenes
 with GameObjects and Components, adding project-local Lua, previewing changes, and publishing
 Windows and Web games. Editing and publishing do not require an AI service.
 
@@ -13,6 +13,7 @@ solo missions and local two-player play. See the [guide index](README.md) for li
 and the Starter Asset Library.
 
 Quick links: [Build a 2D room](#plane-2d-and-your-first-room),
+[Graphics workshop](../GRAPHICS_WORKSHOP.md),
 [UI Designer](UI_DESIGNER.md), [Publish your first game](PUBLISHING.md),
 [Editor layouts](#editor-layouts), [Local Designer](#local-designer-ollama),
 [OpenAI Preview](#ai-designer-preview), [Auto-forward movement](#auto-forward-movement)
@@ -70,6 +71,16 @@ Use the launcher's **New Project...** or **Open Project...**, or the same action
 3. Check the suggested Documents **Parent folder**, or choose another existing folder with **Browse...**. Redirected Documents locations are supported.
 4. Check the displayed **Project path**, then click **Create**. The final folder must not already exist.
 5. Your independent writable project opens in a new editor process. A sample retains its Scenes, assets, input and Build Settings, with your new project name and a fresh save identity.
+
+**Choose a starting look** is optional on starters and Basic 3D. Try a **Look**,
+then select **Target**. Windows desktop suggests Balanced; Integrated graphics
+and Web / mobile suggest Performance. Change **Art budget** independently. Choose
+whether to adjust **Camera look and post** and the template's lighting (**Sunlight**
+on Basic, **Light the Course** on Simple 2D, **Sky and sunlight** on the other
+starters). Review the settings preview, or choose **Use original template look**.
+This edits the new Scene, not your personal preferences, the export target or the
+source template. Check the rendered result in Game. Mobile is a cost hint, not
+device certification.
 
 Installed `Samples` folders are source templates, not workspaces. Create your own copy through New Project, then edit/open that copy. Another copy or reinstall never overwrites an existing game. Source-built and older portable editors without declared sample inventories show sample choices unavailable; source developers can Open the repository's ordinary Projects instead.
 
@@ -292,12 +303,45 @@ project, endpoint, installed model identity, output and permissions. Reopening c
 that attachment without starting inference. Use **Revoke remembered Local authorization**
 before replacing remembered scope.
 
+**Give a visual direction.** Select one Camera and ask for a warmer sunset.
+Start by reading the current settings. Check the identified Camera and proposed
+changes; keep gameplay and other views outside the request. Local can also inspect
+and propose supported edits to lights, sky, Plane 2D and Materials. Selection is a
+target, not permission. A distinct Material copy and assignment are separate
+operations. A shared edit needs inspection and explicit shared intent. If the path,
+selection or state changed, inspect again. Compare the result in Game, then refine
+it manually. Try the [step-by-step exercise](../GRAPHICS_WORKSHOP.md).
+
 **Advanced** also exposes an exact scoped proposal and, only after separate **Remember
 (bounded autonomous tasks)** authorization, a bounded Local task. Starting such a task
 authorizes its explicit tool list within the existing grants and limits; it can commit changes
 without interactive review of each operation. It is distinct from **Send**. Use a disposable
 copy and retain backups. Runtime tests don't establish physical controller behavior, actual
 browser permissions or audible playback.
+
+### Compare a change without sending a picture
+
+In Local Designer open **Game image meter**. It works without a connected model.
+Choose a single, stopped **Game** view and **Restore final image** in Renderer
+Diagnostics if needed. Click **Measure and pin A**, make one change and let the
+view settle. Click **Measure B** without changing the Scene, camera pose, lens
+or viewport size. To change the framing, pin a new A. **Clear readings** drops
+the comparison. Changing attachments or closing the panel also clears it.
+
+Each click reads one fresh Game image including the HUD (minimum 64 × 64, at
+most 8,294,400 pixels). It discards the pixels after computing a 16-bin histogram
+of display brightness. **Dark** is 0–3, **white** 252–255 and **RGB peak** means
+at least one channel at 255. A saturated cue can legitimately reach that value.
+**P90-P10** is the spread of the middle 80% of the image, not the contrast of a
+label against its background. The single CPU submission sample isn't a benchmark.
+Compare multiple frames separately in Renderer Diagnostics, away from readback.
+
+**Send** omits these readings. To discuss a measurement, use an attached Local
+session, enter your own question and choose **Send plan + meter numbers**.
+It adds the summary values to this request and its visual steps. It doesn't send
+an image, grant access, approve changes or start a refinement loop. Separately
+selected PNGs must be deselected first. A text model can reason about numbers,
+not see the result. Check framing, color and readability yourself.
 
 ## AI Designer Preview
 
@@ -328,7 +372,7 @@ create objects do not apply. Check **Advanced > Operation availability** before 
 Transform/property patches, component changes, creation/removal, non-Model assignments,
 script writes, history/save, automated Play/capture and publication are outside live OpenAI
 Preview. Use ordinary editor tools. The separate structured authoring adapter uses protocol
-1, capability revision 16, with typed commands for editor documents, history, bounded tests
+1, capability revision 17, with typed commands for editor documents, history, bounded tests
 and builds. It is not an unrestricted filesystem or shell interface. Designer and an external
 stdio host cannot both control the same session.
 
@@ -386,7 +430,7 @@ Before New/Open/Exit discards dirty work, the editor offers Save, Discard, or Ca
 
 Use **File > Open Recent** for the project's recent Scene list. This is separate from **Open Recent Project**. Recent Scene selection affects editor reopening, not packaged startup. Build Settings remains the saved declaration for the game.
 
-This edition writes Scene 59 and ordinary prefab 52. Supported older Scenes and prefabs
+This edition writes Scene 60 and ordinary prefab 53. Supported older Scenes and prefabs
 keep perspective cameras and their previous movement choices. They don't acquire Plane 2D,
 automatic travel or split-screen by being opened. Keep an older-format backup and use
 **Save As...** to work on a separate copy if you still use an earlier editor. Do not
@@ -517,6 +561,39 @@ Use a modest emissive intensity for collectibles; heavy glow can obscure shape. 
 
 Material **Save**, **Save As**, and **Reload** are explicit. Resolve dirty/conflicted Material drafts before Play or Build Game. If another program changed the source, the editor protects the dirty draft instead of blindly overwriting it. See [Material format](../MATERIAL_FORMAT.md) for exact serialization and limits.
 
+### Build a surface
+
+**Starter** changes draft shading, not your textures, tint or UV coordinates.
+Try **Painted metal** on a panel or **Thin leaves** on a plant. A **Finish** is a
+surface treatment, not an opacity mode. **Unlit** skips ordinary lighting, **Toon**
+groups tones, **Foliage** supports backlight and wind, **Paint** adds coat controls,
+and **Stone** and **Asphalt** add pattern work. For transparent **Glass** or
+**Water**, set **Surface Mode** to **AlphaBlend**. **Reset finish and surface**
+retains maps, color and shading model. **Smoothness** is the inverse of Roughness.
+
+In **Textures and relief**, choose a project texture or drag one from the texture
+shelf. **Base color**, detail and emissive images are sRGB colors. Normals and
+packed ORM are linear data. Keep maps aligned with **UV repeat**, **UV offset**
+and **Finish controls > Rotation (deg)**. If an older Material shows a single
+color on a box, plane or cylinder, enable **Use generated primitive UVs**.
+Saving writes Material 5. Keep a backup before updating older projects.
+
+| Goal | What to change |
+| --- | --- |
+| See the source | **Live preview > Shape > Channel** shows texture data. Compare **Sphere**, **Plane** or **Selected mesh** and **Orbit**. A preview isn't your game Camera, local lights or post effects. |
+| Add relief | A normal map bends the lighting direction, not the mesh. Adjust **Relief** or **Flip normal Y (green)** for a map made using the opposite convention. |
+| Shade crevices | Red in ORM controls indirect occlusion; **Cavity shade** sets its strength. Green modulates Roughness and blue modulates Metallic. Try both scalars at 1 for the full masks. |
+| Trim leaves | Set **Cutout threshold** above zero for a base image with transparent holes. **Two sided** draws the back of a thin sheet. It doesn't make the sheet solid for physics. |
+| Make ripples | On Water try **Deep water**, **Wave rate**, **Pattern per m** and **Foam**. Rotation 0° points along +X; 90° points along +Z. AlphaBlend uses opaque color/depth; Opaque uses sky only. Neither is a second reflection camera. |
+
+No artwork yet? **Bake seamless texture** generates a 256 × 256 project PNG.
+Choose **Layered stone**, **Worn track** or **Riveted steel**. Keep the same
+**Recipe** and **Seed** while you select each **Output** and click **Bake and
+assign** separately. Only the chosen draft slot changes. The file exists even if
+you discard the draft. Save the Material and assign it before testing the Scene.
+Try the [graphics workshop](../GRAPHICS_WORKSHOP.md) for a complete exercise.
+See also [Terrain format](../TERRAIN_FORMAT.md).
+
 ## 8. Cameras, lights, and presentation
 
 ### Author a game Camera
@@ -560,11 +637,70 @@ For shadows, enable **Cast Shadows**, use an appropriate quality preset, and che
 
 ### Sky, HDR, and quality
 
-Add **Sky Environment** to one object. Set **Zenith**, **Horizon**, and **Ground** colors, **Background Intensity**, and **PBR Lighting Intensity**. Only one Sky Environment may exist in a Scene, including disabled ones. Its Transform is not a sun direction. It provides a procedural background and bounded environment response, not an HDRI importer or reflection-probe system.
+Add **Sky Environment** to one object. Set **Zenith**, **Horizon**, and **Ground**
+colors, **Background Intensity**, and **PBR Lighting Intensity**. Only one Sky
+Environment may exist in a Scene, including disabled ones. Its Transform is not
+a sun direction. A gradient or panoramic backdrop is not a reflection probe.
 
-World rendering uses HDR, tone mapping, and display conversion. Exposure/tone-map tuning is not an authored post-processing stack in this release. Canvas and editor UI remain outside world bloom.
+**A look is art direction. A quality preset is a device budget.** The Camera's
+look travels with the Scene. The user's sample count, shadow budget and comfort
+choices don't. Check both with a saved game at its intended screen size.
 
-Open **Window > Renderer Diagnostics**, select a **Preset**, and **Apply**. The runtime **Graphics** overlay exposes the corresponding player-facing choice through an authored launcher Button.
+#### Edit and reuse a Camera look
+
+1. Select the active Camera. In **Look and post**, select **Pin A**, enable **Apply
+   look** and choose **Style**. **Classic** uses the earlier Reinhard response.
+   **Daylight** softens sun shadows; **Golden** warms the view; **Fantasy** adds
+   saturation and breeze; **Industrial** cools and darkens; **Harbor** favors
+   cool shadows and glow. For **Noir**, set **Keep in color** to a nonzero number
+   and match the Material's **Focus group** on a subject to retain its color.
+2. In Scene or stopped Game, hold **Hold A** for the pinned settings, **Hold B**
+   for the draft or **Classic** for an unadjusted comparison. These render the
+   current view. They aren't saved screenshots. **Solo grade** isolates the manual
+   color and tone adjustments.
+3. Set **Exposure** (in stops), then **White balance**, **Tonal ranges** and
+   **Contrast and saturation**. Choose **Inherit** for the style's tone map or
+   override with **Reinhard**, **Neutral** or **Filmic**. Check dark and bright
+   objects together. **Emissive glow** needs bloom. Try **Ink outlines**, **Detail**,
+   **Vignette** and **Film grain** last. The high dynamic range world is mapped
+   to display colors separately from Canvas and editor UI.
+4. Toggle an effect's checkbox to compare without losing its values. Expand an
+   effect and hold **Solo** or **Without**. Use **Edit > Reset effect** for just
+   that block. Open **...** beside a value for **Bypass**, **Reset value** or
+   **Paste this value** from a copied profile. **Reduced effects** suppresses glow,
+   grain, edge darkening, breeze and precipitation without clearing the settings.
+5. **Copy** and **Paste** a whole Camera profile or use **Edit > Paste effect**
+   for one block. To keep a reusable snapshot choose **Project looks**, enter
+   **New name** and **Save new copy**. Later, select the snapshot and **Paste**
+   to apply. The Scene stores a copy, not a link. Save the Scene. **Reset all**
+   resets the whole Camera profile; switching Style retains adjustments.
+
+#### Weather and transitions
+
+Under **World**, set **Aerial haze**, **Sky lighting**, **Soft shadows** and
+**Breeze**. Expand **Sky, weather and local zones** and enable **Solar atmosphere**
+to steer the sky and existing sun. Use **Hour** (6 sunrise, 18 sunset), **East
+bearing** and **Cloud cover**. Set **Fog start** for a clear foreground. Aerial
+haze must be nonzero for distance fog. Watch **Rain**, **Snow**, **Dust** and
+**Stars** in Game; none adds physical collisions or changes game rules.
+
+In **Timed change**, press **Match start**, set **Target hour** and the desired
+clouds or precipitation, then enter **Begin at** and **Crossfade** in seconds.
+Zero crossfade skips this automatic change. The clock takes the short path across
+midnight, then **Clock speed** advances in hours per second. Zero holds the time.
+
+For an interior, turn on **Zone A > Use box**. Set world **Center (m)** and **Half
+size (m)**. Tweak **EV offset**, **Temperature**, **Local haze** and **Shelter**.
+The Camera position drives the blend, not the player or a physics trigger. **Edge
+distance** feathers the transition outside the box. A fully weighted **Zone B**
+takes precedence over A. Check each Camera separately in split-screen. See the
+[graphics workshop](../GRAPHICS_WORKSHOP.md) and [post and looks](../POST_AND_LOOKS.md).
+
+#### Choose a rendering budget
+
+Open **Window > Renderer Diagnostics**, select a **Preset**, and **Apply**. The
+runtime **Graphics** overlay needs an authored launcher Button. These are the
+preset defaults before player overrides:
 
 | Preset | World samples | Directional shadows | Bloom |
 | --- | --- | --- | --- |
@@ -572,7 +708,66 @@ Open **Window > Renderer Diagnostics**, select a **Preset**, and **Apply**. The 
 | Balanced | 2 | On | On |
 | Quality | 4 | On | On |
 
-Quality is the default. A failed resource transition retains the last working setting. Player graphics preferences are local user state, not Scene content; do not distribute your personal settings as part of the game. Diagnostics report the current complete frame and resource status, not a general CPU/GPU profiler.
+**Quality** is the preferred default. In a game's **Graphics > Fine Tune**,
+cycle the following settings and choose **Apply**. **Auto** follows the preset.
+Other choices survive preset changes. **Reset** in Fine Tune clears the pending
+overrides; **Back** returns to the overview. Check active versus pending before
+closing. Do not distribute personal settings with a game.
+
+| Setting | What changes |
+| --- | --- |
+| Samples | 1, 2 or 4 world samples per pixel. This isn't a resolution slider. |
+| Shadows | Off, 1024 or 2048 square for the Directional map. It still needs a shadow-casting sun. |
+| Bloom | Enable or disable the world glow pass. Camera settings and Dim flashes can suppress it. |
+| Weather | Simple omits clouds, stars, rain, snow and dust. Haze remains. |
+| Particles | Half draws alternate particles; simulation and gameplay are unchanged. |
+| Flashes | Dim limits bright particles and disables bloom. It does **not** filter all flashes. |
+| Film grain | Off overrides authored grain. |
+| Motion | Reduced suppresses wind, water movement and precipitation. Not a freeze of camera, character or all particle motion. |
+
+If **Apply** fails, the previous working resources stay active. If a saved custom
+target cannot be allocated at startup, the Player can try 1 sample with shadows
+and bloom off for that session without rewriting preferences. A device still needs
+the base renderer. Compare the effective settings, not just the preset name.
+
+### Inspecting a frame
+
+In **Window > Renderer Diagnostics**, choose a **Mesh view**. Start with a close
+surface in **Game** and hold the camera still. Toggle back with **Restore final
+image** before capturing a normal screenshot. Inspection is an Editor display
+choice, not a Material edit, a Player setting or part of an export. It uses a
+neutral display transform with no bloom contribution. Sky, sprites, particles
+and Canvas are not recolored to show mesh data. Glass still blends and holes
+in cutout art remain holes.
+
+| Question | What to compare |
+| --- | --- |
+| Why does the texture stretch? | **UV grid** (red U, green V), then **Texels / metre**. Blue means about 16 base texels/m or less; green 128; orange 1024 or more. **Mip estimate** uses the pixel footprint, not the actual GPU-selected mip. Pink means no base map; that can be intentional. |
+| Why does a seam light up? | **Vertex normals** shows interpolated posed directions. Compare **Surface normals** after relief with **Normal map** before strength and green inversion. Pink in the last view means no map. |
+| Why is the surface dull? | Compare **Albedo**, **Roughness**, **Metallic**, **Occlusion** and **Emission**. Roughness includes filtering. **Sky reflection** shows the available source, not the reflected amount. **Clay lighting** replaces the tint with gray and removes emission and metal while keeping relief, coat and lighting model. |
+| Why is there no shadow? | **Shadow bounds**: green in the primary sun map, orange outside, pink no active pass. Inside, **Shadow visibility** runs from black (blocked) to white (lit). Check the caster and preset before raising bias. |
+| What is in front? | **Eye depth** maps zero to 100 m logarithmically from black to white. Compare **Opacity** and **Wireframe**. In Scene view, compare the actual mesh to the collider overlay; collision alone cannot prove visual contact. |
+
+For a selective-color 2D view, choose **Noir** on the Camera, choose a nonzero
+focus group, then match **Noir group** under **Lighting, water and backdrop** on
+a lit Plane or water. Other lit groups become gray before blending. Unlit
+markers retain their colors; later camera grading still affects world art.
+
+The timing graph samples up to 180 consecutive completed viewport draws. Its
+nearest-rank percentiles and count above 33.3 ms measure CPU time around the
+Scene renderer, including driver waits. They are not GPU timestamps, whole
+frames or FPS. Changing inspection, resources or split layout starts a new
+window. Compare the same scene, camera, dimensions and preset. Base storage
+estimates count HDR color and depth samples, a resolved HDR image and enabled
+bloom buffers, not all VRAM or process memory.
+
+Where two cameras share a viewport, read each side separately. Color triangles
+count indexed mesh submissions, including a second glass draw, not unique
+geometry or visible pixels. Extra-map draws use at least one optional normal,
+packed, emission or detail map. Sprite counts include submitted quads and
+streamed vertices, not every tile in the world. A visible unlit fallback means
+the optional sprite shader was unavailable. The attached Local Designer can
+read this last viewport summary; these numbers are not a live performance test.
 
 In a standalone Windows game, cycle **Mode** through fullscreen desktop and the window sizes
 that fit the current display. Choose **Test** and then **Keep** within 12 seconds. **Revert**,
@@ -632,6 +827,17 @@ pickup. These are ordinary saved GameObjects, not a separate project format.
 6. Stop, Save and reopen the Scene. Check the animation, bridge and HUD again.
    [Build both targets](PUBLISHING.md#build-both-targets) from the saved declaration.
    Compare the same crossing in the relocated Windows folder and Web Preview.
+
+**Light the art.** Expand **Lighting, water and backdrop**. Enable **Receive
+lights** and choose **Sun**, **Point** or **Spot** groups. Place a Point light
+above the sheet on +Z. **Paint relief** uses brightness inside the current frame.
+**Self illumination** brightens a sprite without lighting the room. **Contact
+shadow** needs a sprite's transparent border, not a tile layer. For **Moving
+water**, tune the spacing, speed and direction in Play. **Edge foam** follows
+empty art cells, not collision. **Performance** simplifies ripples and uses flat
+lighting normals. **Backdrop travel** needs Body None and no collision tiles;
+restore it to 1 before adding collision. **Sway** bends the art, not the body.
+**Reset surface** restores unlit defaults without deleting tiles or physics.
 
 **Make another layer.** Add Plane 2D on an unrotated root, assign the tile sheet,
 set the cell size and open **Tile grid**. Enter columns and rows (1–256 each) and
@@ -1141,9 +1347,20 @@ Use authored Audio Sources for sounds. `selection` covers meaningful hover/focus
 
 Add **Particle Burst** where an effect should originate. Configure Particle Count, Lifetime Seconds, Initial Speed, Spread Angle Degrees, Gravity, Start/End Size, Start/End Color, Emissive Intensity, and Seed. API 12 can emit that authored recipe without constructing geometry or specifying a texture.
 
-Current bursts are world-space, untextured effects. Lifetime is 0.05–5 seconds and count 1–64. The world permits at most 128 enabled sources, 128 commands per frame, and 512 live particles. A second emission from the same source in one frame returns `already_queued`; capacity pressure can reject optional feedback. Do not make a successful pickup depend on an optional burst being admitted.
+Choose **Effect** for a starting recipe. **Smoke**, **Fire**, **Magic**, **Rain**
+and **Snow** include automatic emission in Play. **Pickup**, **Splash** and
+**Metal sparks** are event bursts: trigger them from gameplay or `emit_particles`.
+Under **Emission, motion and sprite**, choose a built-in sprite, set the ongoing
+rate, area and direction, then adjust drag, wind, turbulence, spin and curves.
+Place a weather source above the action. Use **Reset burst** to start over.
 
-A source can emit again next frame. To make periodic saw sparks, a script accumulates time and requests finite bursts; this is not a continuous-emitter Component. No trails, collisions, textures, curves, local-space mode, or edit-time particle playback is implied.
+Lifetime is 0.05–5 seconds and count is 1–64 per event. The world permits up to
+128 enabled sources, 128 commands per frame and 512 live particles. Ambient
+emission shares this pool and uses at most 256 places; events take priority.
+At 10 per second and a two-second lifetime, allow about 20 places for one source.
+A second explicit emission from that source in a frame returns `already_queued`.
+Capacity pressure can reject optional feedback. Particles don't collide or cause
+damage; never require a successful effect for a pickup or hit to count.
 
 ### Health and consequences
 
@@ -1232,11 +1449,11 @@ There is no embedded source editor, automatic script generator, `require` module
 ### Script shape and lifecycle
 
 A source chunk returns exactly one table with a supported integer **api_version** and at least one
-recognized function callback. This edition accepts integer versions **1–30**. Use at
+recognized function callback. This edition accepts integer versions **1–31**. Use at
 least API 13 for bounded runtime prefabs, 22 for durable progress, 23 for interaction,
 25 for route sampling, 27–28 for first-person combat observations, 29 for the
-[local controls gate](#local-split-screen) and 30 for Plane 2D, binding hints and
-viewport queries. Newer versions inherit earlier supported
+[local controls gate](#local-split-screen), 30 for Plane 2D, binding hints and
+viewport queries and 31 for weather and physical impact observations. Newer versions inherit earlier supported
 calls. Examples deliberately use the lowest sufficient version.
 
 ```lua
@@ -1348,6 +1565,21 @@ general Lua scale, active-state, Material, hierarchy or Component editor. Use de
 prefabs for supported spawning. UI visibility does not change gameplay activity.
 
 `destroy_self()` or `destroy_object(target)` schedules the complete runtime subtree for destruction. A first target request returns `accepted`; overlapping pending destruction returns `already_pending`. Later callbacks are suppressed for pending objects even though physical removal is deferred. Stop restores the untouched edit world.
+
+### Change the weather in Play
+
+In an API 31 gameplay callback use `ctx:set_weather(camera, hour, clouds, rain, snow, seconds)`.
+Pass the live Camera owner handle with **Apply look** enabled. Supply an hour
+from 0 to 24, cloud cover, rain and snow each from 0 to 1, then 0–3600 seconds.
+For example, call `ctx:set_weather(camera, 17, 0.6, 0.2, 0, 8)` once on an event
+for an eight-second turn toward a rainy evening. Zero seconds requests an immediate
+change. Check `queued` versus `capacity`. A queued request isn't a saved Scene edit.
+Don't restart the fade on every frame.
+
+API 31 also adds optional `impact_object` and `impact_normal` to firearm status.
+The physical obstruction needn't be the Health owner. Check for nil and handle
+validity before using the result. A shot starting inside geometry may have no
+usable normal.
 
 ### Control a sprite
 
@@ -1844,7 +2076,7 @@ When reporting a likely engine issue, include version, project/Scene identity, s
 
 Legacy Collection Game, Collection Player, Collectible, and Scored Timed Item records are retained for compatibility. They are not the current samples' objective/HUD authority and are not the recommended foundation for new project rules.
 
-Current intentional limits include no arbitrary runtime creation or hierarchy/Component mutation in Lua (only bounded declared-prefab spawning), no cross-Scene persistent object handles, no linked prefab updates, no arbitrary glTF/FBX import, no general animation graph, no continuous particle emitter and no full audio mixer. AI Designer Preview has the limited live OpenAI scope documented above, not full live project editing. The roadmap describes possible future work; it is not a list of available commands.
+Current intentional limits include no arbitrary runtime creation or hierarchy/Component mutation in Lua (only bounded declared-prefab spawning), no cross-Scene persistent object handles, no linked prefab updates, no arbitrary glTF/FBX import, no general animation graph, no particle collisions and no full audio mixer. AI Designer Preview has the limited live OpenAI scope documented above, not full live project editing. The roadmap describes possible future work; it is not a list of available commands.
 
 Continue with [Windwake Courier](ULTIMATE_PLATFORMER.md) for traversal, physical karts and
 a Canvas-owned campaign, or [Cinder Relay](CINDER_RELAY.md) for first-person missions and

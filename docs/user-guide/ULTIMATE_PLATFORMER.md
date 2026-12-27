@@ -31,6 +31,29 @@ climbs each offer three optional Gems. The other chapters have their own goals.
 | 9. Ironjaw Pursuit | Escape the runaway drill on the service rails. Watch for loose ore and broken spans. | `ironjaw_pursuit.json` |
 | 10. Stormspire | Ride the sails, stomp the Ironjaw Foreman and enter the weather engine. | `stormspire.json` |
 
+## Explore the graphics
+
+In a v2.3 graphics copy, compare these examples in **Game**. Stop Play
+before editing. Use **Save As** in Materials and assign the copy to one
+object to avoid changing every use of a shared surface.
+
+- **Sky Orchard:** compare the Camera's Fantasy look with the Harbor look
+  in **Lantern Marsh**. Adjust Breeze on the Orchard Camera and watch the
+  marigolds. The distant packet ferry moves independently of the breeze.
+- **Lantern Marsh:** select `Flooded reedbed` and inspect
+  `assets/materials/windwake/mirror.material.json`. Try changing the wave
+  heading. The horizontal water uses AlphaBlend; the name does not imply
+  a second Camera rendering the town.
+- **Workshop Rally:** inspect `Grounded wheel trail` under a kart.
+  `assets/scripts/windwake/spray.lua` waits for at least two grounded
+  wheels and 5 m/s of forward or reverse speed before emitting dust.
+- **Stormspire:** `Stomp gauges` uses `assets/scripts/windwake/pressure.lua`
+  to tint three indicators from the Foreman's actual Health. Reduced
+  effects skips the spark burst, not the indicators.
+
+See [Materials](../MATERIAL_FORMAT.md) and [Camera looks](../POST_AND_LOOKS.md)
+to reuse these techniques without changing the course scripts.
+
 ## Default controls
 
 | Where | Keyboard | Standard gamepad |
